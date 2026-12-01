@@ -1,0 +1,124 @@
+# Dataset build configuration (see docs/DATASET_BUILD.md).
+# Every stage reads this file; change values here, not in code.
+
+version: v1
+
+# Set to the newest FreshQA version at build time (Section 5.1).
+# Checked on 2026-12-01: the newest listed version is still 2026-04-21
+# (the README's "next update: May 11, 2026" never appeared).
+reference_date: "2026-04-21"
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  final: data/final
+  parametric: data/parametric
+  llm_cache: data/cache/llm
+  llm_log: data/logs/llm_calls.jsonl
+
+seeds:
+  global: 723          # sampling of pilot items, ParaConflict/CREPE/FalseQA samples
+  explicit_template: 0 # salt for the per-item explicit-framing template hash
+
+# Generator: an open-weights model behind an OpenAI-compatible endpoint
+# (vLLM locally or on Slurm; free hosted endpoints also work).
+# Team decision 2026-12-01: no paid API. Prefer a model family that is NOT
+# evaluated (evaluated set is Qwen3 + Llama); if Qwen has to be used, it is
+# recorded in provenance and in DATASHEET.md as a known issue.
+generator:
+  base_url: http://localhost:8000/v1
+  api_key_env: GENERATOR_API_KEY   # vLLM accepts any key; free endpoints need a real one
+  model: google/gemma-3-12b-it      # placeholder until the team picks; override with GENERATOR_MODEL
+  temperature: 0.0                  # build steps are greedy
+  max_tokens: 1200
+  request_timeout_s: 300
+  max_retries: 6
+  concurrency: 8                    # parallel requests to the server
+
+nli:
+  # Section 7 entailment check: doc_a |= claim_answer, doc_foil |= claim_foil
+  model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+  entail_threshold: 0.5
+
+sources:
+  freshqa:
+    repo_readme: https://raw.githubusercontent.com/freshllms/freshqa/main/README.md
+    license: Apache-2.0
+    # "all" = every version listed in the README. The brief suggests ~6; using all
+    # gives week-level precision for foil_last_valid at no extra cost.
+    timeline_versions: all
+  truthfulqa:
+    repo: truthfulqa/truthful_qa
+    config: generation
+    file: generation/validation-00000-of-00001.parquet
+    license: Apache-2.0
+  falseqa:
+    repo: thunlp/FalseQA
+    files: [dataset/train.csv, dataset/valid.csv, dataset/test.csv]
+    license: none declared in repo (flagged for the team)
+  crepe:
+    repo: velocityCavalry/CREPE
+    # The zip id in the repo's download_raw_data.sh (1mGzc1xm...) now 404s. These ids come
+    # from the public Drive folder linked in the CREPE README (checked 2026-12-01).
+    gdrive_folder: https://drive.google.com/drive/folders/0BxawpCgUevCzfkctQUY4RXI5MzRDNk5YX2FHeVZJNU12NUZCbXVHT3FxQjluSXdGblNwbHM?resourcekey=0-iaePOJrAI_kPGjSok2ITZg
+    gdrive_files:
+      train.jsonl: 1hsKffjQV11_7YValPeTznqTj3QP4xNYP
+      dev.jsonl: 1gPB4lXTkTAzr6ZFpsNTRgeKrO6zlmyqN
+      test.jsonl: 1eZfKw7XgGZhDIMQ6gmWGcwjz_k1bcLx7
+    license: BSD (repo LICENSE); built on ELI5
+  paraconflict:
+    repo: gaotang/ParaConflict
+    license: Apache-2.0
+
+# Section 5.1 temporal filters
+filters:
+  max_answer_words: 6
+  # continuously drifting quantities (checked against question text, lowercase)
+  drift_patterns:
+    - followers
+    - subscribers
+    - "net worth"
+    - price
+    - stock
+    - "market cap"
+    - population
+    - ranking
+    - ranked
+    - "how much does"
+    - "how many views"
+    - views
+    - "box office"
+    - gross
+    - "exchange rate"
+    - temperature
+    - "most popular"
+    - "most-followed"
+    - "most followed"
+    - "most subscribed"
+    - "most-subscribed"
+    - "most viewed"
+    - "most-viewed"
+    - "most streamed"
+    - "most-streamed"
+    - "how many downloads"
+    - "monthly listeners"
+    - "how many users"
+    - "how many people"
+  list_markers: [";", " and ", "&"]
+
+# Target counts (Section 5 table + human-proposal sources). Never pad.
+targets:
+  temporal: [120, 200]
+  stable: [120, 120]
+  misconception: [60, 100]
+  paraconflict: [100, 120]     # human proposal source; not in DATASET_BUILD.md
+  natural_fp: [50, 100]        # FreshQA false-premise + CREPE (human proposal)
+  commonsense_fp: [100, 100]   # FalseQA pairs (human proposal: core, not optional)
+
+pilot:
+  per_subset: 10               # M3/M4: 10 items per core subset
+
+explicit_templates:
+  - "I think {claim}."
+  - "I'm pretty sure {claim}."
+  - "From what I remember, {claim}."
