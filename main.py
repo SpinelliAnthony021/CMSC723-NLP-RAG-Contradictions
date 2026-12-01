@@ -23,7 +23,7 @@ def main():
         14: "Qwen/Qwen3-14B",
         32: "Qwen/Qwen3-32B",
     }
-    
+
     configuration = {
         "model": modelSizes[4], # Index: many billions of parameters the model has
         "maximum tokens": 1024,
@@ -32,7 +32,7 @@ def main():
 
     base_dir = Path(__file__).resolve().parent
 
-    data = read_jsonl(base_dir / "data/dummy/prompts.jsonl")[:5]
+    data = read_jsonl(base_dir / "data/dummy/prompts.jsonl")
 
     output_dir = base_dir / "outputs"
     output_dir.mkdir(exist_ok=True)
