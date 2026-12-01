@@ -1,13 +1,59 @@
+
+import json
+import time
+from pathlib import Path
 from pipeline import Pipeline
 
+
+def read_jsonl(file_path):
+    with open(file_path, "r", encoding="utf-8") as file:
+        return [
+            json.loads(line)
+            for line in file
+            if line.strip()
+        ]
+
 def main():
-    llm = Pipeline("Qwen/Qwen3-0.6B")
-    print(llm.response("Explain how to bake a cake in simple steps."))
+    configuration = {
+        "model": "Qwen/Qwen3-0.6B",
+        "maximum tokens": 1024,
+        "temperature": 0.0,
+    }
 
+    base_dir = Path(__file__).resolve().parent
 
+    data = read_jsonl(base_dir / "data/dummy/prompts.jsonl")[:5]
 
+    output_dir = base_dir / "outputs"
+    output_dir.mkdir(exist_ok=True)
 
+    model_name = configuration["model"].split("/")[-1]
+    output_path = output_dir / f"{model_name}_responses.jsonl"
 
+    llm = Pipeline(
+        configuration["model"],
+        configuration["maximum tokens"],
+        configuration["temperature"],
+    )
+
+    start_time = time.perf_counter()
+
+    with open(output_path, "w", encoding="utf-8") as file:
+        for i, result in enumerate(llm.respond(data), start=1):
+
+            file.write(json.dumps(result, ensure_ascii=False) + "\n")
+            file.flush()
+
+            print(f"[{i}/{len(data)}] {result['prompt_id']}")
+            print(result["response"])
+            print("-" * 60)
+
+    elapsed = time.perf_counter() - start_time
+
+    print(f"Completed {len(data)} prompts.")
+    print(f"Total inference time: {elapsed:.2f} seconds")
+    print(f"Average time per prompt: {elapsed / len(data):.2f} seconds")
+    print(f"Results saved to: {output_path}")
 
 
 if __name__ == "__main__":
