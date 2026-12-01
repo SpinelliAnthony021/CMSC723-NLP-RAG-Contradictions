@@ -14,8 +14,18 @@ def read_jsonl(file_path):
         ]
 
 def main():
+    # Various model sizes by billions of parameters
+    modelSizes = {
+        0.6: "Qwen/Qwen3-0.6B",
+        1.7: "Qwen/Qwen3-1.7B",
+        4: "Qwen/Qwen3-4B",
+        8: "Qwen/Qwen3-8B",
+        14: "Qwen/Qwen3-14B",
+        32: "Qwen/Qwen3-32B",
+    }
+    
     configuration = {
-        "model": "Qwen/Qwen3-0.6B",
+        "model": modelSizes[4], # Index: many billions of parameters the model has
         "maximum tokens": 1024,
         "temperature": 0.0,
     }
