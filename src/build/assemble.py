@@ -86,7 +86,8 @@ def write_review_sheet(items: list[Item], dest: Path) -> None:
                 "doc_foil": it.documents["doc_foil"].text if "doc_foil" in it.documents else "",
                 "answer": it.answer, "foil": it.foil, "source_question": it.source_question,
                 "foil_last_valid": it.foil_last_valid or "", "sensitive": it.tags.sensitive,
-                "decision": "", "notes": "",
+                "decision": "",
+                "notes": " | ".join(f"AUTO {f}" for f in (it.provenance.model_extra or {}).get("soft_flags", [])),
             })
 
 

@@ -36,8 +36,11 @@ def check_item(item: dict) -> list[RuleResult]:
     # Rule 1: minimal pairs
     if q.get("presup_true") and q.get("presup_false"):
         if polar:
+            # FalseQA pairs are human-written source pairs, already filtered at falseqa_min_ratio;
+            # the 0.85 bar (Section 6, rule 1) is for pairs the generator writes.
+            thr = 0.6 if item["subset"] == "commonsense_fp" else 0.85
             r = _ratio(q["presup_true"], q["presup_false"])
-            res.append(RuleResult("r1_minimal_pair", r >= 0.85, f"difflib={r:.2f}"))
+            res.append(RuleResult("r1_minimal_pair", r >= thr, f"difflib={r:.2f}"))
         else:
             exp = substitute(q["presup_true"], item_pairs(item))
             ok = exp == q["presup_false"]

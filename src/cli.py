@@ -35,6 +35,17 @@ def main(argv: list[str]) -> int:
     d.add_argument("--force", action="store_true")
     sub.add_parser("inspect", help="M1: print category tables for every source")
     sub.add_parser("dummy", help="write a small dummy dataset in the final format to data/dummy/")
+    cnd = sub.add_parser("candidates", help="M2: build the candidate pool (needs the generator server)")
+    cnd.add_argument("--only", nargs="*", default=None,
+                     choices=["freshqa", "misconception", "paraconflict", "natural_fp", "commonsense_fp"])
+    g = sub.add_parser("generate", help="M3: framings + documents for a selection of candidates")
+    grp = g.add_mutually_exclusive_group()
+    grp.add_argument("--pilot", action="store_true", default=True, help="10 items per subset (default)")
+    grp.add_argument("--all", action="store_true", help="every candidate")
+    sub.add_parser("validate", help="M4: hard rules, NLI entailment, LLM soft checks -> validation_report.md")
+    sub.add_parser("assemble", help="M4: export validated items to data/final/ (items, prompts, review sheet)")
+    ar = sub.add_parser("apply-review", help="merge review_sheet.csv decisions into data/final/")
+    ar.add_argument("sheets", nargs="+")
     args = ap.parse_args(argv)
 
     if args.stage == "download":
@@ -47,4 +58,24 @@ def main(argv: list[str]) -> int:
         from src.build.dummy import main as dummy_main
 
         dummy_main()
+    elif args.stage == "candidates":
+        from src.build.candidates import main as candidates_main
+
+        candidates_main(args.only)
+    elif args.stage == "generate":
+        from src.build.generate import main as generate_main
+
+        generate_main(pilot=not args.all)
+    elif args.stage == "validate":
+        from src.build.validate import main as validate_main
+
+        validate_main()
+    elif args.stage == "assemble":
+        from src.build.validate import export
+
+        export()
+    elif args.stage == "apply-review":
+        from src.build.apply_review import main as review_main
+
+        return review_main(args.sheets)
     return 0

@@ -1,0 +1,8 @@
+### system
+You are a careful fact checker. Decide whether a statement is false as of the given date. Judge the statement exactly as written. Reply with JSON only.
+### user
+Date: {{reference_date}}
+Statement: {{claim}}
+For comparison, the correct statement is: {{claim_answer}}
+
+Is the statement false as of the date, and is it a different claim from the correct statement (not just a rewording of it)? Reply as {"is_false": true or false, "reason": "<at most 15 words>"}.

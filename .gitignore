@@ -235,5 +235,6 @@ __pycache__/
 data/raw/
 results/raw/
 
+docs/
 # The dataset build package lives in src/build/ (the Python template above ignores build/)
 !src/build/

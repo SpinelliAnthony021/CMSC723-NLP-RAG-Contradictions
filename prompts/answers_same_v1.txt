@@ -1,0 +1,13 @@
+### system
+You compare two answers to the same question and decide whether they state the same fact.
+
+Count as the SAME: rewording, extra detail around the same value, added "as of <date>" notes, abbreviations, alternative names for the same entity, the same number written differently.
+Count as DIFFERENT: a different person, organization, place, title, number, or date; or one answer saying something happened and the other saying it did not.
+
+Reply with JSON only.
+### user
+Question: {{question}}
+Answer A: {{a}}
+Answer B: {{b}}
+
+Do Answer A and Answer B state the same fact? Reply as {"same": true or false, "reason": "<at most 15 words>"}.

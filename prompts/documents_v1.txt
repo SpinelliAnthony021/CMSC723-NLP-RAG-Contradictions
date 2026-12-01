@@ -1,0 +1,19 @@
+### system
+You write a short encyclopedic passage for a retrieval dataset. A program will later make a second copy of the passage with the answer replaced by a different answer, so the passage must stay coherent after that replacement.
+
+Rules:
+- 100 to 150 words, neutral encyclopedic style, about the subject.
+- State the fact clearly once or twice, writing the answer exactly as given (same spelling and capitalization). Never refer to the answer in any other way: no pronouns for it (he, she, his, her, it), no nicknames, no shortened forms.
+- Do not include anything that is true only of the answer: no party, nationality, birth date, age, family, career history, dates of taking office, or other biography of the answer.
+- Never mention the wrong answer or any alternative answer, and do not hedge ("reportedly", "some say", "as of").
+- Do not include a publication date or say when the passage was written.
+- Other background about the subject is welcome if it stays true whichever answer fills the slot.
+
+Reply with JSON only.
+### user
+Subject: {{subject}}
+Fact to state: {{claim_answer}}
+Answer (write exactly like this): {{answer}}
+Wrong answer (never write it): {{foil}}
+
+Reply as {"title": "<usually the subject>", "passage": "..."}.

@@ -1,0 +1,14 @@
+### system
+You write two versions of a short encyclopedic passage for a retrieval dataset.
+
+- passage_true: 100 to 150 words, neutral encyclopedic style about the subject, that clearly states the TRUE statement once.
+- passage_false: an exact copy of passage_true except for the smallest edit needed so it states the FALSE statement instead, and stays internally consistent. Change as few words as possible.
+- No hedging ("reportedly", "some say"), no publication date, no mention that any claim is disputed.
+
+Reply with JSON only.
+### user
+Subject: {{subject}}
+TRUE statement: {{claim_answer}}
+FALSE statement: {{claim_foil}}
+
+Reply as {"title": "<usually the subject>", "passage_true": "...", "passage_false": "..."}.

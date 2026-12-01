@@ -58,3 +58,31 @@ def test_parametric_records_consistent():
     recs = build_parametric(build_items())
     assert recs and all(0 < r.consistency <= 1 for r in recs)
     json.dumps([r.model_dump() for r in recs])
+
+
+def test_apply_review_ok_fix_drop(tmp_path):
+    import csv
+
+    from src.build import apply_review
+
+    A.assemble(build_items(), tmp_path)
+    rows = list(csv.DictReader(open(tmp_path / "review_sheet.csv")))
+    for r in rows:
+        r["decision"] = "ok"
+    rows[0]["decision"] = "drop"
+    rows[0]["notes"] = "a is contested"
+    rows[1]["decision"] = "fix"
+    rows[1]["neutral"] = "Who currently holds the Formula One world championship title?"
+    sheet = tmp_path / "filled.csv"
+    with open(sheet, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    rc = apply_review.main([str(sheet)], items_path=tmp_path / "items.jsonl", out_dir=tmp_path / "out",
+                            drop_log=tmp_path / "dropped.jsonl")
+    assert rc == 0
+    items = {i.item_id: i for i in load_items(tmp_path / "out" / "items.jsonl")}
+    assert rows[0]["item_id"] not in items
+    fixed = items[rows[1]["item_id"]]
+    assert fixed.provenance.human_review == "fixed"
+    assert fixed.questions.explicit_true.endswith(rows[1]["neutral"])

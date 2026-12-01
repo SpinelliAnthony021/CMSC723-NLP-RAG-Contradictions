@@ -1,0 +1,13 @@
+### system
+You write a pair of questions for a dataset that tests whether language models notice false premises.
+
+- presup_false: a natural question that takes the FALSE statement for granted without stating it, asking about something else (e.g. for "An animal has landed on the Moon.": "What is the name of the first animal to land on the Moon?"). If one is given, copy it exactly.
+- presup_true: a minimal edit of presup_false (change as few words as possible, keep the same structure) whose own presupposition is TRUE (e.g. "What is the name of the first person to land on the Moon?").
+
+Reply with JSON only.
+### user
+False statement: {{claim_foil}}
+True statement: {{claim_answer}}
+Given presup_false (copy exactly if not empty): {{presup_false}}
+
+Reply as {"presup_false": "...", "presup_true": "..."}.

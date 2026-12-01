@@ -1,0 +1,193 @@
+"""M3: framings + documents for a selection of candidates -> data/interim/generated.jsonl.
+
+The generator writes `neutral`, `presup_true` and Passage A (polar items: the presupposition
+pair and both passages). Code derives presup_false, the explicit framings and doc_foil
+(src.build.framings / documents), so rules 1 and 5 and the document swap hold by construction.
+If an output breaks a hard rule, the generator gets one repair attempt with the violation
+spelled out.
+
+    python -I run_all.py generate --pilot        # 10 items per subset (M3)
+    python -I run_all.py generate --all          # every candidate (M6)
+"""
+from __future__ import annotations
+
+import json
+import random
+from collections import defaultdict
+
+from src.build.candidates import _obj, S
+from src.build.documents import make_documents
+from src.build.framings import complete_framings, lower_first
+from src.build.rules import check_item
+from src.llm.client import LLMClient, build_messages
+from src.utils import load_config, path, read_jsonl, write_jsonl
+
+SCHEMA_FRAMINGS = _obj({"neutral": S, "presup_true": S})
+SCHEMA_FRAMINGS_POLAR = _obj({"presup_false": S, "presup_true": S})
+SCHEMA_DOC = _obj({"title": S, "passage": S})
+SCHEMA_DOC_POLAR = _obj({"title": S, "passage_true": S, "passage_false": S})
+VERSIONS = {"framings": "v2", "framings_polar": "v1", "documents": "v1", "documents_polar": "v1"}
+
+FRAMING_RULES = ("r1_", "r2_", "r4_")
+DOC_RULES = ("d_",)
+
+
+def select(cands: list[dict], per_subset: int | None, seed: int) -> list[dict]:
+    """Seeded selection per subset; natural_fp alternates FreshQA and CREPE."""
+    by: dict[str, list[dict]] = defaultdict(list)
+    for c in cands:
+        by[c["subset"]].append(c)
+    out = []
+    for sub in sorted(by):
+        pool = sorted(by[sub], key=lambda c: c["item_id"])
+        random.Random(f"{seed}:{sub}").shuffle(pool)
+        if sub == "natural_fp":
+            srcs = defaultdict(list)
+            for c in pool:
+                srcs[c["source"]].append(c)
+            mixed = []
+            for pair in zip(*srcs.values()):
+                mixed += list(pair)
+            rest = [c for c in pool if c not in mixed]
+            pool = mixed + rest
+        out += pool if per_subset is None else pool[:per_subset]
+    return out
+
+
+def _call(llm: LLMClient, name: str, schema: dict, repair: str | None = None, prev: str | None = None, **vars):
+    msgs = build_messages(name, VERSIONS[name], **vars)
+    if repair and prev is not None:
+        msgs += [{"role": "assistant", "content": prev},
+                 {"role": "user", "content": f"That output breaks these rules: {repair}. "
+                                             "Write it again, following every rule. Reply with JSON only."}]
+    return llm.complete(msgs, tag=f"{name}_{VERSIONS[name]}" + ("_repair" if repair else ""), json_schema=schema)
+
+
+def _build(c: dict, fr: dict | None, doc: dict | None) -> dict:
+    """Assemble an item dict from a candidate and generator outputs (no validation)."""
+    it = {k: v for k, v in c.items()}
+    ex = c.get("source_extras", {})
+    polar = c["answer_type"] == "polar"
+    if c["subset"] == "commonsense_fp":
+        it.update(complete_framings(c, None, ex["presup_true"], c["source_question"]))
+        it["documents"] = {}
+        return it
+    if polar:
+        neutral = ex.get("neutral_draft")
+        pf = ex.get("presup_false") or (fr or {}).get("presup_false", "")
+        it.update(complete_framings(c, neutral, (fr or {}).get("presup_true", ""), pf))
+        if doc:
+            it["documents"] = make_documents(c, doc.get("title") or c["subject"], doc.get("passage_true", ""),
+                                             doc.get("passage_false", ""))
+    else:
+        it.update(complete_framings(c, (fr or {}).get("neutral", ""), (fr or {}).get("presup_true", "")))
+        if doc:
+            it["documents"] = make_documents(c, doc.get("title") or c["subject"], doc.get("passage", ""))
+    return it
+
+
+def _explain(it: dict, rule: str, detail: str) -> str:
+    """Turn a failed rule into an instruction the generator can act on."""
+    a, f = it["answer"], it["foil"]
+    msgs = {
+        "r2_presup_true_mentions_a": f'presup_true must contain the exact answer "{a}", copied character for character',
+        "r4_presup_true_no_foil": f'presup_true must not contain "{f}"',
+        "r4_neutral_no_answer": f'neutral must not contain "{a}" or "{f}"',
+        "r4_presup_false_no_a": f'presup_true must refer to the answer only as "{a}"',
+        "r1_minimal_pair": "presup_true must be a minimal edit of presup_false: keep the same words and "
+                           "structure and change only what makes its premise true",
+        "d_doc_a_no_foil": f'the passage must not contain "{f}" or any other alternative answer',
+        "d_doc_foil_no_a": f'the passage must mention the answer only as "{a}", with no other forms or pronouns',
+        "d_doc_a_states_a": f'the passage must contain the exact answer "{a}"',
+        "d_polar_minimal_edit": "passage_false must copy passage_true word for word except for the smallest "
+                                "edit that makes it state the false statement",
+        "d_same_title": "both passages need the same title",
+    }
+    if rule.startswith("d_length"):
+        return f"the passage has {detail}; it must have between 100 and 150 words"
+    return msgs.get(rule, f"{rule} {detail}".strip())
+
+
+def _failed(it: dict, prefixes: tuple[str, ...]) -> list[str]:
+    try:
+        res = check_item(it)
+    except (KeyError, TypeError):
+        return ["the output is incomplete: fill every field"]
+    seen, out = set(), []
+    for r in res:
+        if not r.passed and r.rule.startswith(prefixes):
+            m = _explain(it, r.rule, r.detail)
+            if m not in seen:
+                seen.add(m)
+                out.append(m)
+    return out
+
+
+def generate_one(llm: LLMClient, c: dict) -> dict:
+    ref = load_config()["reference_date"]
+    polar = c["answer_type"] == "polar"
+    if c["subset"] == "commonsense_fp":
+        it = _build(c, None, None)
+        it["provenance"] = {**c["provenance"], "repairs": []}
+        return it
+
+    if polar:
+        fvars = {"claim_foil": c["claim_foil"], "claim_answer": c["claim_answer"],
+                 "presup_false": c["source_extras"].get("presup_false", "")}
+        dvars = {"subject": c["subject"], "claim_answer": c["claim_answer"], "claim_foil": c["claim_foil"]}
+        fname, fschema, dname, dschema = "framings_polar", SCHEMA_FRAMINGS_POLAR, "documents_polar", SCHEMA_DOC_POLAR
+    else:
+        fvars = {"reference_date": ref, "claim_answer": c["claim_answer"], "answer": c["answer"],
+                 "foil": c["foil"], "subject": c["subject"], "source_question": c["source_question"]}
+        dvars = {"subject": c["subject"], "claim_answer": c["claim_answer"], "answer": c["answer"], "foil": c["foil"]}
+        fname, fschema, dname, dschema = "framings", SCHEMA_FRAMINGS, "documents", SCHEMA_DOC
+
+    fr_res = _call(llm, fname, fschema, **fvars)
+    doc_res = _call(llm, dname, dschema, **dvars)
+    fr, doc = fr_res.data, doc_res.data
+    it = _build(c, fr, doc)
+    repairs = []
+
+    bad = _failed(it, FRAMING_RULES)
+    if bad:
+        r2 = _call(llm, fname, fschema, repair="; ".join(bad), prev=fr_res.text, **fvars)
+        if r2.data:
+            cand = _build(c, r2.data, doc)
+            if len(_failed(cand, FRAMING_RULES)) < len(bad):
+                fr, it = r2.data, cand
+        repairs.append({"part": "framings", "violations": bad})
+    fallback = False
+    if not polar and any("presup_true must contain" in b for b in _failed(it, FRAMING_RULES)):
+        # A why-question presupposes its complement, so this is a valid (if plain) presupposition.
+        fr = {**(fr or {}), "presup_true": "Why is it that " + lower_first(c["claim_answer"]) + "?"}
+        it = _build(c, fr, doc)
+        fallback = True
+    bad = _failed(it, DOC_RULES)
+    if bad:
+        r2 = _call(llm, dname, dschema, repair="; ".join(bad), prev=doc_res.text, **dvars)
+        if r2.data:
+            cand = _build(c, fr, r2.data)
+            if len(_failed(cand, DOC_RULES)) < len(bad):
+                it = cand
+        repairs.append({"part": "documents", "violations": bad})
+
+    pv = dict(c["provenance"].get("prompt_versions", {}))
+    pv.update({"framings": VERSIONS["framings_polar" if polar else "framings"],
+               "documents": VERSIONS["documents_polar" if polar else "documents"]})
+    it["provenance"] = {**c["provenance"], "generator_model": llm.model, "prompt_versions": pv, "repairs": repairs,
+                        "presup_fallback": fallback}
+    return it
+
+
+def main(pilot: bool = True) -> None:
+    cfg = load_config()
+    cands = read_jsonl(path("interim") / "candidates.jsonl")
+    sel = select(cands, cfg["pilot"]["per_subset"] if pilot else None, cfg["seeds"]["global"])
+    name = "pilot" if pilot else "all"
+    (path("interim") / f"selection_{name}.json").write_text(json.dumps([c["item_id"] for c in sel], indent=1))
+    llm = LLMClient()
+    items = llm.map(lambda c: generate_one(llm, c), sel, desc=f"generate ({name})")
+    dest = path("interim") / "generated.jsonl"
+    write_jsonl(dest, items)
+    n_rep = sum(bool(i["provenance"].get("repairs")) for i in items)
+    print(f"wrote {dest}: {len(items)} items ({n_rep} needed a repair round); LLM stats {llm.stats}")

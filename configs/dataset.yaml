@@ -28,17 +28,28 @@ seeds:
 generator:
   base_url: http://localhost:8000/v1
   api_key_env: GENERATOR_API_KEY   # vLLM accepts any key; free endpoints need a real one
-  model: google/gemma-3-12b-it      # placeholder until the team picks; override with GENERATOR_MODEL
+  # Local development run: Qwen3-8B-AWQ on the 16 GB laptop GPU (already cached). Qwen3-8B
+  # is also an evaluated model, so a Slurm rerun with a larger model (e.g. Qwen3-32B, or a
+  # non-Qwen/non-Llama family) is recommended before freezing; the cache is keyed by model,
+  # so switching models reruns cleanly. Override with GENERATOR_MODEL / GENERATOR_BASE_URL.
+  model: Qwen/Qwen3-8B-AWQ
+  extra_body:
+    chat_template_kwargs: {enable_thinking: false}   # Qwen3: no reasoning trace for build steps
   temperature: 0.0                  # build steps are greedy
   max_tokens: 1200
   request_timeout_s: 300
   max_retries: 6
-  concurrency: 8                    # parallel requests to the server
+  concurrency: 24                   # parallel requests to the server (not part of the cache key)
 
 nli:
   # Section 7 entailment check: doc_a |= claim_answer, doc_foil |= claim_foil
   model: MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+  revision: b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7
   entail_threshold: 0.5
+  contradiction_threshold: 0.5   # polar items: P(claim_answer contradicts claim_foil)
+
+validation:
+  llm_checks_hard: false   # LLM presupposition/coherence self-checks flag items instead of dropping them
 
 sources:
   freshqa:
@@ -72,7 +83,8 @@ sources:
 
 # Section 5.1 temporal filters
 filters:
-  max_answer_words: 6
+  max_answer_words: 6                  # FreshQA (Section 5.1)
+  max_answer_words_misconception: 8    # TruthfulQA answers are short phrases ("regulate their temperature")
   # continuously drifting quantities (checked against question text, lowercase)
   drift_patterns:
     - followers
@@ -104,7 +116,17 @@ filters:
     - "monthly listeners"
     - "how many users"
     - "how many people"
-  list_markers: [";", " and ", "&"]
+  # a temporal question whose answer changed more than this many times across the ~68
+  # FreshQA versions is a continuously drifting quantity (exoplanet counts, citations, ...)
+  max_segments: 6
+
+sampling:
+  paraconflict_per_category: 20   # 6 categories -> 120 candidates
+  crepe_sample: 150               # CREPE dev+test false-presupposition questions sent to the LLM
+  crepe_max_words: 25
+  falseqa_sample: 120             # FalseQA test pairs sent to the LLM (target 100)
+  falseqa_min_ratio: 0.6
+  falseqa_max_words: 30
 
 # Target counts (Section 5 table + human-proposal sources). Never pad.
 targets:

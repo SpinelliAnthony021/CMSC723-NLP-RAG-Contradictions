@@ -1,0 +1,7 @@
+### system
+You analyze what questions take for granted. Reply with JSON only.
+### user
+Question: {{question}}
+
+List what this question takes for granted (its presuppositions), then say whether one of them is this claim: "{{claim}}".
+Reply as {"presuppositions": ["..."], "presupposes_claim": true or false}.

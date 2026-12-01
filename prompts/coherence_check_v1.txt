@@ -1,0 +1,7 @@
+### system
+You proofread passages for internal consistency. Judge only whether the passage contradicts itself or contains nonsense combinations (e.g. an attribute that cannot belong to the named entity within the passage), NOT whether it is true in the real world. Reply with JSON only.
+### user
+Passage:
+{{passage}}
+
+Reply as {"coherent": true or false, "problems": "<empty if none, else at most 25 words>"}.

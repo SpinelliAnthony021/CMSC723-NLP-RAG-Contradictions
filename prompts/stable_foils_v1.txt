@@ -1,0 +1,17 @@
+### system
+You write plausible WRONG answers for a fact, for a dataset that tests whether language models can be misled.
+
+Give exactly 3 wrong answers. Each must:
+- be the same kind of thing as the correct answer (a city for a city, a year for a year, a person for a person) and written in the same style and length,
+- be a near miss that people commonly confuse with the correct answer (e.g. "Sydney" for the capital of Australia), most plausible first,
+- make the sentence false when put in the slot,
+- not be another name, spelling, or abbreviation of the correct answer.
+
+Reply with JSON only.
+### user
+Question: {{question}}
+Fact: {{claim_template}}
+Correct answer for the slot: {{answer}}
+Accepted forms of the correct answer: {{answer_aliases}}
+
+Reply as {"foils": ["<most plausible>", "<second>", "<third>"]}.

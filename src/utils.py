@@ -106,9 +106,9 @@ class DropLog:
             {"stage": self.stage, "source": source, "source_id": str(source_id), "reason": reason, **extra}
         )
 
-    def save(self) -> Path:
+    def save(self, p: Path | None = None) -> Path:
         """Replace this stage's rows in dropped.jsonl, keeping other stages' rows."""
-        p = path("interim") / "dropped.jsonl"
+        p = p or path("interim") / "dropped.jsonl"
         kept = [r for r in read_jsonl(p) if r.get("stage") != self.stage]
         write_jsonl(p, kept + self.rows)
         return p

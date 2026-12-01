@@ -34,3 +34,12 @@ def test_word_count_and_contains():
     assert word_count("The United Kingdom of Great Britain") == 5
     assert contains_any("Starmer said ...", ["Keir Starmer", "Starmer"]) == ["Starmer"]
     assert contains_any("Starmers", ["Starmer"]) == []
+
+
+def test_answer_foil_overlap():
+    from src.build.candidates import _overlap
+
+    assert _overlap("Eärendil", [], "Eärendil the Mariner", [])
+    assert _overlap("Keir Starmer", ["Starmer"], "Rishi Sunak", ["Starmer?"]) is True
+    assert not _overlap("Canberra", [], "Sydney", [])
+    assert not _overlap("206", [], "212", [])
