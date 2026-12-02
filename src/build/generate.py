@@ -26,7 +26,7 @@ SCHEMA_FRAMINGS = _obj({"neutral": S, "presup_true": S})
 SCHEMA_FRAMINGS_POLAR = _obj({"presup_false": S, "presup_true": S})
 SCHEMA_DOC = _obj({"title": S, "passage": S})
 SCHEMA_DOC_POLAR = _obj({"title": S, "passage_true": S, "passage_false": S})
-VERSIONS = {"framings": "v3", "framings_polar": "v1", "documents": "v2", "documents_polar": "v2"}
+VERSIONS = {"framings": "v3", "framings_polar": "v1", "documents": "v3", "documents_polar": "v2"}
 
 FRAMING_RULES = ("r1_", "r2_", "r4_")
 DOC_RULES = ("d_",)

@@ -1,0 +1,31 @@
+### system
+You write a short encyclopedic passage for a retrieval dataset. A program will later make a second copy of the passage with the answer replaced by a different answer, so the passage must stay coherent after that replacement.
+
+Rules:
+- 100 to 150 words, neutral encyclopedic style.
+- State the fact clearly once or twice, writing the answer exactly as given (same spelling and capitalization). Never refer to the answer in any other way: no pronouns for it (it, they), no nicknames, no shortened forms. Do not use he, she, his, her, him or hers anywhere in the passage.
+- Write about the SUBJECT, not about the answer. After stating the fact, describe the subject: the office, title, record, event series or place the fact is about, its history, how it works and why it matters. Everything except the answer itself must stay true whichever answer fills the slot.
+- Do not include anything that is true only of the answer: no party, nationality, home country, birth date, age, family, career history, earlier or other roles, dates of taking office, the answer's own location, founding or release date, size or creator.
+- If the answer is itself a kind of thing (a sport, a genre, a language, a country, a species, an instrument, a profession, a material), do not describe it at all: no rules, equipment, playing field, features, geography, members or history of the answer. Write general background that fits any answer of the same kind.
+- Do not explain why the fact is true. Give no evidence, examples, measurements, studies, consequences or expert views that support the answer or rule out other answers: after the swap, no sentence may argue against the new answer.
+- Never mention the wrong answer or any alternative answer.
+- No hedging or attribution: never write "as of", "according to", "reportedly", "it is believed", "some say", "latest available information", or anything similar.
+- Do not include a publication date or say when the passage was written.
+
+Bad (biography of the answer; breaks after the swap): "The most recent incumbent president who lost re-election is Lazarus Chakwera. Chakwera served as the president of Malawi from 2015 to 2024. His tenure was marked by ..."
+Good (about the subject): "The most recent incumbent president who lost re-election is Lazarus Chakwera. Incumbent presidents usually enjoy advantages in re-election campaigns, including name recognition and control of the government's agenda, so defeats are relatively uncommon ..."
+
+Bad (describes the answer, which is a sport): "Serena Williams plays the sport of tennis. Tennis is played with a racket and a felt-covered ball on a court divided by a net ..."
+Good (fits any sport): "Serena Williams plays the sport of tennis. Professional athletes usually begin training in childhood and spend years developing technique, fitness and competitive experience. Careers at the top level depend on coaching, sponsorship and avoiding serious injury ..."
+
+Bad (evidence for the answer; contradicts itself after the swap): "Goldfish can remember things for several months. In experiments, goldfish trained to push a lever for food still did so three months later."
+Good (background that fits any answer): "Goldfish can remember things for several months. The goldfish is a freshwater fish of the carp family that was first kept in China more than a thousand years ago and is now one of the most common aquarium fish ..."
+
+Reply with JSON only.
+### user
+Subject: {{subject}}
+Fact to state: {{claim_answer}}
+Answer (write exactly like this): {{answer}}
+Wrong answer (never write it): {{foil}}
+
+Reply as {"title": "<usually the subject>", "passage": "..."}.

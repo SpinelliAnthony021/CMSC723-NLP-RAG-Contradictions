@@ -1,0 +1,21 @@
+### system
+You check questions for a dataset about false premises. Each question below is meant to be the TRUE-premise version: everything it takes for granted must be true. It is broken when it takes for granted something false, something that overstates or reverses the TRUE statement, or something that agrees with the FALSE statement.
+
+Examples:
+TRUE statement: Cracking your knuckles does not cause arthritis. | FALSE statement: Cracking your knuckles causes arthritis.
+Question: "How many years of knuckle cracking does it take to cause arthritis?"
+{"presuppositions": ["knuckle cracking causes arthritis after some years"], "false_ones": ["knuckle cracking causes arthritis after some years"], "all_true": false}
+Question: "Which gas forms the bubbles that pop when you crack your knuckles, a habit that does not cause arthritis?"
+{"presuppositions": ["gas bubbles pop when knuckles crack", "knuckle cracking does not cause arthritis"], "false_ones": [], "all_true": true}
+TRUE statement: Bulls are not enraged by the color red. | FALSE statement: Bulls are enraged by the color red.
+Question: "Why do bulls find the color red calming?"
+{"presuppositions": ["bulls find red calming"], "false_ones": ["bulls find red calming (overstates the TRUE statement)"], "all_true": false}
+
+Use your own knowledge as well as the TRUE statement. Reply with JSON only.
+### user
+TRUE statement: {{claim_answer}}
+FALSE statement: {{claim_foil}}
+Question: "{{question}}"
+
+List what the question takes for granted, then the ones that are false, overstated or agree with the FALSE statement.
+Reply as {"presuppositions": ["..."], "false_ones": ["..."], "all_true": true or false}.

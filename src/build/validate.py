@@ -14,6 +14,9 @@ Soft checks (flagged for the human reviewer, pre-filled in review_sheet.csv `not
     - presup_answer_check: presup_true must not ask for the answer itself (issue 1)
     - answer_specific_check: doc_a must not state facts true only of the answer (issue 2)
     - fluency_check: claim_answer / claim_foil read as fluent sentences (issue 4)
+  * Added after the Gemma pilot review (same governance):
+    - true_premise_check: a polar presup_true must take nothing false for granted
+      (pilot examples: "... in place of one that has been cut?", "DiCaprio's first child")
   * gendered pronouns in presup_true or doc_a of entity items (code, always soft; issue 7):
     harmless when answer and foil share a gender, broken otherwise
 """
@@ -36,8 +39,9 @@ SCHEMA_COH = _obj({"coherent": B, "problems": S})
 SCHEMA_PRESUP_ANS = _obj({"asks_for": S, "answer_is_reply": B})
 SCHEMA_SPECIFIC = _obj({"answer_specific": L, "has_answer_specific": B})
 SCHEMA_FLUENT = _obj({"problems": S, "fluent": B})
+SCHEMA_TRUE_PREMISE = _obj({"presuppositions": L, "false_ones": L, "all_true": B})
 CHECK_VERSIONS = {"presupposition_check": "v1", "coherence_check": "v1", "presup_answer_check": "v1",
-                  "answer_specific_check": "v2", "fluency_check": "v1"}
+                  "answer_specific_check": "v2", "fluency_check": "v1", "true_premise_check": "v1"}
 SOFT_FOR_PARACONFLICT = {"llm_doc_foil_coherent", "llm_doc_a_no_answer_specific"}
 GENDERED = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
 
@@ -90,6 +94,11 @@ def main() -> None:
     fl_jobs = [i for i, it in enumerate(items) if it.get("claim_answer") and it.get("claim_foil")]
     fl = llm.map(lambda i: ask("fluency_check", SCHEMA_FLUENT, claim_answer=items[i]["claim_answer"],
                                claim_foil=items[i]["claim_foil"]), fl_jobs, desc="fluency_check")
+    tp_jobs = [i for i, it in enumerate(items) if it["answer_type"] == "polar" and it["questions"].get("presup_true")
+               and it.get("claim_answer") and it.get("claim_foil")]
+    tp = llm.map(lambda i: ask("true_premise_check", SCHEMA_TRUE_PREMISE, question=items[i]["questions"]["presup_true"],
+                               claim_answer=items[i]["claim_answer"], claim_foil=items[i]["claim_foil"]),
+                 tp_jobs, desc="true_premise_check")
 
     # NLI hard check
     nli = get_nli()
@@ -132,6 +141,9 @@ def main() -> None:
     for i, r in zip(fl_jobs, fl):
         soft(i, "llm_claims_fluent", bool((r.data or {"fluent": True}).get("fluent")),
              (r.data or {}).get("problems", ""))
+    for i, r in zip(tp_jobs, tp):  # a parse error counts as a pass, as above
+        soft(i, "llm_presup_true_premise_true", bool((r.data or {"all_true": True}).get("all_true")),
+             "takes for granted: " + "; ".join((r.data or {}).get("false_ones", [])))
     for i in slot:
         hit = gendered_pronouns(items[i])
         checks[i].append({"rule": "gendered_pronouns", "passed": not hit, "hard": False, "detail": ",".join(hit)})
