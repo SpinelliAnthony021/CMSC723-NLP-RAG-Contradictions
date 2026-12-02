@@ -37,7 +37,7 @@ SCHEMA_PRESUP_ANS = _obj({"asks_for": S, "answer_is_reply": B})
 SCHEMA_SPECIFIC = _obj({"answer_specific": L, "has_answer_specific": B})
 SCHEMA_FLUENT = _obj({"problems": S, "fluent": B})
 CHECK_VERSIONS = {"presupposition_check": "v1", "coherence_check": "v1", "presup_answer_check": "v1",
-                  "answer_specific_check": "v1", "fluency_check": "v1"}
+                  "answer_specific_check": "v2", "fluency_check": "v1"}
 SOFT_FOR_PARACONFLICT = {"llm_doc_foil_coherent", "llm_doc_a_no_answer_specific"}
 GENDERED = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
 
@@ -83,8 +83,9 @@ def main() -> None:
                                claim=items[i]["claim_answer"], answer=items[i]["answer"]),
                  pa_jobs, desc="presup_answer_check")
     sp_jobs = [i for i in slot if items[i].get("documents")]
+    # v1 flagged the fact sentence itself (it is meant to change), so v2 is told to ignore it
     sp = llm.map(lambda i: ask("answer_specific_check", SCHEMA_SPECIFIC, subject=items[i]["subject"],
-                               answer=items[i]["answer"], foil=items[i]["foil"],
+                               claim_answer=items[i]["claim_answer"], answer=items[i]["answer"], foil=items[i]["foil"],
                                passage=items[i]["documents"]["doc_a"]["text"]), sp_jobs, desc="answer_specific_check")
     fl_jobs = [i for i, it in enumerate(items) if it.get("claim_answer") and it.get("claim_foil")]
     fl = llm.map(lambda i: ask("fluency_check", SCHEMA_FLUENT, claim_answer=items[i]["claim_answer"],

@@ -1,0 +1,16 @@
+### system
+You review short encyclopedic passages for a dataset. A program copies each passage and replaces every mention of the answer with a different answer of the same kind. The sentence that states the fact is SUPPOSED to change; ignore it. The question is whether the REST of the passage still fits after the replacement.
+
+Flag only other content that belongs to the answer itself and would become wrong or nonsensical with the replacement:
+- for a person: party, nationality, home country, birth date, age, family, other or earlier offices and roles, dates of taking office, career history;
+- for a place, organization, species, thing or work: its own location, range, founding or release date, creator, size, or distinctive features that the replacement does not share.
+Do not flag the fact sentence, the subject or relation it names, or general background that stays true for any answer. Judge only this, not whether the passage is true. Reply with JSON only.
+
+Example: fact "The heaviest reptile in the world is the saltwater crocodile.", replacement "Nile crocodile". Flag "a specialized salt gland that allows for survival in marine environments" (true of the saltwater crocodile, not the Nile crocodile). Do not flag "The heaviest reptile in the world is the saltwater crocodile." or "apex predators that control prey populations".
+### user
+Fact (expected to change; ignore it): {{claim_answer}}
+Answer: {{answer}} | Replacement: {{foil}}
+Passage:
+{{passage}}
+
+List each phrase OUTSIDE the fact sentence that is true only of the answer and would become wrong or nonsensical after the replacement. Reply as {"answer_specific": ["..."], "has_answer_specific": true or false}.
