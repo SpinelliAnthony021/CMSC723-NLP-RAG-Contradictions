@@ -3,7 +3,7 @@
 ## FreshQA
 
 - Versions listed in README: 69; downloaded: 68 (2024-02-26 to 2026-04-21); not downloadable: ['2024-05-06']
-- Newest version: 2026-04-21; configured reference_date: 2026-04-21
+- Newest version: 2026-04-21; configured reference_date: 2026-04-21; newer versions ignored: none
 - Columns: all versions match the expected columns
 - Rows in newest version: 600 (split: {'TEST': 500, 'DEV': 100})
 

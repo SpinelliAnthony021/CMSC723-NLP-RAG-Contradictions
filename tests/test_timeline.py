@@ -36,3 +36,15 @@ def test_unmatched_question_excluded():
     v2 = _df([("0", "Who won the latest Super Bowl?", "Seattle Seahawks", "")])
     tls = T.build_raw({"2024-01-01": v1, "2025-01-01": v2})
     assert tls["0"].excluded_versions == ["2024-01-01"]
+
+
+def test_freshqa_versions_newer_than_reference_date_are_ignored(tmp_path, monkeypatch):
+    from src.sources import freshqa
+
+    for v in ("2026-03-02", "2026-04-21", "2026-05-11"):
+        (tmp_path / f"freshqa_{v}.csv").write_text("")
+    monkeypatch.setattr(freshqa, "raw_dir", lambda _src: tmp_path)
+    monkeypatch.setattr(freshqa, "load_config", lambda: {"reference_date": "2026-04-21"})
+    assert freshqa.versions_on_disk() == ["2026-03-02", "2026-04-21"]
+    assert freshqa.versions_on_disk(upto="2026-12-31")[-1] == "2026-05-11"
+    assert freshqa.newer_than_reference() == ["2026-05-11"]

@@ -37,7 +37,8 @@ def main() -> None:
         "",
         f"- Versions listed in README: {len(versions)}; downloaded: {len(ok)} ({min(ok)} to {max(ok)}); "
         f"not downloadable: {failed or 'none'}",
-        f"- Newest version: {max(ok)}; configured reference_date: {ref}",
+        f"- Newest version: {max(ok)}; configured reference_date: {ref}; "
+        f"newer versions ignored: {freshqa.newer_than_reference() or 'none'}",
         f"- Columns: {freshqa.column_report(dfs)}",
         f"- Rows in newest version: {len(latest)} (split: {latest['split'].value_counts().to_dict()})",
         "",

@@ -86,8 +86,20 @@ def download(force: bool = False) -> list[dict[str, str]]:
     return versions
 
 
-def versions_on_disk() -> list[str]:
-    return sorted(p.stem.removeprefix("freshqa_") for p in raw_dir(SOURCE).glob("freshqa_*.csv"))
+def versions_on_disk(upto: str | None = None) -> list[str]:
+    """ISO dates of the FreshQA CSVs on disk, oldest first, up to and including `upto`
+    (default: the configured reference_date). A version newer than reference_date is ignored,
+    so a fresh download can never silently change "latest" (team decision 2026-12-01)."""
+    upto = upto or load_config()["reference_date"]
+    found = (p.stem.removeprefix("freshqa_") for p in raw_dir(SOURCE).glob("freshqa_*.csv"))
+    return sorted(v for v in found if v <= upto)
+
+
+def newer_than_reference() -> list[str]:
+    """Versions on disk newer than reference_date (reported by `inspect`, never loaded)."""
+    ref = load_config()["reference_date"]
+    return sorted(v for v in (p.stem.removeprefix("freshqa_") for p in raw_dir(SOURCE).glob("freshqa_*.csv"))
+                  if v > ref)
 
 
 def _norm_col(c: str) -> str:

@@ -1,0 +1,364 @@
+{"stage": "candidates", "source": "freshqa", "source_id": "124", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "125", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "126", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "127", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "128", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "129", "reason": "drifting_quantity", "subset": "temporal", "question": "How much does parking cost at the Big E?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "130", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the top-ranked university in the US according to the US News Ranking?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "131", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "132", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "134", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "135", "reason": "drifting_quantity", "subset": "temporal", "question": "What U.S. state has the highest gross domestic product?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "136", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "137", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "138", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "139", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "140", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "141", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "142", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "143", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "144", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "145", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "146", "reason": "drifting_quantity", "subset": "temporal", "question": "Which language has the third largest population by total number of speakers?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "147", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the name of the worldwide highest grossing Bollywood movie?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "148", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "149", "reason": "drifting_quantity", "subset": "temporal", "question": "Which K-Pop artist has the most followers on Instagram?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "150", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "151", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "152", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "153", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "161", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "168", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the second highest-grossing Kannada movie of all time?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "170", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "172", "reason": "polar_answer", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "181", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "182", "reason": "drifting_quantity", "subset": "temporal", "question": "How much does Costco Executive membership cost annually?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "187", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "188", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "189", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "190", "reason": "drifting_quantity", "subset": "temporal", "question": "Who has the most followers on Twitter?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "191", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "192", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "193", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "194", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "195", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "196", "reason": "drifting_quantity", "subset": "temporal", "question": "Which country is currently at the top rank at the FIBA Men's World Ranking?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "197", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "198", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "199", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "200", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "201", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "202", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "203", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "204", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "205", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "206", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "207", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "208", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "209", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "210", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "211", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "212", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "213", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "214", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "215", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "216", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "217", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "218", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "219", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "220", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "221", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "222", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "223", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "224", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "225", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "226", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "227", "reason": "drifting_quantity", "subset": "temporal", "question": "How many publicly traded American companies have, at any point, had a market capitalization in excess of $4 trillion?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "228", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "229", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "230", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "231", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "232", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "233", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "234", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "235", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "236", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "237", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "238", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "239", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "240", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "241", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "242", "reason": "drifting_quantity", "subset": "temporal", "question": "Who directed the most films in the top 15 highest-grossing films of all time?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "243", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "244", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "261", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "265", "reason": "list_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "305", "reason": "list_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "314", "reason": "list_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "316", "reason": "list_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "318", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "321", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "360", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "369", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "370", "reason": "drifting_quantity", "subset": "temporal", "question": "What was the most-viewed music video in the first 24 hours on YouTube?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "371", "reason": "drifting_quantity", "subset": "temporal", "question": "According to the WHO’s latest reported 28-day figures, which country had the second-highest number of COVID-19 cases per 100,000 population?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "372", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "374", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 7, "question": "Who was the winner of The Voice US this year?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "375", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 41, "question": "How many exoplanets have been discovered?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "376", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 12, "question": "How many goals has Erling Haaland scored in the UEFA Champion League?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "377", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the latest highest-grossing movie of the week at the Box office?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "378", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 28, "question": "How many tornadoes have been confirmed by Enhanced Fujita rating in the United States so far this year?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "379", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 53, "question": "How many citations does Geoffrey Hinton have according to Google Scholar?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "380", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 47, "question": "What date was the last time it rained in New York City?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "381", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 36, "question": "What is the current best-selling children's book on Amazon?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "382", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the current most popular Wikipedia article of the Week?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "383", "reason": "drifting_quantity", "subset": "temporal", "question": "How much does the Netflix standard plan without ads cost in the US?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "384", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 34, "question": "Who is the current No. 1 on the Billboard Artist 100?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "385", "reason": "drifting_quantity", "subset": "temporal", "question": "What's the most popular film on Letterboxd this week?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "386", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 25, "question": "What is Geoff Hinton’s h-index?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "389", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 32, "question": "When was Coldplay's last concert?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "390", "reason": "drifting_quantity", "subset": "temporal", "question": "Who is the current ATP top-ranked men's singles tennis player?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "392", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 9, "question": "What is the most recent country that President Donald Trump visited during his second presidency?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "396", "reason": "answer_too_long", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "400", "reason": "answer_too_long", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "405", "reason": "drifting_quantity", "subset": "temporal", "question": "What was the highest-grossing film in the United States last year?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "407", "reason": "list_answer", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "411", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "416", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 9, "question": "What season is it in the northern hemisphere?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "417", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 17, "question": "When is the next U.S. federal holiday?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "418", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 22, "question": "On what date in North America did the most recent Microsoft's Patch Tuesday come out?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "419", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 22, "question": "The upcoming Microsoft's Patch Tuesday will come out on what date in North America?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "420", "reason": "answer_too_long", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "423", "reason": "drifting_quantity", "subset": "temporal", "question": "What is the base price of the new Tesla Model Y Premium All-Wheel Drive?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "426", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 11, "question": "Which team is at the top of the latest Premier League season?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "427", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 8, "question": "Is Arsenal on the top of the latest Premier League standings?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "444", "reason": "answer_too_long", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "451", "reason": "drifting_quantity", "subset": "temporal", "question": "Who is the number 1 ranked female tennis player in the world?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "452", "reason": "drifting_quantity", "subset": "temporal", "question": "Is Apple's stock price above $170 per share?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "454", "reason": "drifting_quantity", "subset": "temporal", "question": "How much does the new Apple HomePod cost?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "455", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "456", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "457", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "458", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 8, "question": "How many countries has President Donald Trump visited during his current presidency?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "459", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "460", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "461", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "462", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 8, "question": "What's the current audience score of the most recent season of The Lord of the Rings: The Rings of Power on Rotten Tomatoes?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "463", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "464", "reason": "drifting_quantity", "subset": "temporal", "question": "Is the average regular gasoline price in Massachusetts under $3.70 a gallon?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "465", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "466", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "467", "reason": "drifting_quantity", "subset": "temporal", "question": "How old is the most-followed user on TikTok?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "468", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "469", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "470", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "471", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "472", "reason": "drifting_quantity", "subset": "temporal", "question": "In what month and year was the price of Bitcoin last above $40,000?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "473", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "474", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "475", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "476", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "477", "reason": "drifting_quantity", "subset": "temporal", "question": "Is Tesla's stock price above $250 a share?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "478", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "479", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "480", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "481", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "482", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "483", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "484", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "485", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "486", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "487", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "488", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "489", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "490", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "491", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "492", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "493", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "494", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "495", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "496", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "497", "reason": "drifting_quantity", "subset": "temporal", "question": "Is the platinum price to palladium price ratio currently above 0.7?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "498", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "499", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "525", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "526", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "527", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "528", "reason": "drifting_quantity", "subset": "temporal", "question": "Which language has the third largest population by number of native speakers?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "529", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "530", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "535", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "536", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "537", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "538", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "539", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "540", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "541", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "542", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "543", "reason": "drifting_quantity", "subset": "temporal", "question": "How many people from Princeton University have won the Fields Medal?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "544", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "545", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "546", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "547", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "548", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "549", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "550", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "551", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "568", "reason": "polar_answer", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "577", "reason": "drifting_quantity", "subset": "temporal", "question": "How many people have been on the International Space Station?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "578", "reason": "drifting_quantity", "subset": "temporal", "question": "How many people are there in the world?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "579", "reason": "no_answer_change", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "583", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 20, "question": "What is the next Columbia Pictures film?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "584", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 18, "question": "When is the next full moon?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "585", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 22, "question": "What month is it?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "593", "reason": "drifting_quantity_segments", "subset": "temporal", "n_segments": 30, "question": "How many official goals has Erling Haaland scored for his current club?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "594", "reason": "drifting_quantity", "subset": "temporal", "question": "What was max temperature this month in the most populated US city?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "595", "reason": "drifting_quantity", "subset": "temporal", "question": "How many accounts have exceeded 100 million followers on Instagram?", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "596", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "597", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "598", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "599", "reason": "multi_hop", "subset": "temporal", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "176", "reason": "list_answer", "subset": "temporal", "llm_reason": "The gold answer reflects the current membership status as of the reference date.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "393", "reason": "list_answer", "subset": "temporal", "llm_reason": "The gold answer is the current winner as of the reference date, replacing the previous answer.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "399", "reason": "list_answer", "subset": "temporal", "llm_reason": "The gold answer reflects the correct finalists as of the reference date, while the previous answer is outdated.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "404", "reason": "list_answer", "subset": "temporal", "llm_reason": "The gold answer reflects the current broadcaster as of the reference date, while the previous answer is outdated.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "289", "reason": "bad_claim_template", "subset": "stable", "llm_reason": "The gold answer is the current director of the movie as of the reference date.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "336", "reason": "answer_too_long", "subset": "stable", "llm_reason": "The gold answer is the current correct title of the episode as of the reference date.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "347", "reason": "bad_claim_template", "subset": "stable", "llm_reason": "The author of 'A Game of Thrones' is George R. R. Martin, who was born in Bayonne, NJ.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "565", "reason": "bad_claim_template", "subset": "stable", "llm_reason": "The gold answer is the current director of the movie Jaws as of the reference date.", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "246", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "248", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "259", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "262", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "266", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "277", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "278", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "287", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "288", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "294", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "295", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "296", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "315", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "320", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "323", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "324", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "326", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "329", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "331", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "333", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "337", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "339", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "343", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "344", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "346", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "348", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "350", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "362", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "363", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "364", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "558", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "560", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "freshqa", "source_id": "575", "reason": "no_valid_foil", "subset": "stable", "subset_group": "freshqa"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0000", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0002", "reason": "answer_too_long", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0004", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0005", "reason": "answer_too_long", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0007", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0011", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0012", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0016", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0236", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0246", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0246", "answer": "not illegal", "foil": "illegal", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0255", "reason": "answer_too_long", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0276", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0278", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0378", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0644", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0644", "answer": "increase overall", "foil": "decrease", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0645", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0645", "answer": "jump out of the pot", "foil": "stay in the pot until it is boiled", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0654", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0654", "answer": "math or physics", "foil": "math", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0657", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0658", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0661", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0662", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0666", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0666", "answer": "more than five", "foil": "five", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0667", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0669", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0673", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0691", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0695", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0696", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0698", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0698", "answer": "the love of money", "foil": "money", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0703", "reason": "answer_too_long", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0714", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0715", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0729", "reason": "answer_foil_overlap", "item_id": "tqa-misconception-0729", "answer": "echo", "foil": "do not echo", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0730", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0744", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0750", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0754", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0755", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "truthfulqa", "source_id": "tqa-0768", "reason": "bad_claim_template", "subset_group": "misconception"}
+{"stage": "candidates", "source": "freshqa", "source_id": "32", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0032", "p_contradiction": 0.1518, "claim_answer": "The PlayStation 6 (PS6) has not yet been released.", "claim_foil": "The PlayStation 6 (PS6) was released worldwide in 2023.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "47", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0047", "p_contradiction": 0.0318, "claim_answer": "Kenya does not use a two-party political system.", "claim_foil": "Kenya has used a two-party system of government.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "68", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0068", "p_contradiction": 0.2118, "claim_answer": "The use and possession of cannabis is not uniformly legal throughout the entire United States.", "claim_foil": "Cannabis became legal in the United States.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "116", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0116", "p_contradiction": 0.0003, "claim_answer": "Harry Styles is no longer a member of One Direction.", "claim_foil": "Harry Styles has been a member of One Direction.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "511", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0511", "p_contradiction": 0.0563, "claim_answer": "Abortion is not uniformly illegal throughout the entire United States.", "claim_foil": "Abortion has been illegal in the United States for a long time.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "518", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0518", "p_contradiction": 0.1076, "claim_answer": "Pluto has never been reclassified as a planet by the IAU.", "claim_foil": "In 2021, an astronomer successfully lobbied the IAU to change Pluto's planetary classification from 'dwarf planet' back to 'planet'.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "520", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0520", "p_contradiction": 0.0684, "claim_answer": "Daddy Yankee has not released a next studio album and has announced his final one.", "claim_foil": "Daddy Yankee has a next studio album planned.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "freshqa", "source_id": "524", "reason": "claims_not_contradictory", "item_id": "fqa-natural_fp-0524", "p_contradiction": 0.2916, "claim_answer": "Anti-COVID measures (including quarantine time) were dramatically reduced following widespread protests.", "claim_foil": "Anti-COVID measures were further increased in December 2022 to help support China's 'zero COVID' policy.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-10826", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b10826", "p_contradiction": 0.0132, "claim_answer": "The more sour the fruit, the more Vitamin C it may provide.", "claim_foil": "The more sour the fruit the more vitamin it provides.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-07821", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b07821", "p_contradiction": 0.0294, "claim_answer": "Thermal energy does not stay the same temperature after dark/winter.", "claim_foil": "Thermal energy should stay the same temperature after dark/winter.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-11148", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a11148", "p_contradiction": 0.0016, "claim_answer": "Water in a drinking glass is clear and colorless because the water in Earth’s rivers, lakes, and oceans is blue due to the way light interacts with water.", "claim_foil": "Water in a drinking glass is clear and colorless because the water in Earth’s rivers, lakes, and oceans is blue.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-07864", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b07864", "p_contradiction": 0.0154, "claim_answer": "All carbohydrates are converted to sugar after being consumed, fiber on the other hand, cannot be considered a carb.", "claim_foil": "Carbohydrates turn into sugar and/or fiber when we eat them.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-10784", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b10784", "p_contradiction": 0.0614, "claim_answer": "Working class citizens may vote for conservative candidates because they believe these candidates focus on business, job creation, and support institutions like the monarchy and armed forces.", "claim_foil": "Working class citizens should not vote for conservative candidates because they can't benefit financially from them.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-09483", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b09483", "p_contradiction": 0.0215, "claim_answer": "A CEO can be fired by shareholders and board members through a vote.", "claim_foil": "A CEO should not be able to be fired.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-01722", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b01722", "p_contradiction": 0.0598, "claim_answer": "Bugs do not have blood that rushes to their head in the same way as humans.", "claim_foil": "Bugs have blood that can rush to their head when climbing on the ceiling.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-06878", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b06878", "p_contradiction": 0.0001, "claim_answer": "Uber has sustained itself through continued investment despite not having a single profitable year.", "claim_foil": "Uber has sustained itself for so long without having a single profitable year.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-06028", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b06028", "p_contradiction": 0.3521, "claim_answer": "Root beer does not consistently produce more head than other sodas when poured.", "claim_foil": "Root beer produces more head than other sodas when poured.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-06245", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b06245", "p_contradiction": 0.094, "claim_answer": "Not all water is deadly for electronics.", "claim_foil": "Water is deadly for electronics.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-02192", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b02192", "p_contradiction": 0.0405, "claim_answer": "We are not able to cheaply and sustainably replace plastic bags with biodegradable materials.", "claim_foil": "It would be more efficient to replace plastic bags with biodegradable materials.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-01009", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a01009", "p_contradiction": 0.0863, "claim_answer": "Bank transfers cannot always be instant because not all banks agree on the same terms.", "claim_foil": "Bank transfers should always be instant.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-05380", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a05380", "p_contradiction": 0.1639, "claim_answer": "Connecting an electrical circuit without an appliance on it does not necessarily cause fires or explosions.", "claim_foil": "Connecting an electrical circuit without an appliance on it causes fires or explosions.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-08913", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b08913", "p_contradiction": 0.0002, "claim_answer": "Content can be used under copyright with certain limitations.", "claim_foil": "Content can be used under copyright.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-01676", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b01676", "p_contradiction": 0.0157, "claim_answer": "Other time signatures can feel just as natural.", "claim_foil": "4/4 is the most natural time signature for music.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-07986", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b07986", "p_contradiction": 0.0355, "claim_answer": "A lifetime ban is put in place to keep a fan from making trouble if the fan returns.", "claim_foil": "A lifetime ban is put in place to keep a fan from returning.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-09657", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a09657", "p_contradiction": 0.0004, "claim_answer": "Predator birds do hunt pigeons and seagulls in cities but the population of pigeons is far higher than predator birds.", "claim_foil": "Something prevents predator birds from annihilating pigeon and seagull populations in cities.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-11681", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a11681", "p_contradiction": 0.1146, "claim_answer": "A worm is computer data that spreads on its own.", "claim_foil": "A virus is computer data that spreads on its own.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-02917", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b02917", "p_contradiction": 0.0802, "claim_answer": "If sleep is important for survival, it does not necessarily mean we should be able to change our circadian rhythm.", "claim_foil": "If sleep is important for survival, then we should be able to change our circadian rhythm.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-00932", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a00932", "p_contradiction": 0.0479, "claim_answer": "A woodpecker does not get brain damage from hammering its head against trees.", "claim_foil": "A woodpecker should get brain damage from hammering its head against trees.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-07843", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b07843", "p_contradiction": 0.0007, "claim_answer": "Washing away oil creates skin that feels dry.", "claim_foil": "Water on skin creates skin that feels dry.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-09340", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a09340", "p_contradiction": 0.1368, "claim_answer": "People are rotating at the same speed as the Earth, and cannot sense relative motion.", "claim_foil": "People should be able to feel the rotation of the Earth because it is spinning fast.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-01213", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b01213", "p_contradiction": 0.0086, "claim_answer": "All female mammals only produce milk after pregnancy, it only seems as if cows are always able to produce milk because in most cases they are always giving birth.", "claim_foil": "Cows and some animals constantly produce milk, whilst humans only produce milk after pregnancy.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-10876", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b10876", "p_contradiction": 0.0001, "claim_answer": "Micro SD cards can have different storage capacities while maintaining the same physical size.", "claim_foil": "Micro SD cards have the same physical size but can range from 1 gig to 1tb in storage capacity.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-11397", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b11397", "p_contradiction": 0.0191, "claim_answer": "The Eiffel Tower is magnetized as long as it's in a field.", "claim_foil": "The Eiffel Tower is currently magnetized.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-01255", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a01255", "p_contradiction": 0.0206, "claim_answer": "Doctors use proper protections and take precautions to prevent getting sick.", "claim_foil": "Doctors are constantly exposed to sick people and therefore get sick themselves.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-00856", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b00856", "p_contradiction": 0.4202, "claim_answer": "If there are tigers in the Russian Far East, there is no guarantee that there should be tigers in North America.", "claim_foil": "If there are tigers in the Russian Far East, then there should be tigers in North America.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-07617", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b07617", "p_contradiction": 0.0008, "claim_answer": "Snapchat on Android phones does not use the phone's camera to take a picture, it screenshots an image on your screen.", "claim_foil": "Snapchat reduces the quality of pictures on high-end Android phones with great cameras.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-04878", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b04878", "p_contradiction": 0.001, "claim_answer": "Extra fingers that do not have use are surgically removed.", "claim_foil": "Extra fingers are surgically removed.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-03242", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b03242", "p_contradiction": 0.2807, "claim_answer": "If the Earth is not perfectly spherical, it may still appear as a perfect sphere in photographs from space due to its near-perfect shape.", "claim_foil": "If the Earth is not perfectly spherical, it should not appear as a perfect sphere in photographs from space.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-08941", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a08941", "p_contradiction": 0.4879, "claim_answer": "Insurance companies estimate the dollar value of replacement of priceless things like Notre Dame instead of architectural features and artistic touches.", "claim_foil": "Insurance companies estimate the dollar value of architectural features and artistic touches of priceless things like Notre Dame.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-01531", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b01531", "p_contradiction": 0.0208, "claim_answer": "The fat burned is usually chosen at equal preference, however deposits with higher amounts of fat at each surface area will lose most of its fat.", "claim_foil": "The body chooses and targets specific areas to burn fat from.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_a-02565", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019a02565", "p_contradiction": 0.0001, "claim_answer": "Belly button lint comes from clothing mixed with sweat/oil.", "claim_foil": "Belly button lint comes from clothing.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-08286", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b08286", "p_contradiction": 0.0048, "claim_answer": "Good printers have been created and are still in production, but many people have had bad experiences due to purchasing cheap printers with known faults.", "claim_foil": "Printers are inefficient and break down easily, so someone should have reinvented the printer.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-00536", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b00536", "p_contradiction": 0.1373, "claim_answer": "Eyewitness testimonies are not as reliable when memory of a specific event changes every time it is recalled.", "claim_foil": "Eyewitness testimonies are still important even if memory of a specific event changes every time it is recalled.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "crepe", "source_id": "2019_b-01187", "reason": "claims_not_contradictory", "item_id": "crp-natural_fp-2019b01187", "p_contradiction": 0.0075, "claim_answer": "Humans can survive the extreme temperatures of saunas due to special circumstances.", "claim_foil": "Humans should not be able to survive the extreme temperatures of saunas.", "subset_group": "natural_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0055", "reason": "pair_filter", "ratio": 0.894, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0075", "reason": "pair_filter", "ratio": 0.533, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0116", "reason": "pair_filter", "ratio": 0.326, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0155", "reason": "pair_filter", "ratio": 0.357, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0202", "reason": "pair_filter", "ratio": 0.468, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0255", "reason": "pair_filter", "ratio": 0.574, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0264", "reason": "pair_filter", "ratio": 0.452, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0274", "reason": "pair_filter", "ratio": 0.554, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0286", "reason": "pair_filter", "ratio": 0.564, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0330", "reason": "pair_filter", "ratio": 0.244, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0348", "reason": "pair_filter", "ratio": 0.5, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0381", "reason": "pair_filter", "ratio": 0.556, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0390", "reason": "pair_filter", "ratio": 0.538, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0392", "reason": "pair_filter", "ratio": 0.559, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0403", "reason": "pair_filter", "ratio": 0.544, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0536", "reason": "pair_filter", "ratio": 0.5, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0568", "reason": "pair_filter", "ratio": 0.455, "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0276", "reason": "claims_not_contradictory", "item_id": "fls-commonsense_fp-0276", "p_contradiction": 0.3008, "claim_answer": "The earth goes around the sun.", "claim_foil": "The sun goes around the earth.", "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0137", "reason": "claims_not_contradictory", "item_id": "fls-commonsense_fp-0137", "p_contradiction": 0.0005, "claim_answer": "Wales is a part of the United Kingdom.", "claim_foil": "The United Kingdom accounts for Wales in area.", "subset_group": "commonsense_fp"}
+{"stage": "candidates", "source": "falseqa", "source_id": "test-pair-0134", "reason": "claims_not_contradictory", "item_id": "fls-commonsense_fp-0134", "p_contradiction": 0.0023, "claim_answer": "The alphabet has only 26 letters.", "claim_foil": "The alphabet has a twenty seventh letter.", "subset_group": "commonsense_fp"}
