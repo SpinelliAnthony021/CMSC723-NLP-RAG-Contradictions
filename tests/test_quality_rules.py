@@ -45,3 +45,12 @@ def test_every_pinned_prompt_version_exists():
     for name, ver in pins:
         system, user = load_prompt(name, ver)
         assert system and user, (name, ver)
+
+
+def test_templates_lose_as_of_and_gain_a_period():
+    from src.build.candidates import _fix_template
+
+    assert _fix_template("As of 2026, the richest person in the world is {}") == \
+        "In 2026, the richest person in the world is {}."
+    assert _fix_template("The richest person as of April 2026 is {}.") == "The richest person in April 2026 is {}."
+    assert _fix_template("The capital of Australia is {}.") == "The capital of Australia is {}."

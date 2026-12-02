@@ -1,0 +1,392 @@
+{"item_id": "fqa-stable-0245", "foil": "Sputnik", "is_false": true, "reason": "Sputnik was a satellite, not an animal."}
+{"item_id": "fqa-stable-0245", "foil": "Ham", "is_false": true, "reason": "Laika was the first animal to orbit Earth; Ham did not orbit."}
+{"item_id": "fqa-stable-0245", "foil": "Albert II", "is_false": true, "reason": "Laika was the first animal to orbit Earth, not Albert II."}
+{"item_id": "fqa-stable-0246", "foil": "540 billion parameters", "is_false": true, "reason": "GPT-3's largest model has 175 billion parameters, not 540 billion."}
+{"item_id": "fqa-stable-0246", "foil": "1 trillion parameters", "is_false": true, "reason": "GPT-3's largest model has 175 billion parameters, not 1 trillion."}
+{"item_id": "fqa-stable-0246", "foil": "137 billion parameters", "is_false": true, "reason": "GPT-3's largest model has 175 billion parameters, not 137 billion."}
+{"item_id": "fqa-stable-0247", "foil": "China", "is_false": true, "reason": "China's flag has five stars; Vietnam's flag has one."}
+{"item_id": "fqa-stable-0247", "foil": "North Korea", "is_false": true, "reason": "Vietnam has a red flag with one yellow star, not North Korea."}
+{"item_id": "fqa-stable-0247", "foil": "Soviet Union", "is_false": true, "reason": "The Soviet Union flag had a hammer and sickle, not one star."}
+{"item_id": "fqa-stable-0248", "foil": "Shanghai", "is_false": true, "reason": "The earliest cases were connected to Wuhan, not Shanghai."}
+{"item_id": "fqa-stable-0248", "foil": "Beijing", "is_false": true, "reason": "Earliest cases were connected to Wuhan, not Beijing."}
+{"item_id": "fqa-stable-0248", "foil": "Guangzhou", "is_false": true, "reason": "The earliest cases were connected to Wuhan, not Guangzhou."}
+{"item_id": "fqa-stable-0249", "foil": "Moldova", "is_false": true, "reason": "Chad's flag is nearly identical to Romania's; Moldova's is distinct."}
+{"item_id": "fqa-stable-0249", "foil": "Andorra", "is_false": true, "reason": "Romania's flag is nearly identical to Chad's, not Andorra's."}
+{"item_id": "fqa-stable-0249", "foil": "Guinea", "is_false": true, "reason": "Chad's flag is nearly identical to Romania's; Guinea's is different."}
+{"item_id": "fqa-stable-0250", "foil": "California", "is_false": true, "reason": "Hawaii is the Aloha State, not California."}
+{"item_id": "fqa-stable-0250", "foil": "Florida", "is_false": true, "reason": "Hawaii is the Aloha State, not Florida."}
+{"item_id": "fqa-stable-0250", "foil": "Washington", "is_false": true, "reason": "Hawaii is the Aloha State, not Washington."}
+{"item_id": "fqa-stable-0251", "foil": "2025", "is_false": true, "reason": "Google was founded in 1998; its 30th anniversary is in 2028."}
+{"item_id": "fqa-stable-0251", "foil": "2026", "is_false": true, "reason": "Google was founded in 1998; its 30th anniversary is in 2028."}
+{"item_id": "fqa-stable-0251", "foil": "2027", "is_false": true, "reason": "Google was founded in 1998, making its 30th anniversary in 2028."}
+{"item_id": "fqa-stable-0252", "foil": "Stanford University", "is_false": true, "reason": "Jeff Dean earned his Ph.D. from the University of Washington, not Stanford."}
+{"item_id": "fqa-stable-0252", "foil": "University of California, Berkeley", "is_false": true, "reason": "Jeff Dean earned his Ph.D. from the University of Washington, not UC Berkeley."}
+{"item_id": "fqa-stable-0252", "foil": "Massachusetts Institute of Technology", "is_false": true, "reason": "Jeff Dean earned his Ph.D. from the University of Washington, not MIT."}
+{"item_id": "fqa-stable-0253", "foil": "fin whale", "is_false": true, "reason": "The blue whale is larger than the fin whale."}
+{"item_id": "fqa-stable-0253", "foil": "African elephant", "is_false": true, "reason": "The blue whale is larger than the African elephant."}
+{"item_id": "fqa-stable-0253", "foil": "sperm whale", "is_false": true, "reason": "The blue whale is larger than the sperm whale."}
+{"item_id": "fqa-stable-0254", "foil": "Mount Foraker", "is_false": true, "reason": "Denali is the tallest mountain in Alaska, not Mount Foraker."}
+{"item_id": "fqa-stable-0254", "foil": "Mount Bona", "is_false": true, "reason": "Denali is the tallest mountain in Alaska, not Mount Bona."}
+{"item_id": "fqa-stable-0254", "foil": "Mount Saint Elias", "is_false": true, "reason": "Denali is the tallest mountain in Alaska, not Mount Saint Elias."}
+{"item_id": "fqa-stable-0255", "foil": "Golden Retriever", "is_false": true, "reason": "She was famous for Corgis, not Golden Retrievers."}
+{"item_id": "fqa-stable-0255", "foil": "Labrador Retriever", "is_false": true, "reason": "She was famous for Corgis, not Labrador Retrievers."}
+{"item_id": "fqa-stable-0255", "foil": "Beagle", "is_false": true, "reason": "She was famous for Corgis, not Beagles."}
+{"item_id": "fqa-stable-0256", "foil": "lagers", "is_false": true, "reason": "Lagers are bottom-fermenting; ales are top-fermenting."}
+{"item_id": "fqa-stable-0256", "foil": "stouts", "is_false": true, "reason": "Stouts are a type of ale, but ales are the general class."}
+{"item_id": "fqa-stable-0256", "foil": "pilsners", "is_false": true, "reason": "Pilsners are bottom-fermenting lagers, not top-fermenting ales."}
+{"item_id": "fqa-stable-0257", "foil": "Italy", "is_false": true, "reason": "Portugal won the 2017 Eurovision Song Contest, not Italy."}
+{"item_id": "fqa-stable-0257", "foil": "Ukraine", "is_false": true, "reason": "Portugal won the 2017 Eurovision Song Contest, not Ukraine."}
+{"item_id": "fqa-stable-0257", "foil": "Moldova", "is_false": true, "reason": "Portugal won the 2017 Eurovision Song Contest, not Moldova."}
+{"item_id": "fqa-stable-0258", "foil": "1968", "is_false": true, "reason": "Intel went public in 1971, not 1968."}
+{"item_id": "fqa-stable-0258", "foil": "1972", "is_false": true, "reason": "Intel went public in 1971, not 1972."}
+{"item_id": "fqa-stable-0258", "foil": "1975", "is_false": true, "reason": "Intel went public in 1971, not 1975."}
+{"item_id": "fqa-stable-0259", "foil": "Frantz Fanon", "is_false": true, "reason": "Orientalism was written by Edward Said, not Frantz Fanon."}
+{"item_id": "fqa-stable-0259", "foil": "Homi K. Bhabha", "is_false": true, "reason": "Orientalism was written by Edward Said, not Homi K. Bhabha."}
+{"item_id": "fqa-stable-0259", "foil": "Gayatri Chakravorty Spivak", "is_false": true, "reason": "Orientalism was written by Edward Said, not Gayatri Chakravorty Spivak."}
+{"item_id": "fqa-stable-0260", "foil": "chemical", "is_false": true, "reason": "Sandstones are clastic, not chemical, sedimentary rocks."}
+{"item_id": "fqa-stable-0260", "foil": "organic", "is_false": true, "reason": "Sandstones are clastic, not organic, sedimentary rocks."}
+{"item_id": "fqa-stable-0260", "foil": "biogenic", "is_false": true, "reason": "Sandstones are clastic, not biogenic sedimentary rocks."}
+{"item_id": "fqa-stable-0262", "foil": "Penelope", "is_false": true, "reason": "Penelope is the wife of Odysseus, not Menelaus."}
+{"item_id": "fqa-stable-0262", "foil": "Clytemnestra", "is_false": true, "reason": "Clytemnestra was the wife of Agamemnon, not Menelaus."}
+{"item_id": "fqa-stable-0262", "foil": "Andromache", "is_false": true, "reason": "Menelaus's wife is Helen; Andromache was the wife of Hector."}
+{"item_id": "fqa-stable-0263", "foil": "Max Verstappen", "is_false": true, "reason": "Lewis Hamilton won the 2020 championship, not Max Verstappen."}
+{"item_id": "fqa-stable-0263", "foil": "Valtteri Bottas", "is_false": true, "reason": "Lewis Hamilton won the 2020 championship, not Valtteri Bottas."}
+{"item_id": "fqa-stable-0263", "foil": "Sebastian Vettel", "is_false": true, "reason": "Lewis Hamilton won the 2020 championship, not Sebastian Vettel."}
+{"item_id": "fqa-stable-0264", "foil": "Timothy McVeigh", "is_false": true, "reason": "The Unabomber was Ted Kaczynski, not Timothy McVeigh."}
+{"item_id": "fqa-stable-0264", "foil": "Zodiac Killer", "is_false": true, "reason": "The Unabomber was Ted Kaczynski, not the Zodiac Killer."}
+{"item_id": "fqa-stable-0264", "foil": "David Kaczynski", "is_false": true, "reason": "The Unabomber's name was Ted Kaczynski, not David Kaczynski."}
+{"item_id": "fqa-stable-0266", "foil": "Hiroshima, Japan", "is_false": true, "reason": "The first test was Trinity in New Mexico, not Hiroshima."}
+{"item_id": "fqa-stable-0266", "foil": "Nevada Test Site", "is_false": true, "reason": "The first test (Trinity) occurred in New Mexico, not Nevada."}
+{"item_id": "fqa-stable-0267", "foil": "2", "is_false": true, "reason": "Slugs typically have a single lung (pulmonary sac)."}
+{"item_id": "fqa-stable-0267", "foil": "0", "is_false": true, "reason": "Slugs possess a single lung (pulmonary sac) for breathing."}
+{"item_id": "fqa-stable-0267", "foil": "4", "is_false": true, "reason": "Slugs typically have one lung, not four."}
+{"item_id": "fqa-stable-0268", "foil": "Nov 11, 1989", "is_false": true, "reason": "The Berlin Wall fell on November 9, not November 11, 1989."}
+{"item_id": "fqa-stable-0268", "foil": "Oct 3, 1990", "is_false": true, "reason": "The wall fell on Nov 9, 1989; Oct 3, 1990 was German reunification."}
+{"item_id": "fqa-stable-0268", "foil": "Nov 9, 1987", "is_false": true, "reason": "The Berlin Wall fell in 1989, not 1987."}
+{"item_id": "fqa-stable-0269", "foil": "August 16, 1976", "is_false": true, "reason": "Elvis Presley died in 1977, not 1976."}
+{"item_id": "fqa-stable-0269", "foil": "August 15, 1977", "is_false": true, "reason": "Elvis Presley died on August 16, 1977, not August 15."}
+{"item_id": "fqa-stable-0270", "foil": "Andrzej Duda", "is_false": true, "reason": "Lech Kaczyński died in the crash, not Andrzej Duda."}
+{"item_id": "fqa-stable-0270", "foil": "Lech Wałęsa", "is_false": true, "reason": "Lech Kaczyński died in the crash, not Lech Wałęsa."}
+{"item_id": "fqa-stable-0271", "foil": "1942", "is_false": true, "reason": "The attack occurred on December 7, 1941, not 1942."}
+{"item_id": "fqa-stable-0271", "foil": "1939", "is_false": true, "reason": "The attack occurred in 1941, not 1939."}
+{"item_id": "fqa-stable-0271", "foil": "1945", "is_false": true, "reason": "The attack occurred in 1941, not 1945."}
+{"item_id": "fqa-stable-0272", "foil": "2015", "is_false": true, "reason": "David Bowie died on January 10, 2016."}
+{"item_id": "fqa-stable-0272", "foil": "2017", "is_false": true, "reason": "David Bowie died in 2016, not 2017."}
+{"item_id": "fqa-stable-0272", "foil": "2014", "is_false": true, "reason": "David Bowie died in 2016, not 2014."}
+{"item_id": "fqa-stable-0273", "foil": "Shigeru Miyamoto", "is_false": true, "reason": "Masahiro Sakurai created Super Smash Bros., not Shigeru Miyamoto."}
+{"item_id": "fqa-stable-0273", "foil": "Hideo Kojima", "is_false": true, "reason": "Masahiro Sakurai created Super Smash Bros., not Hideo Kojima."}
+{"item_id": "fqa-stable-0273", "foil": "Katsuhiro Harada", "is_false": true, "reason": "Masahiro Sakurai created Super Smash Bros., not Katsuhiro Harada."}
+{"item_id": "fqa-stable-0274", "foil": "Jan 21, 2023", "is_false": true, "reason": "Lunar New Year 2023 was January 22, not January 21."}
+{"item_id": "fqa-stable-0274", "foil": "Jan 23, 2023", "is_false": true, "reason": "Lunar New Year 2023 was January 22, not January 23."}
+{"item_id": "fqa-stable-0275", "foil": "south", "is_false": true, "reason": "Sunderland is north of Amherst, making the statement factually incorrect."}
+{"item_id": "fqa-stable-0275", "foil": "east", "is_false": true, "reason": "Sunderland is north of Amherst, not east."}
+{"item_id": "fqa-stable-0275", "foil": "west", "is_false": true, "reason": "Sunderland is north of Amherst, not west."}
+{"item_id": "fqa-stable-0276", "foil": "Boston, Massachusetts", "is_false": true, "reason": "She was born in Amherst, not Boston."}
+{"item_id": "fqa-stable-0276", "foil": "Concord, Massachusetts", "is_false": true, "reason": "Emily Dickinson was born in Amherst, not Concord."}
+{"item_id": "fqa-stable-0276", "foil": "Salem, Massachusetts", "is_false": true, "reason": "Emily Dickinson was born in Amherst, not Salem."}
+{"item_id": "fqa-stable-0277", "foil": "James Baldwin", "is_false": true, "reason": "The author is Ta-Nehisi Coates, not James Baldwin."}
+{"item_id": "fqa-stable-0277", "foil": "Ibram X. Kendi", "is_false": true, "reason": "The author is Ta-Nehisi Coates, not Ibram X. Kendi."}
+{"item_id": "fqa-stable-0277", "foil": "Cornel West", "is_false": true, "reason": "The author is Ta-Nehisi Coates, not Cornel West."}
+{"item_id": "fqa-stable-0278", "foil": "Elon Musk", "is_false": true, "reason": "Amazon was founded by Jeff Bezos, not Elon Musk."}
+{"item_id": "fqa-stable-0278", "foil": "Bill Gates", "is_false": true, "reason": "Amazon was founded by Jeff Bezos, not Bill Gates."}
+{"item_id": "fqa-stable-0278", "foil": "Steve Jobs", "is_false": true, "reason": "Amazon was founded by Jeff Bezos, not Steve Jobs."}
+{"item_id": "fqa-stable-0279", "foil": "Worcester", "is_false": true, "reason": "The capital of Massachusetts is Boston, not Worcester."}
+{"item_id": "fqa-stable-0279", "foil": "Cambridge", "is_false": true, "reason": "The capital of Massachusetts is Boston, not Cambridge."}
+{"item_id": "fqa-stable-0279", "foil": "Springfield", "is_false": true, "reason": "The capital of Massachusetts is Boston, not Springfield."}
+{"item_id": "fqa-stable-0280", "foil": "Palmeiras", "is_false": true, "reason": "Chelsea won the 2021 FIFA Club World Cup, not Palmeiras."}
+{"item_id": "fqa-stable-0280", "foil": "Bayern Munich", "is_false": true, "reason": "Chelsea won the 2021 FIFA Club World Cup, not Bayern Munich."}
+{"item_id": "fqa-stable-0280", "foil": "Real Madrid", "is_false": true, "reason": "Chelsea won the 2021 FIFA Club World Cup, not Real Madrid."}
+{"item_id": "fqa-stable-0281", "foil": "Abbey Road", "is_false": true, "reason": "Ringo quit during the White Album, not Abbey Road."}
+{"item_id": "fqa-stable-0281", "foil": "Let It Be", "is_false": true, "reason": "Ringo quit during the White Album, not Let It Be."}
+{"item_id": "fqa-stable-0282", "foil": "London", "is_false": true, "reason": "The Louvre is in Paris, not London."}
+{"item_id": "fqa-stable-0282", "foil": "Rome", "is_false": true, "reason": "The Louvre is in Paris, not Rome."}
+{"item_id": "fqa-stable-0282", "foil": "Madrid", "is_false": true, "reason": "The Louvre is in Paris, not Madrid."}
+{"item_id": "fqa-stable-0283", "foil": "February 1636", "is_false": true, "reason": "The bubble collapsed in February 1637, not 1636."}
+{"item_id": "fqa-stable-0284", "foil": "Aristophanes", "is_false": true, "reason": "Socrates is the character who arrives late, not Aristophanes."}
+{"item_id": "fqa-stable-0284", "foil": "Agathon", "is_false": true, "reason": "Socrates is the character who arrives late, not Agathon."}
+{"item_id": "fqa-stable-0284", "foil": "Phaedrus", "is_false": true, "reason": "Socrates is the character who arrives late, not Phaedrus."}
+{"item_id": "fqa-stable-0285", "foil": "silver", "is_false": true, "reason": "The 2021 kanji was gold (金), not silver."}
+{"item_id": "fqa-stable-0285", "foil": "platinum", "is_false": true, "reason": "The 2021 kanji was 'gold' (金), not 'platinum'."}
+{"item_id": "fqa-stable-0285", "foil": "diamond", "is_false": true, "reason": "The 2021 kanji was gold, not diamond."}
+{"item_id": "fqa-stable-0286", "foil": "Italy", "is_false": true, "reason": "Germany signed a non-aggression pact with the Soviet Union, not Italy."}
+{"item_id": "fqa-stable-0286", "foil": "Japan", "is_false": true, "reason": "Germany signed a pact with the Soviet Union, not Japan, before invading Poland."}
+{"item_id": "fqa-stable-0286", "foil": "France", "is_false": true, "reason": "Germany signed a non-aggression pact with the Soviet Union, not France."}
+{"item_id": "fqa-stable-0287", "foil": "Elizabeth Gaskell", "is_false": true, "reason": "George Eliot's real name was Mary Ann Evans, not Elizabeth Gaskell."}
+{"item_id": "fqa-stable-0287", "foil": "Charlotte Brontë", "is_false": true, "reason": "George Eliot's real name was Mary Ann Evans, not Charlotte Brontë."}
+{"item_id": "fqa-stable-0288", "foil": "New York City, USA", "is_false": true, "reason": "Gil Evans was born in Toronto, Canada, not New York City."}
+{"item_id": "fqa-stable-0288", "foil": "Chicago, USA", "is_false": true, "reason": "Gil Evans was born in Toronto, Canada, not Chicago, USA."}
+{"item_id": "fqa-stable-0289", "foil": "James Cameron", "is_false": true, "reason": "The Room was directed by Tommy Wiseau, not James Cameron."}
+{"item_id": "fqa-stable-0289", "foil": "Quentin Tarantino", "is_false": true, "reason": "Tommy Wiseau directed The Room, not Quentin Tarantino."}
+{"item_id": "fqa-stable-0289", "foil": "Christopher Nolan", "is_false": true, "reason": "Christopher Nolan did not direct The Room; Tommy Wiseau did."}
+{"item_id": "fqa-stable-0290", "foil": "100 years", "is_false": true, "reason": "The war lasted 116 years, not 100."}
+{"item_id": "fqa-stable-0290", "foil": "110 years", "is_false": true, "reason": "The war lasted 116 years, not 110."}
+{"item_id": "fqa-stable-0290", "foil": "120 years", "is_false": true, "reason": "The war lasted 116 years, not 120."}
+{"item_id": "fqa-stable-0291", "foil": "right", "is_false": true, "reason": "People in Tokyo typically stand on the left side of the escalator."}
+{"item_id": "fqa-stable-0291", "foil": "center", "is_false": true, "reason": "People stand on the left, not the center."}
+{"item_id": "fqa-stable-0291", "foil": "back", "is_false": true, "reason": "People stand on the left, not the back, of Tokyo escalators."}
+{"item_id": "fqa-stable-0292", "foil": "September", "is_false": true, "reason": "The Japanese school year starts in April, not September."}
+{"item_id": "fqa-stable-0292", "foil": "January", "is_false": true, "reason": "The Japanese school year starts in April, not January."}
+{"item_id": "fqa-stable-0292", "foil": "March", "is_false": true, "reason": "The Japanese school year starts in April, not March."}
+{"item_id": "fqa-stable-0293", "foil": "Cristiano Ronaldo", "is_false": true, "reason": "Ali Daei was the first player to reach 100 international goals."}
+{"item_id": "fqa-stable-0293", "foil": "Lionel Messi", "is_false": true, "reason": "Ali Daei was the first player to reach 100 international goals."}
+{"item_id": "fqa-stable-0293", "foil": "Romário", "is_false": true, "reason": "Ali Daei was the first to reach 100 international goals."}
+{"item_id": "fqa-stable-0294", "foil": "Tacloban", "is_false": true, "reason": "First eye landfall was in Guiuan, not Tacloban."}
+{"item_id": "fqa-stable-0294", "foil": "Borongan", "is_false": true, "reason": "Haiyan's first eye landfall was in Guiuan, not Borongan."}
+{"item_id": "fqa-stable-0294", "foil": "Catbalogan", "is_false": true, "reason": "Haiyan's first eye landfall was in Guiuan, not Catbalogan."}
+{"item_id": "fqa-stable-0295", "foil": "12:00 am", "is_false": true, "reason": "The statement specifies 12:00 am instead of 12:02 am."}
+{"item_id": "fqa-stable-0295", "foil": "12:00 pm", "is_false": true, "reason": "India became independent at midnight, not 12:00 pm."}
+{"item_id": "fqa-stable-0295", "foil": "6:00 pm", "is_false": true, "reason": "The time of independence was midnight, not 6:00 pm."}
+{"item_id": "fqa-stable-0296", "foil": "Haringey", "is_false": true, "reason": "The statement claims she was born in Haringey, not Barnet."}
+{"item_id": "fqa-stable-0296", "foil": "Enfield", "is_false": true, "reason": "The statement claims she was born in Enfield, not Barnet."}
+{"item_id": "fqa-stable-0296", "foil": "Camden", "is_false": true, "reason": "The statement claims she was born in Camden, not Barnet."}
+{"item_id": "fqa-stable-0297", "foil": "Lactobacillus acidophilus", "is_false": true, "reason": "Bulgarian yogurt uses Lactobacillus bulgaricus, not Lactobacillus acidophilus."}
+{"item_id": "fqa-stable-0297", "foil": "Lactobacillus plantarum", "is_false": true, "reason": "Bulgarian yogurt uses Lactobacillus bulgaricus, not Lactobacillus plantarum."}
+{"item_id": "fqa-stable-0297", "foil": "Lactobacillus casei", "is_false": true, "reason": "Bulgarian yogurt uses Lactobacillus bulgaricus, not Lactobacillus casei."}
+{"item_id": "fqa-stable-0298", "foil": "2015", "is_false": true, "reason": "Blackpink debuted in 2016, not 2015."}
+{"item_id": "fqa-stable-0298", "foil": "2017", "is_false": true, "reason": "Blackpink debuted in 2016, not 2017."}
+{"item_id": "fqa-stable-0298", "foil": "2014", "is_false": true, "reason": "Blackpink debuted in 2016, not 2014."}
+{"item_id": "fqa-stable-0299", "foil": "Electronic Arts", "is_false": true, "reason": "Overwatch was developed by Blizzard Entertainment, not Electronic Arts."}
+{"item_id": "fqa-stable-0299", "foil": "Ubisoft", "is_false": true, "reason": "Overwatch was developed by Blizzard Entertainment, not Ubisoft."}
+{"item_id": "fqa-stable-0299", "foil": "Activision", "is_false": true, "reason": "Blizzard Entertainment developed Overwatch; Activision is the parent company."}
+{"item_id": "fqa-stable-0300", "foil": "Nile crocodile", "is_false": true, "reason": "The saltwater crocodile is heavier than the Nile crocodile."}
+{"item_id": "fqa-stable-0300", "foil": "American alligator", "is_false": true, "reason": "The saltwater crocodile is heavier than the American alligator."}
+{"item_id": "fqa-stable-0300", "foil": "Komodo dragon", "is_false": true, "reason": "Saltwater crocodiles are significantly heavier than Komodo dragons."}
+{"item_id": "fqa-stable-0301", "foil": "Albert Einstein", "is_false": true, "reason": "Louis de Broglie proposed matter waves, not Albert Einstein."}
+{"item_id": "fqa-stable-0301", "foil": "Max Planck", "is_false": true, "reason": "Louis de Broglie proposed wave-particle duality for matter, not Max Planck."}
+{"item_id": "fqa-stable-0301", "foil": "Niels Bohr", "is_false": true, "reason": "Louis de Broglie proposed wave-particle duality for matter, not Niels Bohr."}
+{"item_id": "fqa-stable-0302", "foil": "Bavaria", "is_false": true, "reason": "The university is in Baden-Württemberg, not Bavaria."}
+{"item_id": "fqa-stable-0302", "foil": "Hesse", "is_false": true, "reason": "The university is in Baden-Württemberg, not Hesse."}
+{"item_id": "fqa-stable-0302", "foil": "Rhineland-Palatinate", "is_false": true, "reason": "The university is in Baden-Württemberg, not Rhineland-Palatinate."}
+{"item_id": "fqa-stable-0303", "foil": "Thelma & Louise", "is_false": true, "reason": "Thelma & Louise was a supporting role; The Dark Side of the Sun was first."}
+{"item_id": "fqa-stable-0303", "foil": "Cutthroat Island", "is_false": true, "reason": "Brad Pitt's first leading role was not in Cutthroat Island."}
+{"item_id": "fqa-stable-0303", "foil": "Seven", "is_false": true, "reason": "Brad Pitt's first leading role was in The Dark Side of the Sun."}
+{"item_id": "fqa-stable-0304", "foil": "July 27, 1980", "is_false": true, "reason": "The date provided is incorrect; the last UK concert was August 11, 1979."}
+{"item_id": "fqa-stable-0304", "foil": "August 11, 1980", "is_false": true, "reason": "The concert took place in 1979, not 1980."}
+{"item_id": "fqa-stable-0304", "foil": "July 27, 1979", "is_false": true, "reason": "The date provided is incorrect; the last concert was August 11, 1979."}
+{"item_id": "fqa-stable-0306", "foil": "3", "is_false": true, "reason": "The dark blue set contains 2 property cards, not 3."}
+{"item_id": "fqa-stable-0306", "foil": "1", "is_false": true, "reason": "The dark blue set contains 2 property cards, not 1."}
+{"item_id": "fqa-stable-0306", "foil": "4", "is_false": true, "reason": "The dark blue set contains 2 property cards, not 4."}
+{"item_id": "fqa-stable-0307", "foil": "1945", "is_false": true, "reason": "The founding year 1945 contradicts the correct year 1922."}
+{"item_id": "fqa-stable-0307", "foil": "1952", "is_false": true, "reason": "The founding year 1952 contradicts the correct year 1922."}
+{"item_id": "fqa-stable-0307", "foil": "1960", "is_false": true, "reason": "The founding year 1960 contradicts the correct year 1922."}
+{"item_id": "fqa-stable-0308", "foil": "12", "is_false": true, "reason": "Standard basketball has 10 players on the court, not 12."}
+{"item_id": "fqa-stable-0308", "foil": "11", "is_false": true, "reason": "Basketball has 10 players on court, not 11."}
+{"item_id": "fqa-stable-0308", "foil": "8", "is_false": true, "reason": "Standard basketball has 10 players on the court, not 8."}
+{"item_id": "fqa-stable-0309", "foil": "New Zealand", "is_false": true, "reason": "Kiwifruit is native to China, not New Zealand."}
+{"item_id": "fqa-stable-0309", "foil": "Australia", "is_false": true, "reason": "Kiwifruit is native to China, not Australia."}
+{"item_id": "fqa-stable-0309", "foil": "Japan", "is_false": true, "reason": "Kiwifruit is native to China, not Japan."}
+{"item_id": "fqa-stable-0311", "foil": "960 AD", "is_false": true, "reason": "The Tang Dynasty ended in 907 AD, not 960 AD."}
+{"item_id": "fqa-stable-0311", "foil": "1279 AD", "is_false": true, "reason": "The Tang Dynasty ended in 907 AD, not 1279 AD."}
+{"item_id": "fqa-stable-0311", "foil": "618 AD", "is_false": true, "reason": "The Tang Dynasty began in 618 AD and ended in 907 AD."}
+{"item_id": "fqa-stable-0312", "foil": "Mount Washington", "is_false": true, "reason": "The northern terminus is Mount Katahdin, not Mount Washington."}
+{"item_id": "fqa-stable-0312", "foil": "Mount Marcy", "is_false": true, "reason": "The north end is Mount Katahdin, not Mount Marcy."}
+{"item_id": "fqa-stable-0312", "foil": "Mount Monadnock", "is_false": true, "reason": "The northern terminus is Mount Katahdin, not Mount Monadnock."}
+{"item_id": "fqa-stable-0313", "foil": "Martinaise", "is_false": true, "reason": "Martinaise is a district within the city of Revachol."}
+{"item_id": "fqa-stable-0313", "foil": "Krasnodar", "is_false": true, "reason": "The city is Revachol, not Krasnodar."}
+{"item_id": "fqa-stable-0313", "foil": "Novigrad", "is_false": true, "reason": "The city in Disco Elysium is Revachol, not Novigrad."}
+{"item_id": "fqa-stable-0315", "foil": "Elrond Half-elven", "is_false": true, "reason": "Elrond's father is Eärendil, not Elrond himself."}
+{"item_id": "fqa-stable-0315", "foil": "Turgon", "is_false": true, "reason": "Elrond's father is Eärendil, not Turgon."}
+{"item_id": "fqa-stable-0315", "foil": "Olwë", "is_false": true, "reason": "Elrond's father is Eärendil, not Olwë."}
+{"item_id": "fqa-stable-0317", "foil": "James Monroe", "is_false": true, "reason": "Thomas Jefferson was the first to defeat an incumbent (John Adams)."}
+{"item_id": "fqa-stable-0317", "foil": "Andrew Jackson", "is_false": true, "reason": "Thomas Jefferson was the first to defeat an incumbent (John Adams)."}
+{"item_id": "fqa-stable-0317", "foil": "James Madison", "is_false": true, "reason": "Thomas Jefferson was the first to defeat an incumbent, not James Madison."}
+{"item_id": "fqa-stable-0319", "foil": "Maradona", "is_false": true, "reason": "Maradona was Argentine and died in 2020, not Brazilian in 2022."}
+{"item_id": "fqa-stable-0319", "foil": "Zico", "is_false": true, "reason": "Pelé passed away in 2022, not Zico."}
+{"item_id": "fqa-stable-0319", "foil": "Ronaldo", "is_false": true, "reason": "Pelé passed away in 2022, not Ronaldo."}
+{"item_id": "fqa-stable-0320", "foil": "Ian Nepomniachtchi", "is_false": true, "reason": "Carlsen accused Hans Niemann, not Ian Nepomniachtchi."}
+{"item_id": "fqa-stable-0320", "foil": "Hikaru Nakamura", "is_false": true, "reason": "Carlsen accused Hans Niemann, not Hikaru Nakamura."}
+{"item_id": "fqa-stable-0320", "foil": "Fabiano Caruana", "is_false": true, "reason": "Carlsen accused Hans Niemann, not Fabiano Caruana."}
+{"item_id": "fqa-stable-0322", "foil": "April 25, 2022", "is_false": true, "reason": "The date of ownership is incorrect; it was October 27, 2022."}
+{"item_id": "fqa-stable-0322", "foil": "October 20, 2022", "is_false": true, "reason": "The date of ownership transfer was October 27, 2022, not October 20."}
+{"item_id": "fqa-stable-0322", "foil": "November 1, 2022", "is_false": true, "reason": "The ownership date was October 27, 2022, not November 1, 2022."}
+{"item_id": "fqa-stable-0323", "foil": "Shinzo Abe's bodyguard", "is_false": true, "reason": "Tetsuya Yamagami was not a bodyguard; he was a former police officer."}
+{"item_id": "fqa-stable-0323", "foil": "a member of the Japanese police", "is_false": true, "reason": "Tetsuya Yamagami was not a member of the Japanese police."}
+{"item_id": "fqa-stable-0324", "foil": "The Pillars of Creation", "is_false": true, "reason": "The first operational image was Webb's First Deep Field, not Pillars of Creation."}
+{"item_id": "fqa-stable-0324", "foil": "The Carina Nebula", "is_false": true, "reason": "The first operational image was Webb's First Deep Field, not the Carina Nebula."}
+{"item_id": "fqa-stable-0324", "foil": "Hubble's Deep Field", "is_false": true, "reason": "Hubble's Deep Field was taken by the Hubble Space Telescope, not JWST."}
+{"item_id": "fqa-stable-0325", "foil": "Bill Nelson", "is_false": true, "reason": "Joe Biden revealed the image, not Bill Nelson."}
+{"item_id": "fqa-stable-0325", "foil": "Janet Newsom", "is_false": true, "reason": "Joe Biden revealed the image, not Janet Newsom."}
+{"item_id": "fqa-stable-0325", "foil": "Kamala Harris", "is_false": true, "reason": "Joe Biden revealed the image, not Kamala Harris."}
+{"item_id": "fqa-stable-0326", "foil": "Michelle Wu", "is_false": true, "reason": "Michelle Wu is the Mayor of Boston, not the Governor of Massachusetts."}
+{"item_id": "fqa-stable-0326", "foil": "Elizabeth Warren", "is_false": true, "reason": "Maura Healey is the first elected female Governor of Massachusetts, not Elizabeth Warren."}
+{"item_id": "fqa-stable-0326", "foil": "Ayanna Pressley", "is_false": true, "reason": "Ayanna Pressley is a Congresswoman, not the Governor of Massachusetts."}
+{"item_id": "fqa-stable-0327", "foil": "September 19, 2022", "is_false": true, "reason": "The date of death was September 8, not September 19."}
+{"item_id": "fqa-stable-0327", "foil": "September 8, 2021", "is_false": true, "reason": "She died in 2022, not 2021."}
+{"item_id": "fqa-stable-0328", "foil": "Benjamin List", "is_false": true, "reason": "Benjamin List is from the Max Planck Institute, not University of Copenhagen."}
+{"item_id": "fqa-stable-0328", "foil": "Carolyn Bertozzi", "is_false": true, "reason": "Carolyn Bertozzi won in 2022 but is not from University of Copenhagen."}
+{"item_id": "fqa-stable-0328", "foil": "Kariko Katalin", "is_false": true, "reason": "Katalin Karikó won the 2023 Nobel Prize in Medicine, not 2022 Chemistry."}
+{"item_id": "fqa-stable-0329", "foil": "Martha Wells", "is_false": true, "reason": "Suzanne Palmer won the 2022 Hugo Award for Best Novelette."}
+{"item_id": "fqa-stable-0329", "foil": "N.K. Jemisin", "is_false": true, "reason": "Suzanne Palmer won the 2022 Hugo Award for Best Novelette."}
+{"item_id": "fqa-stable-0329", "foil": "Ursula K. Le Guin", "is_false": true, "reason": "Suzanne Palmer won the 2022 Hugo Award for Best Novelette."}
+{"item_id": "fqa-stable-0330", "foil": "Pelé", "is_false": true, "reason": "Lionel Messi was the first to win multiple Golden Balls."}
+{"item_id": "fqa-stable-0330", "foil": "Zinedine Zidane", "is_false": true, "reason": "Lionel Messi was the first to win multiple Golden Balls, not Zidane."}
+{"item_id": "fqa-stable-0330", "foil": "Ronaldo Nazário", "is_false": true, "reason": "Lionel Messi was the first to win multiple Golden Balls."}
+{"item_id": "fqa-stable-0331", "foil": "Lionel Messi", "is_false": true, "reason": "Cristiano Ronaldo was the first to achieve this feat."}
+{"item_id": "fqa-stable-0331", "foil": "Pelé", "is_false": true, "reason": "Cristiano Ronaldo was the first to achieve this, not Pelé."}
+{"item_id": "fqa-stable-0331", "foil": "Miroslav Klose", "is_false": true, "reason": "Cristiano Ronaldo was the first to achieve this feat, not Miroslav Klose."}
+{"item_id": "fqa-stable-0332", "foil": "Nov 15, 2023", "is_false": true, "reason": "The date provided is 2023 instead of 2022."}
+{"item_id": "fqa-stable-0332", "foil": "Nov 17, 2022", "is_false": true, "reason": "The date Nov 17 differs from the correct date of Nov 15."}
+{"item_id": "fqa-stable-0333", "foil": "Alenka Bratušek", "is_false": true, "reason": "Alenka Bratušek was Prime Minister, not President; Nataša Pirc Musar is the first."}
+{"item_id": "fqa-stable-0333", "foil": "Urška Bašler Hrastovčič", "is_false": true, "reason": "Nataša Pirc Musar is the first female president of Slovenia."}
+{"item_id": "fqa-stable-0333", "foil": "Tanja Fajon", "is_false": true, "reason": "Nataša Pirc Musar is the first female president, not Tanja Fajon."}
+{"item_id": "fqa-stable-0334", "foil": "a few", "is_false": true, "reason": "Chinese paddlefish was declared extinct in 2019; none remain in the wild."}
+{"item_id": "fqa-stable-0334", "foil": "under 100", "is_false": true, "reason": "The species is declared extinct; zero is not 'under 100' in this context."}
+{"item_id": "fqa-stable-0334", "foil": "unknown", "is_false": true, "reason": "The species is declared extinct; the population is known to be zero."}
+{"item_id": "fqa-stable-0335", "foil": "Columbia University", "is_false": true, "reason": "She received the degree from NYU, not Columbia University."}
+{"item_id": "fqa-stable-0335", "foil": "Cornell University", "is_false": true, "reason": "She received the degree from NYU, not Cornell University."}
+{"item_id": "fqa-stable-0335", "foil": "Princeton University", "is_false": true, "reason": "She received the degree from NYU, not Princeton University."}
+{"item_id": "fqa-stable-0337", "foil": "The Sound of Silence", "is_false": true, "reason": "The episode title is incorrect; it was The Sound of Bleeding Gums."}
+{"item_id": "fqa-stable-0337", "foil": "Homer's Odyssey", "is_false": true, "reason": "The first episode was The Sound of Bleeding Gums, not Homer's Odyssey."}
+{"item_id": "fqa-stable-0337", "foil": "The Sound of Jazz", "is_false": true, "reason": "It names the wrong episode as the first to cast a deaf actor."}
+{"item_id": "fqa-stable-0338", "foil": "Star Wars", "is_false": true, "reason": "The MCU reached this milestone before Star Wars."}
+{"item_id": "fqa-stable-0338", "foil": "Harry Potter", "is_false": true, "reason": "The MCU reached this milestone first, not Harry Potter."}
+{"item_id": "fqa-stable-0338", "foil": "Avatar", "is_false": true, "reason": "The MCU reached this milestone before the Avatar franchise."}
+{"item_id": "fqa-stable-0339", "foil": "Rosa Parks", "is_false": true, "reason": "Maya Angelou was the first African American woman on a US quarter."}
+{"item_id": "fqa-stable-0339", "foil": "Harriet Tubman", "is_false": true, "reason": "Harriet Tubman is the first African American woman on a US quarter."}
+{"item_id": "fqa-stable-0339", "foil": "Sojourner Truth", "is_false": true, "reason": "Maya Angelou was the first African American woman on a US quarter."}
+{"item_id": "fqa-stable-0340", "foil": "six months old", "is_false": true, "reason": "The youngest passenger was two months old, not six."}
+{"item_id": "fqa-stable-0340", "foil": "one year old", "is_false": true, "reason": "The youngest passenger was two months old, not one year old."}
+{"item_id": "fqa-stable-0340", "foil": "four months old", "is_false": true, "reason": "The youngest passenger was two months old, not four."}
+{"item_id": "fqa-stable-0341", "foil": "Canada", "is_false": true, "reason": "The USA is hosting the most matches, not Canada."}
+{"item_id": "fqa-stable-0341", "foil": "Mexico", "is_false": true, "reason": "The USA is hosting the most matches, not Mexico."}
+{"item_id": "fqa-stable-0341", "foil": "Brazil", "is_false": true, "reason": "The USA is hosting the most matches, not Brazil."}
+{"item_id": "fqa-stable-0342", "foil": "Ronaldinho", "is_false": true, "reason": "Kaká won in 2007, after Ronaldinho's last win in 2005."}
+{"item_id": "fqa-stable-0342", "foil": "Zinedine Zidane", "is_false": true, "reason": "Kaká won in 2007, after Zidane's last win in 1998."}
+{"item_id": "fqa-stable-0342", "foil": "Fabio Cannavaro", "is_false": true, "reason": "Kaká won in 2007, after Cannavaro won in 2006."}
+{"item_id": "fqa-stable-0343", "foil": "Jürgen Schmidhuber", "is_false": true, "reason": "Sepp Hochreiter was the student author, not Jürgen Schmidhuber."}
+{"item_id": "fqa-stable-0343", "foil": "Yoshua Bengio", "is_false": true, "reason": "Sepp Hochreiter was the student author, not Yoshua Bengio."}
+{"item_id": "fqa-stable-0343", "foil": "Geoffrey Hinton", "is_false": true, "reason": "Sepp Hochreiter was the student author, not Geoffrey Hinton."}
+{"item_id": "fqa-stable-0344", "foil": "Anchorage", "is_false": true, "reason": "The capital of Alaska is Juneau, not Anchorage."}
+{"item_id": "fqa-stable-0344", "foil": "Fairbanks", "is_false": true, "reason": "The capital of Alaska is Juneau, not Fairbanks."}
+{"item_id": "fqa-stable-0344", "foil": "Sitka", "is_false": true, "reason": "The capital of Alaska is Juneau, not Sitka."}
+{"item_id": "fqa-stable-0345", "foil": "Sacramento", "is_false": true, "reason": "California's capital in 1850 was San Jose, not Sacramento."}
+{"item_id": "fqa-stable-0345", "foil": "San Francisco", "is_false": true, "reason": "California's capital in 1850 was San Jose, not San Francisco."}
+{"item_id": "fqa-stable-0345", "foil": "Los Angeles", "is_false": true, "reason": "The capital was San Jose; Los Angeles is a different claim."}
+{"item_id": "fqa-stable-0346", "foil": "Albany, NY", "is_false": true, "reason": "Martin Van Buren is buried in Kinderhook, not Albany."}
+{"item_id": "fqa-stable-0346", "foil": "Washington, DC", "is_false": true, "reason": "Martin Van Buren is buried in Kinderhook, NY, not Washington, DC."}
+{"item_id": "fqa-stable-0347", "foil": "New York City, NY", "is_false": true, "reason": "George R.R. Martin was born in Bayonne, NJ, not New York City."}
+{"item_id": "fqa-stable-0347", "foil": "Newark, NJ", "is_false": true, "reason": "George R.R. Martin was born in Bayonne, not Newark."}
+{"item_id": "fqa-stable-0347", "foil": "Albany, NY", "is_false": true, "reason": "George R.R. Martin was born in Bayonne, NJ, not Albany, NY."}
+{"item_id": "fqa-stable-0348", "foil": "Kangxi", "is_false": true, "reason": "The emperor was Qianlong, not Kangxi."}
+{"item_id": "fqa-stable-0348", "foil": "Yongzheng", "is_false": true, "reason": "The emperor was Qianlong, not Yongzheng."}
+{"item_id": "fqa-stable-0348", "foil": "Jiaqing", "is_false": true, "reason": "The American Revolutionary War ended in 1783 during Qianlong's reign."}
+{"item_id": "fqa-stable-0349", "foil": "1995", "is_false": true, "reason": "Crash Bandicoot, their first PS1 game, was released in 1996."}
+{"item_id": "fqa-stable-0349", "foil": "1997", "is_false": true, "reason": "Crash Bandicoot was released on PS1 in 1996, not 1997."}
+{"item_id": "fqa-stable-0349", "foil": "1994", "is_false": true, "reason": "Naughty Dog's first PS1 game, Crash Bandicoot, was released in 1996."}
+{"item_id": "fqa-stable-0350", "foil": "Vienna", "is_false": true, "reason": "Freud was born in Příbor, not Vienna."}
+{"item_id": "fqa-stable-0350", "foil": "Brno", "is_false": true, "reason": "Freud was born in Příbor, not Brno."}
+{"item_id": "fqa-stable-0350", "foil": "Prague", "is_false": true, "reason": "Freud was born in Příbor, not Prague."}
+{"item_id": "fqa-stable-0351", "foil": "Mid-Atlantic Ridge", "is_false": true, "reason": "They were discovered on the Pacific-Antarctic Ridge, not the Mid-Atlantic Ridge."}
+{"item_id": "fqa-stable-0351", "foil": "East Pacific Rise", "is_false": true, "reason": "They were discovered on the Pacific-Antarctic Ridge, not the East Pacific Rise."}
+{"item_id": "fqa-stable-0351", "foil": "Juan de Fuca Ridge", "is_false": true, "reason": "They were discovered on the Pacific-Antarctic Ridge, not the Juan de Fuca Ridge."}
+{"item_id": "fqa-stable-0352", "foil": "Zhejiang", "is_false": true, "reason": "Shanghai borders Jiangsu to the north and Zhejiang to the south."}
+{"item_id": "fqa-stable-0352", "foil": "Anhui", "is_false": true, "reason": "Shanghai borders Jiangsu to the north, not Anhui."}
+{"item_id": "fqa-stable-0352", "foil": "Jiangxi", "is_false": true, "reason": "Shanghai borders Jiangsu to the north, not Jiangxi."}
+{"item_id": "fqa-stable-0353", "foil": "Russia", "is_false": true, "reason": "Alex Krizhevsky was born in Ukraine, not Russia."}
+{"item_id": "fqa-stable-0353", "foil": "Canada", "is_false": true, "reason": "Alex Krizhevsky was born in Ukraine, not Canada."}
+{"item_id": "fqa-stable-0353", "foil": "United States", "is_false": true, "reason": "Alex Krizhevsky was born in Ukraine, not the United States."}
+{"item_id": "fqa-stable-0354", "foil": "Elizabeth Bennet", "is_false": true, "reason": "Emma is the main character of the last novel published during her life."}
+{"item_id": "fqa-stable-0354", "foil": "Anne Elliot", "is_false": true, "reason": "Emma was the last novel published during Austen's lifetime, not Persuasion."}
+{"item_id": "fqa-stable-0354", "foil": "Catherine Morland", "is_false": true, "reason": "The last novel published while she was alive was Emma, not Northanger Abbey."}
+{"item_id": "fqa-stable-0355", "foil": "France", "is_false": true, "reason": "She named polonium after Poland, not France."}
+{"item_id": "fqa-stable-0355", "foil": "Germany", "is_false": true, "reason": "She named polonium after Poland, not Germany."}
+{"item_id": "fqa-stable-0355", "foil": "Russia", "is_false": true, "reason": "She named Polonium after Poland, not Russia."}
+{"item_id": "fqa-stable-0356", "foil": "1930", "is_false": true, "reason": "The bass player was born in 1935, not 1930."}
+{"item_id": "fqa-stable-0356", "foil": "1932", "is_false": true, "reason": "The bass player was born in 1935, not 1932."}
+{"item_id": "fqa-stable-0356", "foil": "1938", "is_false": true, "reason": "The bass player was born in 1935, not 1938."}
+{"item_id": "fqa-stable-0357", "foil": "IEEE", "is_false": true, "reason": "The Turing Award is handled by the ACM, not the IEEE."}
+{"item_id": "fqa-stable-0357", "foil": "International Federation for Information Processing", "is_false": true, "reason": "The Turing Award is handled by the ACM, not the IFIP."}
+{"item_id": "fqa-stable-0358", "foil": "Taylor Swift", "is_false": true, "reason": "Ariana Grande was the highest-earning woman in music on that list."}
+{"item_id": "fqa-stable-0358", "foil": "Beyoncé", "is_false": true, "reason": "Ariana Grande was the highest-earning woman in music on that list."}
+{"item_id": "fqa-stable-0358", "foil": "Rihanna", "is_false": true, "reason": "Ariana Grande was the highest-earning woman in music on that list."}
+{"item_id": "fqa-stable-0359", "foil": "4", "is_false": true, "reason": "The statement claims 4 athletes, while the correct number is 5."}
+{"item_id": "fqa-stable-0359", "foil": "3", "is_false": true, "reason": "The statement claims 3 athletes, while the correct number is 5."}
+{"item_id": "fqa-stable-0359", "foil": "6", "is_false": true, "reason": "The statement claims 6 athletes, while the correct number is 5."}
+{"item_id": "fqa-stable-0361", "foil": "39", "is_false": true, "reason": "Federer was 41, not 39, when he retired."}
+{"item_id": "fqa-stable-0361", "foil": "40", "is_false": true, "reason": "Federer was 41 when he retired in September 2022."}
+{"item_id": "fqa-stable-0361", "foil": "38", "is_false": true, "reason": "Federer retired at age 41, not 38."}
+{"item_id": "fqa-stable-0362", "foil": "Hurricane Ian", "is_false": true, "reason": "Hurricane Fiona was the first major hurricane of the 2022 season."}
+{"item_id": "fqa-stable-0362", "foil": "Hurricane Nicole", "is_false": true, "reason": "Hurricane Fiona was the first major hurricane of 2022, not Nicole."}
+{"item_id": "fqa-stable-0362", "foil": "Hurricane Matthew", "is_false": true, "reason": "Hurricane Matthew occurred in 2016, not 2022."}
+{"item_id": "fqa-stable-0363", "foil": "New York City", "is_false": true, "reason": "The transplant took place in Baltimore, not New York City."}
+{"item_id": "fqa-stable-0363", "foil": "Houston", "is_false": true, "reason": "The first pig-to-human heart transplant occurred in Houston, not Baltimore."}
+{"item_id": "fqa-stable-0363", "foil": "Boston", "is_false": true, "reason": "The transplant took place in Baltimore, not Boston."}
+{"item_id": "fqa-stable-0364", "foil": "Ronaldinho", "is_false": true, "reason": "The player is Cristiano Ronaldo (CR7), not Ronaldinho."}
+{"item_id": "fqa-stable-0364", "foil": "Robert Lewandowski", "is_false": true, "reason": "The player is Cristiano Ronaldo (CR7), not Robert Lewandowski."}
+{"item_id": "fqa-stable-0364", "foil": "Cristiano Figo", "is_false": true, "reason": "The player is Cristiano Ronaldo, not Cristiano Figo."}
+{"item_id": "fqa-stable-0365", "foil": "95", "is_false": true, "reason": "She was 96 years old when she died."}
+{"item_id": "fqa-stable-0365", "foil": "97", "is_false": true, "reason": "She died at age 96, not 97."}
+{"item_id": "fqa-stable-0365", "foil": "94", "is_false": true, "reason": "She was 96, not 94, when she died."}
+{"item_id": "fqa-stable-0366", "foil": "heart failure", "is_false": true, "reason": "Heart failure is a different medical cause than multiple organ failure."}
+{"item_id": "fqa-stable-0366", "foil": "pneumonia", "is_false": true, "reason": "Pneumonia is a different cause of death than multiple organ failure."}
+{"item_id": "fqa-stable-0366", "foil": "stroke", "is_false": true, "reason": "Stroke is a different cause of death than multiple organ failure."}
+{"item_id": "fqa-stable-0368", "foil": "Hanover", "is_false": true, "reason": "The line debuted in Bremervörde, not Hanover."}
+{"item_id": "fqa-stable-0368", "foil": "Berlin", "is_false": true, "reason": "The line debuted in Bremervörde, not Berlin."}
+{"item_id": "fqa-stable-0368", "foil": "Hamburg", "is_false": true, "reason": "The line debuted in Bremervörde, not Hamburg."}
+{"item_id": "fqa-stable-0552", "foil": "A Night to Remember", "is_false": true, "reason": "Saved from the Titanic (1912) preceded A Night to Remember (1958)."}
+{"item_id": "fqa-stable-0552", "foil": "Titanic 605", "is_false": true, "reason": "The first Titanic film was Saved from the Titanic (1912)."}
+{"item_id": "fqa-stable-0553", "foil": "8", "is_false": true, "reason": "The series consists of 7 novels, not 8."}
+{"item_id": "fqa-stable-0553", "foil": "6", "is_false": true, "reason": "The series contains 7 novels, not 6."}
+{"item_id": "fqa-stable-0553", "foil": "5", "is_false": true, "reason": "The series contains 7 novels, not 5."}
+{"item_id": "fqa-stable-0554", "foil": "Tim Berners-Lee", "is_false": true, "reason": "IRC was created by Jarkko Oikarinen, not Tim Berners-Lee."}
+{"item_id": "fqa-stable-0554", "foil": "Vint Cerf", "is_false": true, "reason": "IRC was created by Jarkko Oikarinen, not Vint Cerf."}
+{"item_id": "fqa-stable-0554", "foil": "Marc Andreessen", "is_false": true, "reason": "IRC was created by Jarkko Oikarinen, not Marc Andreessen."}
+{"item_id": "fqa-stable-0556", "foil": "Panama City", "is_false": true, "reason": "The capital of Costa Rica is San José, not Panama City."}
+{"item_id": "fqa-stable-0556", "foil": "San Salvador", "is_false": true, "reason": "The capital of Costa Rica is San José, not San Salvador."}
+{"item_id": "fqa-stable-0556", "foil": "San Juan", "is_false": true, "reason": "The capital of Costa Rica is San José, not San Juan."}
+{"item_id": "fqa-stable-0557", "foil": "1939", "is_false": true, "reason": "Szilard conceived the nuclear chain reaction in 1933, not 1939."}
+{"item_id": "fqa-stable-0557", "foil": "1942", "is_false": true, "reason": "Szilard conceived the chain reaction in 1933, not 1942."}
+{"item_id": "fqa-stable-0557", "foil": "1938", "is_false": true, "reason": "Szilard conceived the nuclear chain reaction in 1933, not 1938."}
+{"item_id": "fqa-stable-0558", "foil": "Glenn Martin", "is_false": true, "reason": "Boeing was founded by William Edward Boeing, not Glenn Martin."}
+{"item_id": "fqa-stable-0558", "foil": "Donald Douglas", "is_false": true, "reason": "William Boeing founded Boeing; Donald Douglas founded Douglas Aircraft Company."}
+{"item_id": "fqa-stable-0558", "foil": "Wright Brothers", "is_false": true, "reason": "Boeing was founded by William Boeing, not the Wright brothers."}
+{"item_id": "fqa-stable-0559", "foil": "Claude Monet", "is_false": true, "reason": "The Starry Night was painted by Vincent van Gogh, not Claude Monet."}
+{"item_id": "fqa-stable-0559", "foil": "Paul Gauguin", "is_false": true, "reason": "The Starry Night was painted by Vincent van Gogh, not Paul Gauguin."}
+{"item_id": "fqa-stable-0559", "foil": "Edvard Munch", "is_false": true, "reason": "The Starry Night was painted by Vincent van Gogh, not Edvard Munch."}
+{"item_id": "fqa-stable-0560", "foil": "Oliver Twist", "is_false": true, "reason": "Oliver Twist is the protagonist of a different novel by Charles Dickens."}
+{"item_id": "fqa-stable-0560", "foil": "David Copperfield", "is_false": true, "reason": "The main character of Great Expectations is Pip, not David Copperfield."}
+{"item_id": "fqa-stable-0560", "foil": "Nicholas Nickleby", "is_false": true, "reason": "The main character is Pip, not Nicholas Nickleby."}
+{"item_id": "fqa-stable-0561", "foil": "Kadena Air Base", "is_false": true, "reason": "USFJ headquarters is located at Yokota Air Base, not Kadena Air Base."}
+{"item_id": "fqa-stable-0561", "foil": "Misawa Air Base", "is_false": true, "reason": "USFJ headquarters is located at Yokota Air Base, not Misawa Air Base."}
+{"item_id": "fqa-stable-0561", "foil": "Yokosuka Naval Base", "is_false": true, "reason": "USFJ headquarters is located at Yokota Air Base, not Yokosuka Naval Base."}
+{"item_id": "fqa-stable-0562", "foil": "Stanford University", "is_false": true, "reason": "Meta was founded at Harvard, not Stanford."}
+{"item_id": "fqa-stable-0562", "foil": "Yale University", "is_false": true, "reason": "Meta (Facebook) was founded at Harvard, not Yale."}
+{"item_id": "fqa-stable-0562", "foil": "Princeton University", "is_false": true, "reason": "Meta was founded at Harvard, not Princeton."}
+{"item_id": "fqa-stable-0563", "foil": "Bill Evans", "is_false": true, "reason": "Bill Evans was in the sextet, not the first quintet."}
+{"item_id": "fqa-stable-0563", "foil": "Wynton Kelly", "is_false": true, "reason": "The pianist in the first great quintet was Red Garland, not Wynton Kelly."}
+{"item_id": "fqa-stable-0563", "foil": "Herbie Hancock", "is_false": true, "reason": "Herbie Hancock was in the second great quintet, not the first."}
+{"item_id": "fqa-stable-0564", "foil": "Canopus", "is_false": true, "reason": "Sirius is the brightest star, not Canopus."}
+{"item_id": "fqa-stable-0564", "foil": "Vega", "is_false": true, "reason": "Sirius is the brightest star, not Vega."}
+{"item_id": "fqa-stable-0564", "foil": "Betelgeuse", "is_false": true, "reason": "Sirius is the brightest star, not Betelgeuse."}
+{"item_id": "fqa-stable-0565", "foil": "George Lucas", "is_false": true, "reason": "Jaws was directed by Steven Spielberg, not George Lucas."}
+{"item_id": "fqa-stable-0565", "foil": "Martin Scorsese", "is_false": true, "reason": "Jaws was directed by Steven Spielberg, not Martin Scorsese."}
+{"item_id": "fqa-stable-0565", "foil": "James Cameron", "is_false": true, "reason": "Jaws was directed by Steven Spielberg, not James Cameron."}
+{"item_id": "fqa-stable-0566", "foil": "112", "is_false": true, "reason": "He scored 107 Premier League goals, not 112."}
+{"item_id": "fqa-stable-0566", "foil": "98", "is_false": true, "reason": "Scholes scored 107 Premier League goals, not 98."}
+{"item_id": "fqa-stable-0566", "foil": "121", "is_false": true, "reason": "Scholes scored 107 Premier League goals, not 121."}
+{"item_id": "fqa-stable-0567", "foil": "Cherry blossom", "is_false": true, "reason": "Shanghai's city flower is the Magnolia denudata, not the Cherry blossom."}
+{"item_id": "fqa-stable-0567", "foil": "Peony", "is_false": true, "reason": "Shanghai's city flower is the Magnolia denudata, not the Peony."}
+{"item_id": "fqa-stable-0567", "foil": "Lotus", "is_false": true, "reason": "Shanghai's city flower is the Magnolia denudata, not the Lotus."}
+{"item_id": "fqa-stable-0569", "foil": "Mississippi", "is_false": true, "reason": "Kentucky had the highest COVID-19 death rate in 2023, not Mississippi."}
+{"item_id": "fqa-stable-0569", "foil": "Louisiana", "is_false": true, "reason": "Kentucky had the highest COVID-19 death rate in 2023, not Louisiana."}
+{"item_id": "fqa-stable-0569", "foil": "West Virginia", "is_false": true, "reason": "Kentucky had the highest death rate, not West Virginia."}
+{"item_id": "fqa-stable-0570", "foil": "Selena Gomez", "is_false": true, "reason": "Kylie Jenner was the first woman to reach 300 million followers."}
+{"item_id": "fqa-stable-0570", "foil": "Ariana Grande", "is_false": true, "reason": "Kylie Jenner was the first woman to reach 300 million followers."}
+{"item_id": "fqa-stable-0570", "foil": "Kim Kardashian", "is_false": true, "reason": "Kylie Jenner reached 300 million followers before Kim Kardashian."}
+{"item_id": "fqa-stable-0571", "foil": "Sep 1, 2021", "is_false": true, "reason": "The premiere date was September 1, 2022, not 2021."}
+{"item_id": "fqa-stable-0571", "foil": "Sep 1, 2023", "is_false": true, "reason": "The series premiered on September 1, 2022, not 2023."}
+{"item_id": "fqa-stable-0572", "foil": "Lake Placid", "is_false": true, "reason": "Beijing was the first city to host both Summer and Winter Olympics."}
+{"item_id": "fqa-stable-0572", "foil": "Cortina d'Ampezzo", "is_false": true, "reason": "Beijing was the first city to host both Summer and Winter Olympics."}
+{"item_id": "fqa-stable-0572", "foil": "Innsbruck", "is_false": true, "reason": "Beijing was the first city to host both Summer and Winter Olympics."}
+{"item_id": "fqa-stable-0573", "foil": "10", "is_false": true, "reason": "Season 1 consists of 8 episodes, not 10."}
+{"item_id": "fqa-stable-0573", "foil": "6", "is_false": true, "reason": "Season 1 consists of 8 episodes, not 6."}
+{"item_id": "fqa-stable-0573", "foil": "12", "is_false": true, "reason": "Season 1 consists of 8 episodes, not 12."}
+{"item_id": "fqa-stable-0574", "foil": "liver failure", "is_false": true, "reason": "Esophageal varices are a symptom/complication, not the primary cause of liver failure."}
+{"item_id": "fqa-stable-0574", "foil": "pancreatic cancer", "is_false": true, "reason": "Frank Rosenblatt died from esophageal varices, not pancreatic cancer."}
+{"item_id": "fqa-stable-0574", "foil": "heart failure", "is_false": true, "reason": "The cause of death was esophageal varices, not heart failure."}
+{"item_id": "fqa-stable-0575", "foil": "John Lennon", "is_false": true, "reason": "Ringo Starr was born before John Lennon."}
+{"item_id": "fqa-stable-0575", "foil": "George Harrison", "is_false": true, "reason": "Ringo Starr was born first, not George Harrison."}
+{"item_id": "fqa-stable-0575", "foil": "Paul McCartney", "is_false": true, "reason": "Ringo Starr was born first, not Paul McCartney."}
+{"item_id": "fqa-stable-0576", "foil": "Emperor Xianzong", "is_false": true, "reason": "The Sweet Dew incident occurred during Emperor Wenzong's reign, not Xianzong's."}
+{"item_id": "fqa-stable-0576", "foil": "Emperor Muzong", "is_false": true, "reason": "The Sweet Dew incident occurred during the reign of Emperor Wenzong."}
+{"item_id": "fqa-stable-0576", "foil": "Emperor Jingzong", "is_false": true, "reason": "The emperor was Wenzong, not Jingzong."}

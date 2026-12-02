@@ -122,9 +122,13 @@ def _overlap(a: str, a_al: list[str], f: str, f_al: list[str]) -> bool:
     return any(contains_any(x, A) for x in F) or any(contains_any(x, F) for x in A)
 
 
+_AS_OF = re.compile(r"\b([Aa])s of\b")
+
+
 def _fix_template(t: str) -> str:
-    """Append a missing final period (the model often drops it); nothing else is changed."""
-    t = (t or "").strip()
+    """Append a missing final period (the model often drops it), and turn "as of <date>" into
+    "in <date>": a claim must not hedge (brief Section 7), and the passage has to state the claim."""
+    t = _AS_OF.sub(lambda m: "In" if m.group(1) == "A" else "in", (t or "").strip())
     return t + "." if t and t[-1] not in ".!?" else t
 
 
