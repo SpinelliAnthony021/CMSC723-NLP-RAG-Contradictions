@@ -65,7 +65,7 @@ SCHEMA_POLAR = _obj({
     "reason": S, "clean": B,
 })
 PROMPT_VERSIONS = {
-    "answers_same": "v1", "slotify_fact": "v3", "stable_foils": "v1", "foil_check": "v2",
+    "answers_same": "v1", "slotify_fact": "v4", "stable_foils": "v1", "foil_check": "v2",
     "slotify_misconception": "v2", "polar_claims": "v2",
 }
 SCHEMAS_BY_VERSION = {("slotify_misconception", "v1"): SCHEMA_MISC, ("slotify_misconception", "v2"): SCHEMA_MISC_V2,
