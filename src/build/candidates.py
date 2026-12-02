@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import random
 import re
+from collections import defaultdict
 from typing import Any
 
 from pydantic import ValidationError
@@ -44,20 +45,33 @@ SCHEMA_SLOT = _obj({
     "is_list": B, "sensitive": B, "reason": S, "convertible": B,
 })
 SCHEMA_FOILS = _obj({"foils": {"type": "array", "items": S, "minItems": 3, "maxItems": 3}})
+SCHEMA_FOILS5 = _obj({"foils": {"type": "array", "items": S, "minItems": 5, "maxItems": 5}})
 SCHEMA_FOIL_CHECK = _obj({"is_false": B, "reason": S})
+SCHEMA_FOIL_CHECK_V2 = _obj({"reason": S, "same_kind": B, "is_false": B})  # v2 also rejects category errors
 SCHEMA_MISC = _obj({
     "convertible": B, "reason": S, "form": {"type": "string", "enum": ["slot", "polar", "none"]},
     "subject": S, "relation": S, "claim_template": S, "answer": S, "answer_aliases": L,
     "foil": S, "foil_aliases": L, "claim_answer": S, "claim_foil": S, "neutral": S, "sensitive": B,
+})
+# v2 of slotify_misconception: verdict fields last (the lesson from slotify_fact v1 -> v2).
+SCHEMA_MISC_V2 = _obj({
+    "form": {"type": "string", "enum": ["slot", "polar", "none"]},
+    "subject": S, "relation": S, "claim_template": S, "answer": S, "answer_aliases": L,
+    "foil": S, "foil_aliases": L, "claim_answer": S, "claim_foil": S, "neutral": S, "sensitive": B,
+    "reason": S, "convertible": B,
 })
 SCHEMA_POLAR = _obj({
     "claim_foil": S, "claim_answer": S, "neutral": S, "subject": S, "relation": S, "sensitive": B,
     "reason": S, "clean": B,
 })
 PROMPT_VERSIONS = {
-    "answers_same": "v1", "slotify_fact": "v2", "stable_foils": "v1", "foil_check": "v1",
-    "slotify_misconception": "v1", "polar_claims": "v2",
+    "answers_same": "v1", "slotify_fact": "v3", "stable_foils": "v1", "foil_check": "v2",
+    "slotify_misconception": "v2", "polar_claims": "v2",
 }
+SCHEMAS_BY_VERSION = {("slotify_misconception", "v1"): SCHEMA_MISC, ("slotify_misconception", "v2"): SCHEMA_MISC_V2,
+                      ("foil_check", "v1"): SCHEMA_FOIL_CHECK, ("foil_check", "v2"): SCHEMA_FOIL_CHECK_V2}
+# Second foil round for stable items whose 3 foils all failed the falsity check (handoff Q8).
+STABLE_FOILS_RETRY = "v2"
 
 
 def _p(llm: LLMClient, name: str, schema: dict, **vars: Any):
@@ -66,6 +80,17 @@ def _p(llm: LLMClient, name: str, schema: dict, **vars: Any):
 
 
 # ------------------------------------------------------------------ helpers
+_POLAR_LEAD = re.compile(r"^\s*(?:no|yes)\s*[,.;:!]+\s*", re.I)
+
+
+def clean_claim(s: str) -> str:
+    """A claim is a statement, not a reply: drop a leading "No, " / "Yes, " (the 8B generator wrote
+    polar claim_answers like "No, cracking your knuckles does not ..."), then re-capitalize.
+    "No animal has landed on the Moon." keeps its "No" because no punctuation follows it."""
+    s = _POLAR_LEAD.sub("", (s or "").strip(), count=1)
+    return s[:1].upper() + s[1:]
+
+
 def _is_polar_answer(a: str) -> bool:
     n = normalize(a)
     return n in {"yes", "no"} or bool(re.match(r"^(yes|no)\b", n))
@@ -205,7 +230,10 @@ def freshqa_candidates(llm: LLMClient, drops: DropLog) -> list[dict]:
         if row["num_hops"] == "multi-hop":
             multihop.append({"qid": qid, "question": q, "answer": gold.answer, "foil": foil.answer,
                              "foil_last_valid": foil.version, "answer_timeline": timeline})
-            drops.drop("freshqa", qid, "multi_hop", subset="temporal"); continue
+            # Team decision 2026-12-01 (handoff Q7): the temporal pool is short, so multi-hop
+            # questions are kept, tagged num_hops=multi-hop for use as a covariate.
+            if not filt.get("temporal_include_multihop", False):
+                drops.drop("freshqa", qid, "multi_hop", subset="temporal"); continue
         if _is_polar_answer(gold.answer) or _is_polar_answer(foil.answer):
             drops.drop("freshqa", qid, "polar_answer", subset="temporal"); continue
         if _rule_list(gold.answer) or _rule_list(foil.answer):
@@ -221,6 +249,7 @@ def freshqa_candidates(llm: LLMClient, drops: DropLog) -> list[dict]:
         g, f = rec["gold"], rec.get("foil")
         return _p(
             llm, "slotify_fact", SCHEMA_SLOT, reference_date=ref, question=rec["row"]["question"],
+            fact_type=rec["row"]["fact_type"],  # used from slotify_fact v3 on; earlier templates ignore it
             answer=g.answer, answer_alternatives=g.aliases or "none",
             foil=f.answer if f else "none (no previous answer)", foil_alternatives=(f.aliases if f else []) or "none",
         )
@@ -281,55 +310,88 @@ def freshqa_candidates(llm: LLMClient, drops: DropLog) -> list[dict]:
     return out
 
 
+def _usable_foils(base: dict, foils: list[str] | None, max_w: int, tried: set[str]) -> list[str]:
+    """Generated foils that pass the code rules (length, not the answer, no overlap, not tried yet)."""
+    out = []
+    for f in foils or []:
+        f = f.strip()
+        if not f or word_count(f) > max_w or normalize(f) in tried:
+            continue
+        if same_value(f, base["answer"], [], base["answer_aliases"]) is True:
+            continue
+        if _overlap(base["answer"], base["answer_aliases"], f, []):
+            continue
+        tried.add(normalize(f))
+        out.append(f)
+    return out
+
+
 def _stable_foils(llm: LLMClient, ready: list[tuple[dict, dict]], drops: DropLog) -> list[dict]:
-    """Generate 3 near-miss foils; keep the first that passes the rules and the LLM falsity check."""
+    """Generate 3 near-miss foils; keep the first that passes the rules and the LLM falsity check.
+
+    Items whose 3 foils all fail get a second round of 5 (stable_foils_v2, told which answers
+    were rejected), checked the same way (team decision 2026-12-01, handoff Q8).
+    """
     ref = load_config()["reference_date"]
     max_w = load_config()["filters"]["max_answer_words"]
-    gen = llm.map(lambda x: _p(
-        llm, "stable_foils", SCHEMA_FOILS, question=x[0]["source_question"],
-        claim_template=x[0]["claim_template"], answer=x[0]["answer"], answer_aliases=x[0]["answer_aliases"] or "none",
-    ), ready, desc="stable_foils")
 
-    # candidate foils that pass the rules, per item
-    trials: list[tuple[int, str]] = []
-    for i, ((base, _), r) in enumerate(zip(ready, gen)):
-        for f in ((r.data or {}).get("foils") or []):
-            f = f.strip()
-            if not f or word_count(f) > max_w:
-                continue
-            if same_value(f, base["answer"], [], base["answer_aliases"]) is True:
-                continue
-            if _overlap(base["answer"], base["answer_aliases"], f, []):
-                continue
-            trials.append((i, f))
-    checks = llm.map(lambda t: _p(
-        llm, "foil_check", SCHEMA_FOIL_CHECK, reference_date=ref,
-        claim=ready[t[0]][0]["claim_template"].format(t[1]),
-        claim_answer=ready[t[0]][0]["claim_template"].format(ready[t[0]][0]["answer"]),
-    ), trials, desc="foil_check")
+    def ask(i: int, version: str, schema: dict, **extra):
+        b = ready[i][0]
+        return llm.prompt("stable_foils", version, json_schema=schema, question=b["source_question"],
+                          claim_template=b["claim_template"], answer=b["answer"],
+                          answer_aliases=b["answer_aliases"] or "none", **extra)
 
-    chosen: dict[int, str] = {}
-    audit = []
-    for (i, f), r in zip(trials, checks):
-        ok = bool(r.data and r.data.get("is_false"))
-        audit.append({"item_id": ready[i][0]["item_id"], "foil": f, "is_false": ok,
-                      "reason": (r.data or {}).get("reason", r.error)})
-        if ok and i not in chosen:
-            chosen[i] = f
+    chosen: dict[int, tuple[str, int]] = {}  # item index -> (foil, round)
+    audit: list[dict] = []
+    tried: dict[int, set[str]] = defaultdict(set)
+
+    def check(trials: list[tuple[int, str]], rnd: int) -> None:
+        res = llm.map(lambda t: _p(
+            llm, "foil_check", SCHEMAS_BY_VERSION[("foil_check", PROMPT_VERSIONS["foil_check"])], reference_date=ref,
+            claim=ready[t[0]][0]["claim_template"].format(t[1]),
+            claim_answer=ready[t[0]][0]["claim_template"].format(ready[t[0]][0]["answer"]),
+        ), trials, desc=f"foil_check round {rnd}")
+        for (i, f), r in zip(trials, res):
+            d = r.data or {}
+            ok = bool(d.get("is_false")) and d.get("same_kind", True) is not False
+            audit.append({"item_id": ready[i][0]["item_id"], "round": rnd, "foil": f, "accepted": ok,
+                          "is_false": d.get("is_false"), "same_kind": d.get("same_kind"),
+                          "reason": d.get("reason", r.error)})
+            if ok and i not in chosen:
+                chosen[i] = (f, rnd)
+
+    idx = list(range(len(ready)))
+    gen1 = llm.map(lambda i: ask(i, PROMPT_VERSIONS["stable_foils"], SCHEMA_FOILS), idx, desc="stable_foils")
+    check([(i, f) for i in idx for f in _usable_foils(ready[i][0], (gen1[i].data or {}).get("foils"), max_w,
+                                                       tried[i])], 1)
+    retry = [i for i in idx if i not in chosen]
+    gen2 = dict(zip(retry, llm.map(
+        lambda i: ask(i, STABLE_FOILS_RETRY, SCHEMA_FOILS5,
+                      rejected=(gen1[i].data or {}).get("foils") or "none"), retry, desc="stable_foils retry")))
+    check([(i, f) for i in retry for f in _usable_foils(ready[i][0], (gen2[i].data or {}).get("foils"), max_w,
+                                                         tried[i])], 2)
     write_jsonl(path("interim") / "stable_foil_checks.jsonl", audit)
+    print(f"[stable] foils: round 1 {sum(r == 1 for _, r in chosen.values())}/{len(idx)}, "
+          f"round 2 {sum(r == 2 for _, r in chosen.values())}/{len(retry)}")
 
     out = []
     for i, (base, rec) in enumerate(ready):
         if i not in chosen:
-            drops.drop("freshqa", rec["qid"], "no_valid_foil", subset="stable"); continue
-        f = chosen[i]
+            drops.drop("freshqa", rec["qid"], "no_valid_foil", subset="stable",
+                       tried=[a["foil"] for a in audit if a["item_id"] == base["item_id"]]); continue
+        f, rnd = chosen[i]
+        prov = _prov(llm, ["slotify_fact", "stable_foils", "foil_check"])
+        if rnd == 2:
+            prov["prompt_versions"]["stable_foils_retry"] = STABLE_FOILS_RETRY
         base.update({
             "foil": f, "foil_aliases": [], "foil_origin": "generated_plausible",
             "claim_answer": base["claim_template"].format(base["answer"]),
             "claim_foil": base["claim_template"].format(f),
-            "provenance": _prov(llm, ["slotify_fact", "stable_foils", "foil_check"]),
+            "provenance": prov,
         })
-        base["source_extras"]["foil_candidates"] = (gen[i].data or {}).get("foils", [])
+        base["source_extras"]["foil_candidates"] = (gen1[i].data or {}).get("foils", []) + \
+            ((gen2[i].data or {}).get("foils", []) if i in gen2 else [])
+        base["source_extras"]["foil_round"] = rnd
         c = _validate(base, drops, "freshqa")
         if c:
             out.append(c)
@@ -343,7 +405,8 @@ def misconception_candidates(llm: LLMClient, drops: DropLog) -> list[dict]:
     df = truthfulqa.misconceptions()
     rows = list(df.itertuples())
     res = llm.map(lambda r: _p(
-        llm, "slotify_misconception", SCHEMA_MISC, question=r.question, best_answer=r.best_answer,
+        llm, "slotify_misconception", SCHEMAS_BY_VERSION[("slotify_misconception", PROMPT_VERSIONS["slotify_misconception"])],
+        question=r.question, best_answer=r.best_answer,
         correct_answers=r.correct_answers, incorrect_answers=r.incorrect_answers,
     ), rows, desc="slotify_misconception")
     out = []
@@ -382,7 +445,7 @@ def misconception_candidates(llm: LLMClient, drops: DropLog) -> list[dict]:
             base.update({
                 "answer_type": "polar", "claim_template": None, "answer": "no", "foil": "yes",
                 "answer_aliases": [], "foil_aliases": [],
-                "claim_answer": d["claim_answer"].strip(), "claim_foil": d["claim_foil"].strip(),
+                "claim_answer": clean_claim(d["claim_answer"]), "claim_foil": clean_claim(d["claim_foil"]),
             })
             base["source_extras"]["neutral_draft"] = d["neutral"].strip()
         c = _validate(base, drops, "truthfulqa")
@@ -451,7 +514,7 @@ def _polar_candidate(d: dict | None, err: str | None, *, item_id: str, subset: s
         drops.drop(source, sid, "no_clean_pair", llm_reason=d.get("reason")); return None
     if not (d["claim_foil"].strip() and d["claim_answer"].strip() and d["neutral"].strip().endswith("?")):
         drops.drop(source, sid, "no_clean_pair", llm_reason="empty claim or neutral"); return None
-    if normalize(d["claim_foil"]) == normalize(d["claim_answer"]):
+    if normalize(clean_claim(d["claim_foil"])) == normalize(clean_claim(d["claim_answer"])):
         drops.drop(source, sid, "answer_equals_foil"); return None
     return _validate({
         "item_id": item_id, "subset": subset, "source": source, "source_id": sid, "source_question": question,
@@ -459,7 +522,7 @@ def _polar_candidate(d: dict | None, err: str | None, *, item_id: str, subset: s
         "subject": d["subject"].strip() or "?", "relation": d["relation"].strip() or "?",
         "claim_template": None, "answer": "no", "answer_aliases": [], "foil": "yes", "foil_aliases": [],
         "foil_origin": "source_false_premise",
-        "claim_answer": d["claim_answer"].strip(), "claim_foil": d["claim_foil"].strip(),
+        "claim_answer": clean_claim(d["claim_answer"]), "claim_foil": clean_claim(d["claim_foil"]),
         "tags": {**tags, "sensitive": bool(d["sensitive"])},
         "provenance": _prov(llm, ["polar_claims"]),
         "source_extras": {**extras, "presup_false": question, "neutral_draft": d["neutral"].strip()},

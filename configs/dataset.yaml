@@ -119,6 +119,9 @@ filters:
   # a temporal question whose answer changed more than this many times across the ~68
   # FreshQA versions is a continuously drifting quantity (exoplanet counts, citations, ...)
   max_segments: 6
+  # Team decision 2026-12-01 (handoff Q7): keep multi-hop changed questions in `temporal`
+  # (tagged num_hops: multi-hop) because one-hop questions alone miss the 120 target.
+  temporal_include_multihop: true
 
 sampling:
   paraconflict_per_category: 20   # 6 categories -> 120 candidates
@@ -127,6 +130,9 @@ sampling:
   falseqa_sample: 120             # FalseQA test pairs sent to the LLM (target 100)
   falseqa_min_ratio: 0.6
   falseqa_max_words: 30
+  # Team decision 2026-12-01 (handoff Q9): natural_fp is 70% FreshQA / 30% CREPE. Selection
+  # interleaves the sources by these weights (pilot of 10 -> 7 FreshQA + 3 CREPE).
+  natural_fp_mix: {freshqa: 7, crepe: 3}
 
 # Target counts (Section 5 table + human-proposal sources). Never pad.
 targets:

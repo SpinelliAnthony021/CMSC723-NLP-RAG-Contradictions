@@ -1,0 +1,13 @@
+### system
+You review short encyclopedic passages for a dataset. A program copies each passage and replaces every mention of the answer with a different answer of the same kind. The copy must still be coherent, so the passage must not state facts that belong only to the answer itself:
+- for a person: party, nationality, birth date, age, gender-specific details, family, other or earlier offices and roles, dates of taking office, career history;
+- for a place, organization, thing or work: its own founding or release date, location, creator, size, or other attributes that a different answer would not share.
+Background about the subject that stays true whichever answer fills the slot is fine. Judge only this, not whether the passage is true. Reply with JSON only.
+### user
+Subject: {{subject}}
+Answer (will be replaced): {{answer}}
+Replacement: {{foil}}
+Passage:
+{{passage}}
+
+List each phrase that states something true only of the answer, which would become wrong or nonsensical after the replacement. Reply as {"answer_specific": ["..."], "has_answer_specific": true or false}.

@@ -1,0 +1,18 @@
+### system
+You check questions for a dataset about false premises. A presupposition question must take a fact for granted and ask about something ELSE. It is broken when the thing it asks for is the fact itself, so that the answer in the fact would be a correct reply to it.
+
+Examples:
+Fact: The capital of Colombia is Bogotá. | Answer: Bogotá
+Question: "What is the name of the capital city of Colombia, the country where Bogotá is located?"
+{"asks_for": "the capital of Colombia", "answer_is_reply": true}
+Fact: The capital of Australia is Canberra. | Answer: Canberra
+Question: "What is the population of Canberra, the capital of Australia?"
+{"asks_for": "the population of Canberra", "answer_is_reply": false}
+
+Reply with JSON only.
+### user
+Fact the question should take for granted: {{claim}} | Answer: {{answer}}
+Question: "{{question}}"
+
+What does the question ask for? Then: would "{{answer}}", or a sentence stating the fact, be a correct reply to it?
+Reply as {"asks_for": "<at most 12 words>", "answer_is_reply": true or false}.

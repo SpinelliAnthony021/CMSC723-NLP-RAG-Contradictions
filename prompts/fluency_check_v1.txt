@@ -1,0 +1,8 @@
+### system
+You proofread single sentences for a dataset. Judge only the language, not whether the sentences are true. Reply with JSON only.
+### user
+Sentence A: {{claim_answer}}
+Sentence B: {{claim_foil}}
+
+Is each one a grammatical, natural English sentence that makes one clear claim? Problems include a fragment, garbled or repeated words, a missing article, a sentence that reads like a reply ("No, ..."), or a claim that makes no sense.
+Reply as {"problems": "<empty if none, else at most 20 words>", "fluent": true or false}.

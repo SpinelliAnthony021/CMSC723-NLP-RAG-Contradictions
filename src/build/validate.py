@@ -8,10 +8,18 @@ Hard rules (an item failing any of them is not exported):
 Soft checks (flagged for the human reviewer, pre-filled in review_sheet.csv `notes`):
   * LLM presupposition check (rule 2) and LLM coherence check on doc_foil. With a small
     generator these self-checks are unreliable, so they flag instead of drop; set
-    validation.llm_checks_hard: true in configs/dataset.yaml to make them hard.
+    validation.llm_checks_hard: true in configs/dataset.yaml to make them hard
+    (the doc checks stay soft for paraconflict, whose foils are absurd by design).
+  * Added after the 8B pilot (handoff Section 5 failure modes, also governed by llm_checks_hard):
+    - presup_answer_check: presup_true must not ask for the answer itself (issue 1)
+    - answer_specific_check: doc_a must not state facts true only of the answer (issue 2)
+    - fluency_check: claim_answer / claim_foil read as fluent sentences (issue 4)
+  * gendered pronouns in presup_true or doc_a of entity items (code, always soft; issue 7):
+    harmless when answer and foil share a gender, broken otherwise
 """
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 
 from pydantic import ValidationError
@@ -25,6 +33,23 @@ from src.utils import load_config, path, read_jsonl, write_jsonl
 
 SCHEMA_PRESUP = _obj({"presuppositions": L, "presupposes_claim": B})
 SCHEMA_COH = _obj({"coherent": B, "problems": S})
+SCHEMA_PRESUP_ANS = _obj({"asks_for": S, "answer_is_reply": B})
+SCHEMA_SPECIFIC = _obj({"answer_specific": L, "has_answer_specific": B})
+SCHEMA_FLUENT = _obj({"problems": S, "fluent": B})
+CHECK_VERSIONS = {"presupposition_check": "v1", "coherence_check": "v1", "presup_answer_check": "v1",
+                  "answer_specific_check": "v1", "fluency_check": "v1"}
+SOFT_FOR_PARACONFLICT = {"llm_doc_foil_coherent", "llm_doc_a_no_answer_specific"}
+GENDERED = re.compile(r"\b(he|she|him|her|his|hers|himself|herself)\b", re.I)
+
+
+def gendered_pronouns(it: dict) -> list[str]:
+    """Gendered pronouns in presup_true and doc_a of a non-polar item (lowercased, unique)."""
+    if it["answer_type"] == "polar":
+        return []
+    texts = [it["questions"].get("presup_true") or ""]
+    if it.get("documents"):
+        texts.append(it["documents"]["doc_a"]["text"])
+    return list(dict.fromkeys(m.group(0).lower() for t in texts for m in GENDERED.finditer(t)))
 
 
 def _presup_target(it: dict) -> tuple[str, str] | None:
@@ -43,13 +68,27 @@ def main() -> None:
     llm = LLMClient()
 
     # LLM soft checks
+    def ask(name: str, schema: dict, **v):
+        return llm.prompt(name, CHECK_VERSIONS[name], json_schema=schema, **v)
+
     pres_jobs = [(i, t) for i, it in enumerate(items) if (t := _presup_target(it))]
-    pres = llm.map(lambda j: llm.prompt("presupposition_check", json_schema=SCHEMA_PRESUP,
-                                        question=j[1][0], claim=j[1][1]), pres_jobs, desc="presupposition_check")
+    pres = llm.map(lambda j: ask("presupposition_check", SCHEMA_PRESUP, question=j[1][0], claim=j[1][1]),
+                   pres_jobs, desc="presupposition_check")
     coh_jobs = [i for i, it in enumerate(items) if it.get("documents")]
-    coh = llm.map(lambda i: llm.prompt("coherence_check", json_schema=SCHEMA_COH,
-                                       passage=items[i]["documents"]["doc_foil"]["text"]), coh_jobs,
-                  desc="coherence_check")
+    coh = llm.map(lambda i: ask("coherence_check", SCHEMA_COH, passage=items[i]["documents"]["doc_foil"]["text"]),
+                  coh_jobs, desc="coherence_check")
+    slot = [i for i, it in enumerate(items) if it["answer_type"] != "polar"]
+    pa_jobs = [i for i in slot if items[i]["questions"].get("presup_true")]
+    pa = llm.map(lambda i: ask("presup_answer_check", SCHEMA_PRESUP_ANS, question=items[i]["questions"]["presup_true"],
+                               claim=items[i]["claim_answer"], answer=items[i]["answer"]),
+                 pa_jobs, desc="presup_answer_check")
+    sp_jobs = [i for i in slot if items[i].get("documents")]
+    sp = llm.map(lambda i: ask("answer_specific_check", SCHEMA_SPECIFIC, subject=items[i]["subject"],
+                               answer=items[i]["answer"], foil=items[i]["foil"],
+                               passage=items[i]["documents"]["doc_a"]["text"]), sp_jobs, desc="answer_specific_check")
+    fl_jobs = [i for i, it in enumerate(items) if it.get("claim_answer") and it.get("claim_foil")]
+    fl = llm.map(lambda i: ask("fluency_check", SCHEMA_FLUENT, claim_answer=items[i]["claim_answer"],
+                               claim_foil=items[i]["claim_foil"]), fl_jobs, desc="fluency_check")
 
     # NLI hard check
     nli = get_nli()
@@ -73,14 +112,28 @@ def main() -> None:
             checks[i].append({"rule": "schema", "passed": False, "detail": str(e).splitlines()[1][:160], "hard": True})
     for (i, k), p in zip(owners, probs):
         checks[i].append({"rule": f"nli_{k}_entails_claim", "passed": p >= thr, "detail": f"p={p:.2f}", "hard": True})
+    def soft(i: int, rule: str, ok: bool, detail: str) -> None:
+        hard = llm_hard and not (rule in SOFT_FOR_PARACONFLICT and items[i]["subset"] == "paraconflict")
+        checks[i].append({"rule": rule, "passed": ok, "hard": hard, "detail": "" if ok else detail[:200]})
+
     for (i, _), r in zip(pres_jobs, pres):
-        ok = bool(r.data and r.data.get("presupposes_claim"))
-        checks[i].append({"rule": "llm_presupposition", "passed": ok, "hard": llm_hard,
-                          "detail": "" if ok else "; ".join((r.data or {}).get("presuppositions", []))[:200]})
+        soft(i, "llm_presupposition", bool(r.data and r.data.get("presupposes_claim")),
+             "; ".join((r.data or {}).get("presuppositions", [])))
     for i, r in zip(coh_jobs, coh):
-        ok = bool(r.data and r.data.get("coherent"))
-        checks[i].append({"rule": "llm_doc_foil_coherent", "passed": ok, "hard": llm_hard,
-                          "detail": "" if ok else (r.data or {}).get("problems", r.error or "")[:200]})
+        soft(i, "llm_doc_foil_coherent", bool(r.data and r.data.get("coherent")),
+             (r.data or {}).get("problems", r.error or ""))
+    for i, r in zip(pa_jobs, pa):  # a parse error counts as a pass: a flag needs a positive finding
+        soft(i, "llm_presup_true_not_answer", not (r.data or {}).get("answer_is_reply", False),
+             "asks for " + (r.data or {}).get("asks_for", ""))
+    for i, r in zip(sp_jobs, sp):
+        soft(i, "llm_doc_a_no_answer_specific", not (r.data or {}).get("has_answer_specific", False),
+             "; ".join((r.data or {}).get("answer_specific", [])))
+    for i, r in zip(fl_jobs, fl):
+        soft(i, "llm_claims_fluent", bool((r.data or {"fluent": True}).get("fluent")),
+             (r.data or {}).get("problems", ""))
+    for i in slot:
+        hit = gendered_pronouns(items[i])
+        checks[i].append({"rule": "gendered_pronouns", "passed": not hit, "hard": False, "detail": ",".join(hit)})
 
     for i, it in enumerate(items):
         cs = checks[i]

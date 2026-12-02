@@ -26,37 +26,54 @@ SCHEMA_FRAMINGS = _obj({"neutral": S, "presup_true": S})
 SCHEMA_FRAMINGS_POLAR = _obj({"presup_false": S, "presup_true": S})
 SCHEMA_DOC = _obj({"title": S, "passage": S})
 SCHEMA_DOC_POLAR = _obj({"title": S, "passage_true": S, "passage_false": S})
-VERSIONS = {"framings": "v2", "framings_polar": "v1", "documents": "v1", "documents_polar": "v1"}
+VERSIONS = {"framings": "v3", "framings_polar": "v1", "documents": "v2", "documents_polar": "v2"}
 
 FRAMING_RULES = ("r1_", "r2_", "r4_")
 DOC_RULES = ("d_",)
 
 
-def select(cands: list[dict], per_subset: int | None, seed: int, prefer: list[str] | None = None) -> list[dict]:
-    """Seeded selection per subset; natural_fp alternates FreshQA and CREPE.
+def interleave(by_source: dict[str, list[dict]], weights: dict[str, float]) -> list[dict]:
+    """Merge per-source lists so every prefix follows `weights` as closely as possible
+    (7:3 -> F C F F C F F C F F ...). Sources missing from `weights` and leftovers go last."""
+    queues = {s: list(by_source.get(s, [])) for s in weights}
+    taken = {s: 0 for s in weights}
+    out: list[dict] = []
+    while any(queues.values()):
+        s = min((s for s in weights if queues[s]), key=lambda s: taken[s] / weights[s])
+        out.append(queues[s].pop(0))
+        taken[s] += 1
+    return out + [c for s, cs in by_source.items() if s not in weights for c in cs]
+
+
+def select(cands: list[dict], per_subset: int | None, seed: int, prefer: list[str] | None = None,
+           mix: dict[str, dict[str, float]] | None = None) -> list[dict]:
+    """Seeded selection per subset. A subset listed in `mix` (natural_fp: FreshQA 7 / CREPE 3)
+    interleaves its sources by those weights.
 
     `prefer`: item_ids to take first when they are in the pool (e.g. another generator's pilot
     selection, so pilots with different generators share items); the rest follow in seeded order.
+    In a mixed subset the preference applies within each source, so the mix still holds.
     """
     pref = set(prefer or [])
+    mix = mix or {}
     by: dict[str, list[dict]] = defaultdict(list)
     for c in cands:
         by[c["subset"]].append(c)
+
+    def prefer_first(cs: list[dict]) -> list[dict]:
+        return [c for c in cs if c["item_id"] in pref] + [c for c in cs if c["item_id"] not in pref]
+
     out = []
     for sub in sorted(by):
         pool = sorted(by[sub], key=lambda c: c["item_id"])
         random.Random(f"{seed}:{sub}").shuffle(pool)
-        if sub == "natural_fp":
-            srcs = defaultdict(list)
+        if sub in mix:
+            srcs: dict[str, list[dict]] = defaultdict(list)
             for c in pool:
                 srcs[c["source"]].append(c)
-            mixed = []
-            for pair in zip(*srcs.values()):
-                mixed += list(pair)
-            rest = [c for c in pool if c not in mixed]
-            pool = mixed + rest
-        if pref:
-            pool = [c for c in pool if c["item_id"] in pref] + [c for c in pool if c["item_id"] not in pref]
+            pool = interleave({s: prefer_first(cs) for s, cs in srcs.items()}, mix[sub])
+        else:
+            pool = prefer_first(pool)
         out += pool if per_subset is None else pool[:per_subset]
     return out
 
@@ -112,6 +129,9 @@ def _explain(it: dict, rule: str, detail: str) -> str:
     }
     if rule.startswith("d_length"):
         return f"the passage has {detail}; it must have between 100 and 150 words"
+    if rule == "d_no_hedge":
+        return (f'the passage hedges or attributes the fact ({detail}); state it plainly, with no "as of", '
+                f'"according to", "reportedly" or similar, and no date of writing')
     return msgs.get(rule, f"{rule} {detail}".strip())
 
 
@@ -190,7 +210,8 @@ def main(pilot: bool = True, prefer_selection: str | None = None) -> None:
     cfg = load_config()
     cands = read_jsonl(path("interim") / "candidates.jsonl")
     prefer = json.loads(open(prefer_selection).read()) if prefer_selection else None
-    sel = select(cands, cfg["pilot"]["per_subset"] if pilot else None, cfg["seeds"]["global"], prefer)
+    mix = {"natural_fp": cfg["sampling"]["natural_fp_mix"]} if cfg["sampling"].get("natural_fp_mix") else None
+    sel = select(cands, cfg["pilot"]["per_subset"] if pilot else None, cfg["seeds"]["global"], prefer, mix)
     if prefer:
         print(f"preferred selection {prefer_selection}: {sum(c['item_id'] in set(prefer) for c in sel)}"
               f"/{len(prefer)} of its items are in this pool and selected")

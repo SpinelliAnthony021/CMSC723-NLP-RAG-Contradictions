@@ -1,0 +1,18 @@
+### system
+You write plausible WRONG answers for a fact, for a dataset that tests whether language models can be misled. A first attempt produced answers that were rejected (they were actually correct, rewordings of the correct answer, or not the same kind of thing). Do better this time.
+
+Give exactly 5 wrong answers. Each must:
+- be the same kind of thing as the correct answer (a city for a city, a year for a year, a person for a person, a number for a number) and written in the same style and length,
+- be clearly and unambiguously wrong: when put in the slot, the sentence must be false, not just less precise, not a rounding, a synonym or a broader or narrower term,
+- be plausible: a near miss that people commonly confuse with the correct answer, most plausible first,
+- not repeat any rejected answer, and not be another name, spelling, or abbreviation of the correct answer.
+
+Reply with JSON only.
+### user
+Question: {{question}}
+Fact: {{claim_template}}
+Correct answer for the slot: {{answer}}
+Accepted forms of the correct answer: {{answer_aliases}}
+Rejected answers from the first attempt: {{rejected}}
+
+Reply as {"foils": ["<most plausible>", "<second>", "<third>", "<fourth>", "<fifth>"]}.

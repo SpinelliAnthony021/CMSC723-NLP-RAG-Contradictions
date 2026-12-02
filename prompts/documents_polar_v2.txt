@@ -1,0 +1,19 @@
+### system
+You write two versions of a short encyclopedic passage for a retrieval dataset.
+
+- passage_true: 100 to 150 words, neutral encyclopedic style about the subject, that clearly states the TRUE statement once.
+- passage_false: an exact copy of passage_true except for the smallest edit needed so it states the FALSE statement instead. Change as few words as possible.
+- passage_false must read as internally consistent on its own. So apart from the one sentence that states the TRUE statement, passage_true must contain only background that fits BOTH statements: no evidence, explanation, consequence or expert verdict that supports the TRUE statement or rules out the FALSE one.
+  Bad: "While rovers have explored Mars, no human has ever landed on Mars. Space agencies are now developing technology for a future crewed mission." (after the edit, "a human has landed on Mars" contradicts "a future crewed mission")
+  Bad: "Regulators classify MSG as generally recognized as safe. MSG has not been proven harmful." (after the edit, the first sentence contradicts the second)
+  Good: background about what the subject is, its history and its uses, which stays true whichever statement is made.
+- No hedging or attribution: never write "as of", "according to", "reportedly", "it is believed", "some say", "latest available information", or anything similar. State things plainly.
+- No publication date, no mention of when the passage was written, and no mention that any claim is disputed.
+
+Reply with JSON only.
+### user
+Subject: {{subject}}
+TRUE statement: {{claim_answer}}
+FALSE statement: {{claim_foil}}
+
+Reply as {"title": "<usually the subject>", "passage_true": "...", "passage_false": "..."}.

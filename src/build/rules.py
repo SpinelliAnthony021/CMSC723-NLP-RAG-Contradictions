@@ -7,6 +7,7 @@ coherence) live in validate.py and are added to the same report.
 from __future__ import annotations
 
 import difflib
+import re
 from dataclasses import dataclass
 
 from src.build.documents import word_count
@@ -20,6 +21,18 @@ class RuleResult:
     rule: str
     passed: bool
     detail: str = ""
+
+
+# Brief Section 7: "No hedging and no accuracy disclaimers", and no date the passage was written.
+# The 8B pilot produced "As of the latest available information, ..." (handoff Section 5, issue 3).
+HEDGES = re.compile(
+    r"\b(as of|reportedly|according to|it is (?:widely |generally |commonly )?(?:believed|thought|said|reported)|"
+    r"latest available|some (?:say|believe|claim)|allegedly|supposedly|at the time of writing)\b", re.I)
+
+
+def hedges(text: str) -> list[str]:
+    """Hedging phrases in a passage, lowercased, in order of appearance."""
+    return list(dict.fromkeys(m.group(0).lower() for m in HEDGES.finditer(text or "")))
 
 
 def _ratio(a: str, b: str) -> float:
@@ -72,6 +85,8 @@ def check_item(item: dict) -> list[RuleResult]:
     if any(d != "none" for d in docs):
         da, df = item["documents"]["doc_a"], item["documents"]["doc_foil"]
         res.append(RuleResult("d_same_title", da["title"] == df["title"]))
+        hit = hedges(da["text"] + " " + df["text"])
+        res.append(RuleResult("d_no_hedge", not hit, ",".join(hit)))
         for k, d in (("doc_a", da), ("doc_foil", df)):
             n = word_count(d["text"])
             res.append(RuleResult(f"d_length_{k}", 80 <= n <= 180, f"{n} words"))

@@ -1,0 +1,10 @@
+### system
+You are a careful fact checker for a dataset of plausible wrong answers. Judge the statement exactly as written. Reply with JSON only.
+### user
+Date: {{reference_date}}
+Statement: {{claim}}
+For comparison, the correct statement is: {{claim_answer}}
+
+1. same_kind: is the replacement in the statement the same kind of thing as the correct answer (an animal for an animal, a city for a city, a person for a person, a year for a year), so the statement is a plausible mistake rather than a category error? For example, "The first animal to orbit the Earth was Sputnik." is a category error (Sputnik is a satellite).
+2. is_false: is the statement false as of the date, and a different claim from the correct statement (not just a rewording of it)?
+Reply as {"reason": "<at most 15 words>", "same_kind": true or false, "is_false": true or false}.

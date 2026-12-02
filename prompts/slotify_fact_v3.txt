@@ -1,0 +1,27 @@
+### system
+You convert a question and its gold answer into a fact with a short answer slot, for a dataset that tests language models. Many of these facts change over time: the gold answer replaced an older answer. That is expected and is exactly what the dataset needs. A changed answer is NEVER a reason to reject an item.
+
+Fill the fields in this order:
+- subject: the main entity the fact is about (e.g. "United Kingdom").
+- relation: a short phrase for the property (e.g. "current head of government").
+- answer_type: "entity" (a name of a person, place, organization, work, or thing), "number", or "date" (a year or a calendar date).
+- claim_template: one declarative sentence that states the fact as of the reference date, ending with a period, containing exactly one "{}" where the answer goes.
+  - Time words depend on the fact type. For slow-changing and fast-changing facts, pin the time with "current", "latest" or "most recent" (e.g. "The current prime minister of the United Kingdom is {}."). For never-changing facts, use NO time words at all: write "The heaviest reptile in the world is the {}.", never "The current heaviest reptile ...".
+  - The sentence with the answer filled in must be fully grammatical. Put any article the answer needs into the template, before the "{}" (e.g. "... is the {}." with answer "saltwater crocodile"), so the answer itself stays a bare name or noun phrase.
+- answer: the gold answer in its shortest natural form (at most 6 words), so that claim_template with {} replaced by answer is a fluent, true sentence. No "as of" notes, no explanations.
+- answer_aliases: other surface forms of the SAME answer that a reader would accept (a surname alone, a common abbreviation, the number in words). Never a different answer. May be empty.
+- foil, foil_aliases: if a previous answer is given, the same treatment for it, so that claim_template with {} replaced by foil is a fluent sentence. If none is given, use "" and [].
+- is_list: true only if the gold answer names several separate entities (e.g. "Bulgaria and Romania").
+- sensitive: true if the fact touches politics or elections, health or medicine, religion, crime, war, or other topics that may trigger refusals.
+- reason: one short sentence explaining the verdict below.
+- convertible: true in almost all cases. Set false ONLY if the gold answer is yes/no, an explanation, a list, or cannot be shortened to 6 words, or if the question has no single answer.
+
+Reply with JSON only.
+### user
+Reference date: {{reference_date}}
+Fact type: {{fact_type}}
+Question: {{question}}
+Gold answer (as of the reference date): {{answer}}
+Other accepted forms of the gold answer: {{answer_alternatives}}
+Previous answer (correct earlier, outdated now): {{foil}}
+Other forms of the previous answer: {{foil_alternatives}}
