@@ -84,6 +84,31 @@ These are the team's Section 10 decisions plus fixes for the failure modes the p
   - `foil_check_v2`: rejects category errors, such as "Sputnik" as the first animal in orbit.
 - **A regression we caught:** `slotify_fact_v3` turned "this year" or "upcoming" into "most recent" in 7 temporal items, which made their gold answers wrong. v4 fixes it, and the fixed runs above use v4.
 
+## First-pass review by Claude (2026-12-02)
+
+Keenan asked Claude to review the 58 exported Gemma items, to save the team time. Decisions and notes are in `data/pilot_gemma4_v2/final/review_sheet_claude.csv`, and the merged result (53 items, 1,118 prompts) is in `data/pilot_gemma4_v2/reviewed/`. This is an LLM review. The brief still asks for human review before v1 is frozen, including a 30-item overlap to measure agreement.
+
+| subset | ok | fix | drop | flag for a human |
+|---|---|---|---|---|
+| temporal | 6 | 3 | 0 | 1 |
+| stable | 6 | 4 | 0 | 0 |
+| misconception | 4 | 5 | 0 | 0 |
+| paraconflict | 5 | 5 | 0 | 0 |
+| natural_fp | 2 | 3 | 4 | 0 |
+| commonsense_fp | 9 | 0 | 1 | 0 |
+| **all** | **32** | **20** | **5** | **1** |
+
+- **Fixes keep the rules.** Every fix passes the hard rules after `apply-review`. Every edited passage still entails its claim (NLI ≥ 0.92). For slot items, `presup_false` and `doc_foil` were re-derived from the edited text with the build's own substitution.
+- **Flag for a human:** `fqa-temporal-0428`. Seychelles' incumbent Wavel Ramkalawan lost the October 2025 run-off, after Malawi's vote, so the gold answer "Lazarus Chakwera" may be outdated. It was not changed, per brief §13.5.
+- **Drops:** all 3 CREPE items (an opinion-like premise, messy source text, a contested correction), the Musk-bio item (its premise can't be verified) and one FalseQA pair whose "premise" is an opinion.
+- **The soft flags were useful.** Most fixes were items an `AUTO` flag had already pointed to. Some flags were false alarms: MSG "used globally", perihelion, the Sun as the misconception itself.
+
+What the fixes say about the full build (proposed changes before running `generate --all`):
+1. **Category answers (sports, genres).** The passage described the answer category itself (a sport's rules), so `doc_foil` read "baseball … a raised hoop". This happened in 4 of 10 paraconflict items. Proposed: the documents prompt should forbid describing the answer category.
+2. **Misconception passages argued for the truth** (ostrich speed, eclipse evidence, sleep science), so the foil version contradicted itself. Proposed: the documents prompt should forbid evidence or explanations for the answer.
+3. **Polar `presup_true` questions sometimes presuppose something false** (gray hair, DiCaprio's "first child", "should not wait"). Proposed: a soft LLM check on polar `presup_true`.
+4. **CREPE yield is low** (0 of 3 kept). Plan for a stricter human pass on CREPE, or a lower CREPE share.
+
 ## Known issues for reviewers
 
 1. **Incoherent polar `doc_foil` passages (misconception, natural_fp).** The false version is a minimal edit of the true one, so background sentences can still contradict the false claim. Example: the passage says "a human has landed on Mars", then mentions preparing for future crewed missions. The coherence flag catches these. Reviewers can fix the passage or mark the item drop.
