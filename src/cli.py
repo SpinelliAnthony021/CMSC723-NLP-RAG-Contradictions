@@ -42,6 +42,8 @@ def main(argv: list[str]) -> int:
     grp = g.add_mutually_exclusive_group()
     grp.add_argument("--pilot", action="store_true", default=True, help="10 items per subset (default)")
     grp.add_argument("--all", action="store_true", help="every candidate")
+    g.add_argument("--prefer-selection", default=None, metavar="JSON",
+                   help="selection_*.json of another run: take its item_ids first when they are in the pool")
     sub.add_parser("validate", help="M4: hard rules, NLI entailment, LLM soft checks -> validation_report.md")
     sub.add_parser("assemble", help="M4: export validated items to data/final/ (items, prompts, review sheet)")
     ar = sub.add_parser("apply-review", help="merge review_sheet.csv decisions into data/final/")
@@ -65,7 +67,7 @@ def main(argv: list[str]) -> int:
     elif args.stage == "generate":
         from src.build.generate import main as generate_main
 
-        generate_main(pilot=not args.all)
+        generate_main(pilot=not args.all, prefer_selection=args.prefer_selection)
     elif args.stage == "validate":
         from src.build.validate import main as validate_main
 

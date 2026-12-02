@@ -1,33 +1,41 @@
 #!/bin/bash
 # Run dataset-build stages with a larger open-weights generator on a Slurm GPU node
-# (UMIACS Nexus). Submit from the repo root:
+# (UMIACS Nexus). Submit from the repo root. Each argument after MODEL is one stage; quote a
+# stage to give it flags:
 #
 #   sbatch slurm/build_dataset.sbatch                                   # default model, stage "candidates"
-#   sbatch slurm/build_dataset.sbatch google/gemma-4-31B-it-qat-w4a16-ct candidates generate validate assemble
+#   sbatch slurm/build_dataset.sbatch google/gemma-4-31B-it-qat-w4a16-ct smoke
+#   BUILD_RUN_DIR=data/pilot_gemma4 sbatch slurm/build_dataset.sbatch google/gemma-4-31B-it-qat-w4a16-ct \
+#       candidates "generate --prefer-selection data/pilot_8b/interim/selection_pilot.json" validate assemble
 #
-# Default resources: 2x RTX A5000 (24 GB each) on `tron`, QOS `medium` (max 2 GPUs, 8 CPUs,
-# 64 GB, 2 days). vLLM uses tensor parallelism over however many GPUs the job gets, so you can
-# switch hardware on the command line without editing this file, for example:
-#   sbatch --qos=default --gres=gpu:rtxa6000:1 --cpus-per-task=4 --mem=32G slurm/build_dataset.sbatch ...
-#   sbatch --partition=cml-scavenger --account=cml-scavenger --qos=cml-scavenger \
-#          --gres=gpu:a100:1 slurm/build_dataset.sbatch ...      # preemptible; reruns are cached
+# BUILD_RUN_DIR (optional) sends interim/, final/ and the call log to that directory so runs with
+# different generators can go side by side; without it, outputs go to data/interim and data/final.
 #
-# The LLM cache is keyed by model, so results from different generators never mix;
-# reruns of finished calls are free.
+# Default resources (Keenan, 2026-12-01: use cml-scavenger): one GPU with >= 48 GB
+# (Hopper = H100/H200, Ada = L40S). Scavenger jobs can be preempted; --requeue restarts them and
+# the LLM cache makes finished calls free. vLLM uses tensor parallelism over however many GPUs
+# the job gets, so hardware can be switched on the command line, for example:
+#   sbatch --partition=tron --account=nexus --qos=medium --gres=gpu:rtxa5000:2 --constraint= \
+#          slurm/build_dataset.sbatch ...
+#
+# The LLM cache is keyed by model, so results from different generators never mix.
 #SBATCH --job-name=ds-build
-#SBATCH --partition=tron
-#SBATCH --account=nexus
-#SBATCH --qos=medium
-#SBATCH --gres=gpu:rtxa5000:2
+#SBATCH --partition=cml-scavenger
+#SBATCH --account=cml-scavenger
+#SBATCH --qos=cml-scavenger
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=Hopper|Ada
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=08:00:00
+#SBATCH --time=06:00:00
+#SBATCH --requeue
 #SBATCH --output=slurm/logs/%x-%j.out
 
 set -euo pipefail
 MODEL=${1:-google/gemma-4-31B-it-qat-w4a16-ct}
 shift || true
-STAGES=${@:-candidates}
+STAGES=("$@")
+[[ ${#STAGES[@]} -gt 0 ]] || STAGES=(candidates)
 PORT=${PORT:-$((8000 + RANDOM % 1000))}
 VLLM_ENV=${VLLM_ENV:-vllm}        # conda env with vllm
 BUILD_ENV=${BUILD_ENV:-cmsc723}   # conda env with requirements.txt
@@ -50,7 +58,7 @@ fi
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 mkdir -p slurm/logs
 source "$(conda info --base)/etc/profile.d/conda.sh"
-echo "host $(hostname)  gpus ${CUDA_VISIBLE_DEVICES:-none}  tp $TP  model $MODEL  stages: $STAGES"
+echo "host $(hostname)  gpus ${CUDA_VISIBLE_DEVICES:-none}  tp $TP  model $MODEL  run dir ${BUILD_RUN_DIR:-data}  stages: ${STAGES[*]}"
 nvidia-smi --query-gpu=name,memory.total,memory.used --format=csv || true
 
 conda activate "$VLLM_ENV"
@@ -74,12 +82,12 @@ echo "vLLM ready: $MODEL on port $PORT"
 
 conda activate "$BUILD_ENV"
 export GENERATOR_MODEL="$MODEL" GENERATOR_BASE_URL="http://127.0.0.1:$PORT/v1"
-for stage in $STAGES; do
+for stage in "${STAGES[@]}"; do
   echo "=== run_all.py $stage  ($(date +%H:%M:%S))"
   if [[ "$stage" == smoke ]]; then
     python -I slurm/smoke.py   # one structured-output call, uncached
   else
-    python -I run_all.py "$stage"
+    python -I run_all.py $stage   # unquoted on purpose: "generate --all" -> two words
   fi
 done
 echo "=== done ($(date +%H:%M:%S))"

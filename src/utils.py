@@ -20,8 +20,19 @@ def load_config(name: str = "dataset") -> dict[str, Any]:
         return yaml.safe_load(f)
 
 
+# With BUILD_RUN_DIR set (e.g. data/pilot_gemma4), a run's outputs go to <run>/interim,
+# <run>/final and <run>/logs/llm_calls.jsonl, so builds with different generators can run side
+# by side. Sources (raw), the LLM cache and parametric outputs stay shared.
+_RUN_KEYS = {"interim": "interim", "final": "final", "llm_log": "logs/llm_calls.jsonl"}
+
+
 def path(key: str) -> Path:
     """Resolve a path from configs/dataset.yaml `paths` (relative to repo root)."""
+    run = os.environ.get("BUILD_RUN_DIR")
+    if run and key in _RUN_KEYS:
+        p = (ROOT / run / _RUN_KEYS[key]).resolve()
+        (p if key != "llm_log" else p.parent).mkdir(parents=True, exist_ok=True)
+        return p
     p = ROOT / load_config()["paths"][key]
     return p
 

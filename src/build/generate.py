@@ -32,8 +32,13 @@ FRAMING_RULES = ("r1_", "r2_", "r4_")
 DOC_RULES = ("d_",)
 
 
-def select(cands: list[dict], per_subset: int | None, seed: int) -> list[dict]:
-    """Seeded selection per subset; natural_fp alternates FreshQA and CREPE."""
+def select(cands: list[dict], per_subset: int | None, seed: int, prefer: list[str] | None = None) -> list[dict]:
+    """Seeded selection per subset; natural_fp alternates FreshQA and CREPE.
+
+    `prefer`: item_ids to take first when they are in the pool (e.g. another generator's pilot
+    selection, so pilots with different generators share items); the rest follow in seeded order.
+    """
+    pref = set(prefer or [])
     by: dict[str, list[dict]] = defaultdict(list)
     for c in cands:
         by[c["subset"]].append(c)
@@ -50,6 +55,8 @@ def select(cands: list[dict], per_subset: int | None, seed: int) -> list[dict]:
                 mixed += list(pair)
             rest = [c for c in pool if c not in mixed]
             pool = mixed + rest
+        if pref:
+            pool = [c for c in pool if c["item_id"] in pref] + [c for c in pool if c["item_id"] not in pref]
         out += pool if per_subset is None else pool[:per_subset]
     return out
 
@@ -179,10 +186,14 @@ def generate_one(llm: LLMClient, c: dict) -> dict:
     return it
 
 
-def main(pilot: bool = True) -> None:
+def main(pilot: bool = True, prefer_selection: str | None = None) -> None:
     cfg = load_config()
     cands = read_jsonl(path("interim") / "candidates.jsonl")
-    sel = select(cands, cfg["pilot"]["per_subset"] if pilot else None, cfg["seeds"]["global"])
+    prefer = json.loads(open(prefer_selection).read()) if prefer_selection else None
+    sel = select(cands, cfg["pilot"]["per_subset"] if pilot else None, cfg["seeds"]["global"], prefer)
+    if prefer:
+        print(f"preferred selection {prefer_selection}: {sum(c['item_id'] in set(prefer) for c in sel)}"
+              f"/{len(prefer)} of its items are in this pool and selected")
     name = "pilot" if pilot else "all"
     (path("interim") / f"selection_{name}.json").write_text(json.dumps([c["item_id"] for c in sel], indent=1))
     llm = LLMClient()
