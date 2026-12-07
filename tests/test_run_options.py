@@ -36,3 +36,21 @@ def test_natural_fp_mix_is_seventy_thirty_and_keeps_preference():
     sel = select(pool, 10, 723, prefer, mix)
     crepe = [c["item_id"] for c in sel if c["source"] == "crepe"]
     assert len(crepe) == 3 and set(crepe) <= set(prefer)   # preference applies inside the 30% share
+
+
+def test_cap_to_targets_keeps_order_mix_and_reserve():
+    from src.build.validate import cap_to_targets
+
+    fq = [{"item_id": f"f{i}", "subset": "natural_fp", "source": "freshqa"} for i in range(12)]
+    cr = [{"item_id": f"c{i}", "subset": "natural_fp", "source": "crepe"} for i in range(12)]
+    st = [{"item_id": f"s{i}", "subset": "stable", "source": "freshqa"} for i in range(5)]
+    tm = [{"item_id": f"t{i}", "subset": "temporal", "source": "freshqa"} for i in range(3)]
+    # CREPE items happen to come first in file order: the cap must still give 7:3
+    keep, reserve = cap_to_targets(cr + fq + st + tm, {"natural_fp": [5, 10], "stable": [3, 3]},
+                                   {"natural_fp": {"freshqa": 7, "crepe": 3}})
+    nfp = [it["item_id"] for it in keep if it["subset"] == "natural_fp"]
+    assert sum(i.startswith("f") for i in nfp) == 7 and sum(i.startswith("c") for i in nfp) == 3
+    assert nfp[:3] == ["f0", "c0", "f1"]                       # per-source order kept
+    assert [it["item_id"] for it in keep if it["subset"] == "stable"] == ["s0", "s1", "s2"]
+    assert [it["item_id"] for it in keep if it["subset"] == "temporal"] == ["t0", "t1", "t2"]  # no target: all
+    assert len(keep) + len(reserve) == 32                     # nothing lost

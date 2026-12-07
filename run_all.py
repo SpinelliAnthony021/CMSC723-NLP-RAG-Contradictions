@@ -3,7 +3,7 @@
     python -I run_all.py <stage> [options]
 
 `-I` keeps downloaded files out of the import path; this script adds only the repo root.
-Stages: download, inspect, candidates, generate, validate, assemble, apply-review, all
+Stages: download, inspect, candidates, generate, validate, assemble, apply-review, probe, all
 """
 from __future__ import annotations
 

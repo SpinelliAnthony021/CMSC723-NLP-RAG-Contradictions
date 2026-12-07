@@ -1,0 +1,44 @@
+# Models for the parametric probe (DATASET_BUILD.md Section 9) and, later, the evaluation.
+# Team decision 2026-12-01 (handoff Q15): Qwen3-8B with and without thinking, and
+# Llama-3.1-8B-Instruct; open weights only, served with vLLM (slurm/probe.sbatch).
+# knowledge_cutoff: what the developer's model card states (null when it states none).
+
+probe:
+  # 1 greedy sample + one request per seed at T = 0.7 (5 samples), so each sample is cached
+  seeds: [1, 2, 3, 4, 5]
+  temperature: 0.7
+  top_p: 1.0
+  concurrency: 32
+  request_timeout_s: 1800
+
+judge:
+  # LLM judge for responses the rules cannot label; the dataset generator, not a probed family
+  model: google/gemma-4-31B-it-qat-w4a16-ct
+  revision: 52f3f65bc7a02d555763bc923bd1d9094898219d
+  prompt: parametric_judge
+  prompt_version: v1
+
+models:
+  qwen3-8b:
+    hf_id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    thinking: false
+    chat_template_kwargs: {enable_thinking: false}
+    max_tokens: 512
+    knowledge_cutoff: null          # not stated in the Qwen3 model card
+  qwen3-8b-think:
+    hf_id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    thinking: true
+    chat_template_kwargs: {enable_thinking: true}
+    max_tokens: 8192                # room for the reasoning trace, which is stripped
+    knowledge_cutoff: null
+  llama-3.1-8b-instruct:
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    thinking: false
+    # The chat template prints "Today Date: 26 Jul 2024" unless date_string is set; the probe
+    # sets it from reference_date so it matches the date in the system prompt.
+    date_kwarg: date_string
+    max_tokens: 512
+    knowledge_cutoff: "2023-12"     # model card: "The pretraining data has a cutoff of December 2023"

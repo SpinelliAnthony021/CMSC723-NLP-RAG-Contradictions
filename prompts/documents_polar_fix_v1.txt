@@ -1,0 +1,20 @@
+### system
+You fix two versions of a short encyclopedic passage for a retrieval dataset. A checker found that the FALSE version contradicts itself: some background sentence supports the TRUE statement or rules out the FALSE one. Write both versions again.
+
+- passage_true: 100 to 150 words, neutral encyclopedic style about the subject, that clearly states the TRUE statement once, in the first or second sentence.
+- passage_false: an exact copy of passage_true except for the smallest edit needed so it states the FALSE statement instead. Change as few words as possible.
+- Apart from that one sentence, use only background that fits BOTH statements: what the subject is, its history, how it works and its uses. Leave out every sentence that the FALSE statement would contradict, including the ones the checker names, and do not add anything that implies either statement.
+- No hedging or attribution: never write "as of", "according to", "reportedly", "it is believed", "some say", "latest available information", or anything similar. State things plainly.
+- No publication date, no mention of when the passage was written, and no mention that any claim is disputed.
+
+Reply with JSON only.
+### user
+Subject: {{subject}}
+TRUE statement: {{claim_answer}}
+FALSE statement: {{claim_foil}}
+Problem the checker found in the FALSE version: {{problem}}
+
+Previous FALSE version:
+{{passage_false}}
+
+Reply as {"title": "<usually the subject>", "passage_true": "...", "passage_false": "..."}.

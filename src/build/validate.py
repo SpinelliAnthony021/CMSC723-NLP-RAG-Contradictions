@@ -201,11 +201,43 @@ def _report(items: list[dict], nli_name: str, gen: str, llm_hard: bool) -> None:
     print(f"wrote {dest}: {n_ok}/{len(items)} items pass hard rules")
 
 
+def cap_to_targets(items: list[dict], targets: dict[str, list[int]],
+                   mix: dict[str, dict[str, float]] | None = None) -> tuple[list[dict], list[dict]]:
+    """Keep at most the target maximum per subset (configs/dataset.yaml `targets`), in the
+    seeded selection order that generated.jsonl/validated.jsonl already follow. A subset in
+    `mix` (natural_fp: FreshQA 7 / CREPE 3) is re-interleaved by source first, so the mix holds
+    exactly even when hard-rule failures fell unevenly. Returns (kept, reserve); the reserve is
+    written out, never silently dropped, so it can replace items dropped in review."""
+    from src.build.generate import interleave
+
+    by: dict[str, list[dict]] = defaultdict(list)
+    for it in items:
+        by[it["subset"]].append(it)
+    keep, reserve = [], []
+    for sub, its in by.items():
+        if sub in (mix or {}):
+            srcs: dict[str, list[dict]] = defaultdict(list)
+            for it in its:
+                srcs[it["source"]].append(it)
+            its = interleave(srcs, mix[sub])
+        cap = (targets.get(sub) or [None, None])[1]
+        keep += its if cap is None else its[:cap]
+        reserve += [] if cap is None else its[cap:]
+    return keep, reserve
+
+
 def export() -> None:
-    """Assemble data/final/ from validated items that pass every hard rule."""
+    """Assemble data/final/ from validated items that pass every hard rule, capped at the
+    target maximum per subset; the rest go to data/interim/reserve.jsonl."""
     from src.build.assemble import assemble
 
-    items = [Item.model_validate(it) for it in read_jsonl(path("interim") / "validated.jsonl")
-             if it["provenance"]["auto_checks_passed"]]
-    counts = assemble(items, path("final"))
-    print(f"wrote {path('final')}: {counts}")
+    cfg = load_config()
+    ok = [it for it in read_jsonl(path("interim") / "validated.jsonl") if it["provenance"]["auto_checks_passed"]]
+    mix = {"natural_fp": cfg["sampling"]["natural_fp_mix"]} if cfg["sampling"].get("natural_fp_mix") else None
+    keep, reserve = cap_to_targets(ok, cfg.get("targets", {}), mix)
+    write_jsonl(path("interim") / "reserve.jsonl", reserve)
+    counts = assemble([Item.model_validate(it) for it in keep], path("final"))
+    per = Counter(it["subset"] for it in keep)
+    res = Counter(it["subset"] for it in reserve)
+    print(f"wrote {path('final')}: {counts}; per subset {dict(sorted(per.items()))}; "
+          f"over target -> data/interim/reserve.jsonl {dict(sorted(res.items()))}")

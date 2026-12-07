@@ -4,7 +4,8 @@ The generator writes `neutral`, `presup_true` and Passage A (polar items: the pr
 pair and both passages). Code derives presup_false, the explicit framings and doc_foil
 (src.build.framings / documents), so rules 1 and 5 and the document swap hold by construction.
 If an output breaks a hard rule, the generator gets one repair attempt with the violation
-spelled out.
+spelled out. Polar items whose doc_foil the coherence check flags get one more attempt
+(coherence_repair), kept only if it clears the flag and every passage rule.
 
     python -I run_all.py generate --pilot        # 10 items per subset (M3)
     python -I run_all.py generate --all          # every candidate (M6)
@@ -26,7 +27,8 @@ SCHEMA_FRAMINGS = _obj({"neutral": S, "presup_true": S})
 SCHEMA_FRAMINGS_POLAR = _obj({"presup_false": S, "presup_true": S})
 SCHEMA_DOC = _obj({"title": S, "passage": S})
 SCHEMA_DOC_POLAR = _obj({"title": S, "passage_true": S, "passage_false": S})
-VERSIONS = {"framings": "v3", "framings_polar": "v1", "documents": "v3", "documents_polar": "v2"}
+VERSIONS = {"framings": "v3", "framings_polar": "v1", "documents": "v3", "documents_polar": "v2",
+            "documents_polar_fix": "v1"}
 
 FRAMING_RULES = ("r1_", "r2_", "r4_")
 DOC_RULES = ("d_",)
@@ -206,6 +208,68 @@ def generate_one(llm: LLMClient, c: dict) -> dict:
     return it
 
 
+def coherence_repair(llm: LLMClient, items: list[dict], nli=None) -> dict[str, int]:
+    """One repair round for polar passages whose doc_foil contradicts itself.
+
+    In the full build the coherence check flagged about half of the polar doc_foil passages
+    (natural_fp 47/100), and most flags were real. A flagged item gets one documents_polar_fix
+    call with the checker's complaint. The new pair replaces the old one only if every passage
+    rule passes, the coherence check (the same prompt validate uses) passes, and NLI entails
+    both claims; otherwise the item keeps its passages and validate flags it as before.
+    """
+    from src.build.validate import CHECK_VERSIONS, SCHEMA_COH
+
+    def coherent(text: str):
+        return llm.prompt("coherence_check", CHECK_VERSIONS["coherence_check"], json_schema=SCHEMA_COH, passage=text)
+
+    idx = [i for i, it in enumerate(items) if it["answer_type"] == "polar" and it.get("documents")]
+    first = llm.map(lambda i: coherent(items[i]["documents"]["doc_foil"]["text"]), idx, desc="coherence (polar)")
+    flagged = [(i, (r.data or {}).get("problems") or "the passage contradicts the FALSE statement")
+               for i, r in zip(idx, first) if r.data and not r.data.get("coherent")]
+
+    def fix(job):
+        i, problem = job
+        it = items[i]
+        r = _call(llm, "documents_polar_fix", SCHEMA_DOC_POLAR, subject=it["subject"], claim_answer=it["claim_answer"],
+                  claim_foil=it["claim_foil"], problem=problem, passage_false=it["documents"]["doc_foil"]["text"])
+        if not r.data:
+            return None
+        new = {**it, "documents": make_documents(it, r.data.get("title") or it["subject"],
+                                                 r.data.get("passage_true", ""), r.data.get("passage_false", ""))}
+        return new if not _failed(new, DOC_RULES) else None
+
+    cands = llm.map(fix, flagged, desc="documents_polar_fix")
+    ok_rules = [(j, c) for j, c in zip(flagged, cands) if c is not None]
+    second = llm.map(lambda jc: coherent(jc[1]["documents"]["doc_foil"]["text"]), ok_rules, desc="coherence (fixed)")
+    ok_coh = [(j, c) for (j, c), r in zip(ok_rules, second) if r.data and r.data.get("coherent")]
+    if ok_coh:
+        if nli is None:
+            from src.build.nli import get_nli
+            nli = get_nli()
+        thr = load_config()["nli"]["entail_threshold"]
+        pairs = [p for _, c in ok_coh for p in ((c["documents"]["doc_a"]["text"], c["claim_answer"]),
+                                                 (c["documents"]["doc_foil"]["text"], c["claim_foil"]))]
+        probs = nli.probs(pairs, "entailment")
+        ok_nli = {j[0]: c for k, (j, c) in enumerate(ok_coh) if min(probs[2 * k], probs[2 * k + 1]) >= thr}
+    else:
+        ok_nli = {}
+
+    for i, problem in flagged:
+        it = items[i]
+        accepted = i in ok_nli
+        if accepted:
+            it["documents"] = ok_nli[i]["documents"]
+        prov = it["provenance"]
+        prov["repairs"] = prov.get("repairs", []) + [{"part": "documents", "violations": [f"coherence: {problem}"],
+                                                      "accepted": accepted}]
+        prov["prompt_versions"] = {**prov.get("prompt_versions", {}),
+                                   "documents_polar_fix": VERSIONS["documents_polar_fix"]}
+    stats = {"polar": len(idx), "flagged": len(flagged), "rules_ok": len(ok_rules), "coherent": len(ok_coh),
+             "accepted": len(ok_nli)}
+    print(f"coherence repair: {stats}")
+    return stats
+
+
 def main(pilot: bool = True, prefer_selection: str | None = None) -> None:
     cfg = load_config()
     cands = read_jsonl(path("interim") / "candidates.jsonl")
@@ -219,6 +283,7 @@ def main(pilot: bool = True, prefer_selection: str | None = None) -> None:
     (path("interim") / f"selection_{name}.json").write_text(json.dumps([c["item_id"] for c in sel], indent=1))
     llm = LLMClient()
     items = llm.map(lambda c: generate_one(llm, c), sel, desc=f"generate ({name})")
+    coherence_repair(llm, items)
     dest = path("interim") / "generated.jsonl"
     write_jsonl(dest, items)
     n_rep = sum(bool(i["provenance"].get("repairs")) for i in items)

@@ -48,6 +48,11 @@ def main(argv: list[str]) -> int:
     sub.add_parser("assemble", help="M4: export validated items to data/final/ (items, prompts, review sheet)")
     ar = sub.add_parser("apply-review", help="merge review_sheet.csv decisions into data/final/")
     ar.add_argument("sheets", nargs="+")
+    pr = sub.add_parser("probe", help="M5: closed-book parametric probe (src/probe/parametric.py, Section 9)")
+    pr.add_argument("phase", choices=["respond", "label", "info", "report"])
+    pr.add_argument("--model", help="slug from configs/models.yaml")
+    pr.add_argument("--items", default="data/final/items.jsonl")
+    pr.add_argument("--base-url", default=None)
     args = ap.parse_args(argv)
 
     if args.stage == "download":
@@ -80,4 +85,9 @@ def main(argv: list[str]) -> int:
         from src.build.apply_review import main as review_main
 
         return review_main(args.sheets)
+    elif args.stage == "probe":
+        from src.probe.parametric import main as probe_main
+
+        probe_main([args.phase, *(["--model", args.model] if args.model else []), "--items", args.items,
+                    *(["--base-url", args.base_url] if args.base_url else [])])
     return 0

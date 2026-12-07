@@ -204,7 +204,8 @@ class LLMClient:
             text, usage = self._call_with_retries(messages, p)
             self.stats["api_calls"] += 1
             cf.parent.mkdir(parents=True, exist_ok=True)
-            tmp = cf.with_suffix(".tmp")
+            # unique name: two threads can make the same call at once (same cache key)
+            tmp = cf.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")
             tmp.write_text(json.dumps({
                 "model": self.model, "base_url": self.base_url, "messages": messages, "params": p,
                 "text": text, "usage": usage, "created": now_iso(),

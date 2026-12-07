@@ -235,6 +235,23 @@ __pycache__/
 data/raw/
 results/raw/
 
+# Build-only files, kept on the cluster copy and not in git (see README, "What is not in git").
+# LLM response cache (~700 MB): only the build stages read it.
+data/cache/
+# Log of every LLM call: rewritten by every run.
+data/logs/
+# Pilot builds, superseded by the full build. They are still in git history (commit 772291c).
+data/pilot_*/
+data/pilot_report.md
+# Intermediate build files, regenerated from data/raw + data/cache. Kept: the drop log, the
+# reserve and the reports.
+data/interim/*
+!data/interim/dropped.jsonl
+!data/interim/reserve.jsonl
+!data/interim/*.md
+# Full model outputs with thinking traces (the answers themselves go in data/responses/)
+data/responses/raw/
+
 docs/
 # The dataset build package lives in src/build/ (the Python template above ignores build/)
 !src/build/
