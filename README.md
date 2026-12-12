@@ -22,7 +22,7 @@ The team proposal is [CMSC723_NLP_Project_Proposal.pdf](CMSC723_NLP_Project_Prop
 | Build the dataset | **done**: 649 items, 13,925 prompts in `data/final/` | – |
 | Closed-book probe of each model's memory | **done** for 3 models (before review) | rerun in task 2 |
 | Human review, then freeze v1 | to do | 1, 2 |
-| Run every prompt through each model | to do | 3 |
+| Run every prompt through each model | runner ready; runs still to do | 3 |
 | Judge the responses | to do | 4 |
 | Baselines | to do | 5 |
 | Assumption-check prompt (our mitigation) | to do | 6 |
@@ -109,7 +109,8 @@ probe = load_parametric("data/parametric/qwen3-8b.jsonl")
 | `configs/dataset.yaml` | build settings: sources, reference date, seeds, generator, NLI model |
 | `prompts/` | every LLM prompt, versioned as `name_vN.txt` |
 | `slurm/` | Slurm scripts for the UMIACS Nexus cluster (`build_dataset.sbatch`, `probe.sbatch`) |
-| `src/generation.py`, `src/evaluation.py`, `src/retrieval.py` | empty placeholders. `generation.py` gets the grid runs (task 3) and `evaluation.py` the judge (task 4). `retrieval.py` is not needed, because the documents are already in the prompts. |
+| `src/generation.py` | cached vLLM runner for the complete factorial conflict grid |
+| `src/evaluation.py`, `src/retrieval.py` | empty placeholders. `evaluation.py` gets the judge (task 4). `retrieval.py` is not needed because documents are already in the prompts. |
 | `main.py`, `pipeline.py` | early transformers test pipeline on the dummy prompts |
 | `tests/` | `python -I -m pytest -q` |
 
@@ -233,13 +234,17 @@ Each task lists its inputs, the steps, what to write and where, and when it coun
 - the model's `chat_template_kwargs`. For Llama, set `date_string` to the reference date, as `template_kwargs` in `src/probe/parametric.py` does; otherwise Llama's template prints "Today Date: 26 Jul 2024";
 - `messages` exactly as stored. Add nothing to the system prompt: v1 is the plain RAG baseline, with no warnings.
 
-**Code.**
-- Write `src/generation.py` by following `respond()` in `src/probe/parametric.py`: `LLMClient` against a vLLM server. It is cached, so reruns and restarts after preemption are free.
-- Add a `grid` stage in `src/cli.py`, and copy `slurm/probe.sbatch` to `slurm/grid.sbatch`.
+**Code.** `src/generation.py`, the `grid` CLI stage and `slurm/grid.sbatch` implement the
+cached grid run. Reruns and restarts after preemption reuse completed calls.
 - `pipeline.py` (transformers, one prompt at a time) is fine for small tests but too slow for ~40,000 generations.
 
 **Steps.**
-1. **Smoke test first:** run the 25 prompts of 30 items through one model. Read the outputs and agree as a team that they can be judged.
+1. **Smoke test first:** run every prompt for 30 items, balanced across subsets, through one model:
+   ```bash
+   SMOKE_ITEMS=30 PROMPTS=data/final/prompts.jsonl sbatch --test-only slurm/grid.sbatch qwen3-8b
+   SMOKE_ITEMS=30 PROMPTS=data/final/prompts.jsonl sbatch slurm/grid.sbatch qwen3-8b
+   ```
+   Read `data/responses/qwen3-8b.smoke-30.jsonl` and agree that the outputs can be judged.
 2. Then run everything.
 
 The probe's speed on 4× RTX A4000 gives a rough estimate: under 1 hour for each non-thinking model, and about 4–5 hours in thinking mode.

@@ -53,6 +53,13 @@ def main(argv: list[str]) -> int:
     pr.add_argument("--model", help="slug from configs/models.yaml")
     pr.add_argument("--items", default="data/final/items.jsonl")
     pr.add_argument("--base-url", default=None)
+    grid = sub.add_parser("grid", help="run the factorial conflict prompts through one model")
+    grid.add_argument("--model", required=True, help="slug from configs/models.yaml")
+    grid.add_argument("--prompts", default="data/final/v1/prompts.jsonl")
+    grid.add_argument("--base-url", default=None)
+    grid.add_argument("--smoke-items", type=int, default=None,
+                      help="run all conditions for N items balanced across subsets")
+    grid.add_argument("--output", default=None)
     args = ap.parse_args(argv)
 
     if args.stage == "download":
@@ -90,4 +97,11 @@ def main(argv: list[str]) -> int:
 
         probe_main([args.phase, *(["--model", args.model] if args.model else []), "--items", args.items,
                     *(["--base-url", args.base_url] if args.base_url else [])])
+    elif args.stage == "grid":
+        from src.generation import main as grid_main
+
+        grid_main(["--model", args.model, "--prompts", args.prompts,
+                   *(["--base-url", args.base_url] if args.base_url else []),
+                   *(["--smoke-items", str(args.smoke_items)] if args.smoke_items is not None else []),
+                   *(["--output", args.output] if args.output else [])])
     return 0

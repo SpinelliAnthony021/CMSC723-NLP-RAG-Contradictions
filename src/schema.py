@@ -210,3 +210,24 @@ class ParametricRecord(_Strict):
         if abs(self.consistency - expect) > 1e-6:
             raise ValueError(f"consistency should be {expect:.4f}")
         return self
+
+
+class GridResponse(_Strict):
+    """One model response from the factorial conflict grid."""
+
+    prompt_id: str
+    model: str
+    revision: str
+    decoding: dict
+    response: str
+    truncated: bool
+    finish_reason: Optional[str] = None
+    run_date: str
+
+    @model_validator(mode="after")
+    def _check_grid_response(self) -> "GridResponse":
+        if not _ISO.match(self.run_date):
+            raise ValueError("run_date must be YYYY-MM-DD")
+        if self.truncated and self.response:
+            raise ValueError("a truncated thinking response cannot contain a final answer")
+        return self
