@@ -25,7 +25,7 @@ def main():
     }
 
     configuration = {
-        "model": modelSizes[4], # Index: many billions of parameters the model has
+        "model": modelSizes[4], # Index: number of billions of parameters model has
         "maximum tokens": 1024,
         "temperature": 0.0,
     }

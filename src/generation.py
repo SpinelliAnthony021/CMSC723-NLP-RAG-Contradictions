@@ -99,16 +99,18 @@ def run_grid(
     decode_config = decoding(model, reference_date)
     public_rows, raw_rows = [], []
     for prompt, result in zip(prompts, results):
-        response, truncated = strip_reasoning(result.text)
+        finish = result.usage.get("finish_reason")
+        response, think_cut = strip_reasoning(result.text)
         record = GridResponse(
             prompt_id=prompt.prompt_id,
             model=slug,
             revision=model["revision"],
             decoding=decode_config,
             response=response,
-            truncated=truncated,
-            finish_reason=result.usage.get("finish_reason"),
+            truncated= think_cut or finish == "length",
+            finish_reason=finish,
             run_date=run_date,
+            prompt_version=prompt.prompt_version,
         ).model_dump(mode="json")
         public_rows.append(record)
         raw_rows.append({
@@ -118,9 +120,19 @@ def run_grid(
             "cached": result.cached,
             "usage": result.usage,
         })
-
+    missing = sum(row["finish_reason"] is None for row in public_rows)
+    if missing:
+        raise SystemExit(f"{missing} responses have no finish_reason; LLMClient must copy "
+                         "choices[0].finish_reason into usage")
+    
+    versions = {p.prompt_version for p in prompts}
+    if len(versions) != 1:
+        raise ValueError(f"mixed prompt versions: {sorted(versions)}")
+    version = versions.pop()
+    vsuffix = "" if version == "v1" else f".{version}"
+    
     suffix = f".smoke-{smoke_items}" if smoke_items is not None else ""
-    destination = output_path or OUT / f"{slug}{suffix}.jsonl"
+    destination = output_path or OUT / f"{slug}{vsuffix}{suffix}.jsonl"
     raw_destination = destination.parent / "raw" / destination.name
     write_jsonl(destination, public_rows)
     write_jsonl(raw_destination, raw_rows)

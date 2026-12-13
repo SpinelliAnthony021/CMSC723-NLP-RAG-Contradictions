@@ -223,11 +223,10 @@ class GridResponse(_Strict):
     truncated: bool
     finish_reason: Optional[str] = None
     run_date: str
+    prompt_version: str = "v1"
 
     @model_validator(mode="after")
     def _check_grid_response(self) -> "GridResponse":
         if not _ISO.match(self.run_date):
             raise ValueError("run_date must be YYYY-MM-DD")
-        if self.truncated and self.response:
-            raise ValueError("a truncated thinking response cannot contain a final answer")
         return self
