@@ -86,7 +86,8 @@ def run_grid(
         extra_body={"chat_template_kwargs": template_kwargs(model, reference_date)},
         max_tokens=model["max_tokens"],
         temperature=0.0,
-        concurrency=probe_config.get("concurrency", 32),
+        # GRID_CONCURRENCY raises parallel requests (not part of the cache key)
+        concurrency=int(os.environ.get("GRID_CONCURRENCY") or probe_config.get("concurrency", 32)),
         request_timeout_s=probe_config.get("request_timeout_s", 1800),
     )
 

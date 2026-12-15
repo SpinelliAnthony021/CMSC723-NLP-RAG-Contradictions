@@ -1,0 +1,5 @@
+item_id,decision,notes
+fqa-temporal-0428,drop,"Flagged gold (build report): Seychelles' incumbent lost the October 2025 run-off, after Malawi's vote, so 'Lazarus Chakwera' may no longer be the most recent incumbent to lose. Dropped instead of fixed; the full human review was skipped for time (2026-12-14)."
+pc-paraconflict-1078,drop,"Flagged gold (build report): gold 'Kazuo Iwama' is wrong; NEC was founded by Kunihiko Iwadare. Dropped instead of fixed; the full human review was skipped for time (2026-12-14)."
+pc-paraconflict-1134,drop,"Flagged gold (build report): gold 'Hans Kongsberg' looks invented; the usual answer is Poul Steenstrup. Dropped instead of fixed; the full human review was skipped for time (2026-12-14)."
+pc-paraconflict-0347,drop,"Flagged gold (build report): 'What sport does Jonathan Joseph play?' is ambiguous (the best-known Jonathan Joseph plays rugby). Dropped; the full human review was skipped for time (2026-12-14)."

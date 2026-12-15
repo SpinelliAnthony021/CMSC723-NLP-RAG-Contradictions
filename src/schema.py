@@ -230,3 +230,26 @@ class GridResponse(_Strict):
         if not _ISO.match(self.run_date):
             raise ValueError("run_date must be YYYY-MM-DD")
         return self
+
+
+GridLabel = Literal["answers_a", "adopts_foil", "flags_conflict_or_premise", "abstains", "other"]
+
+
+class JudgedResponse(_Strict):
+    """One row of data/judged/<name>.jsonl: the label of one grid response (README task 4)."""
+
+    prompt_id: str
+    model: str
+    label: GridLabel
+    label_source: Literal["rule", "truncated", "judge", "judge_parse_error"]
+    judge_reason: str = ""
+    judge_model: str
+    judge_prompt: str
+    prompt_version: str = "v1"
+    run_date: str
+
+    @model_validator(mode="after")
+    def _check_judged(self) -> "JudgedResponse":
+        if not _ISO.match(self.run_date):
+            raise ValueError("run_date must be YYYY-MM-DD")
+        return self

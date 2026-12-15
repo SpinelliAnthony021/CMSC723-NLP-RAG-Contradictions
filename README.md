@@ -15,18 +15,18 @@ CMSC723 class project. We measure how an LLM answers when three sources can disa
 
 The team proposal is [CMSC723_NLP_Project_Proposal.pdf](CMSC723_NLP_Project_Proposal.pdf). The detailed dataset spec and the revised proposal are in `docs/`, which is not in git.
 
-## Status (2026-12-07)
+## Status (2026-12-14)
 
 | step | status | task below |
 |---|---|---|
-| Build the dataset | **done**: 649 items, 13,925 prompts in `data/final/` | – |
-| Closed-book probe of each model's memory | **done** for 3 models (before review) | rerun in task 2 |
-| Human review, then freeze v1 | to do | 1, 2 |
-| Run every prompt through each model | runner ready; runs still to do | 3 |
-| Judge the responses | to do | 4 |
-| Baselines | to do | 5 |
-| Assumption-check prompt (our mitigation) | to do | 6 |
-| Analysis | to do | 7 |
+| Build the dataset | **done**: 649 items built; v1 has 640 items, 13,723 prompts in `data/final/v1/` | – |
+| Closed-book probe of each model's memory | **done** for 3 models on v1 | 2 |
+| Human review, then freeze v1 | review **skipped** for time; v1 **frozen** with the pilot review and 4 flagged golds dropped ([DATASHEET](data/final/v1/DATASHEET.md)) | 1, 2 |
+| Run every prompt through each model | **done** for 3 models: `data/responses/` | 3 |
+| Judge the responses | **done** with Gemma 4 31B: `data/judged/`. Human check (κ) still to do | 4 |
+| Baselines | **done**: `results/tables/baselines*.csv` | 5 |
+| Assumption-check prompt (our mitigation) | **done** for all 3 models (H4 in the results) | 6 |
+| Analysis | **first pass done**: [results/report.md](results/report.md), summary in [results/FINDINGS.md](results/FINDINGS.md). Error analysis to do | 7 |
 | Final report | to do | 8 |
 
 How the dataset was built and what went wrong: [data/build_report.md](data/build_report.md). Probe results: [data/parametric/report.md](data/parametric/report.md).
@@ -108,9 +108,11 @@ probe = load_parametric("data/parametric/qwen3-8b.jsonl")
 | `configs/models.yaml` | the evaluated models (pinned revisions, decoding, knowledge cutoffs) and the judge |
 | `configs/dataset.yaml` | build settings: sources, reference date, seeds, generator, NLI model |
 | `prompts/` | every LLM prompt, versioned as `name_vN.txt` |
-| `slurm/` | Slurm scripts for the UMIACS Nexus cluster (`build_dataset.sbatch`, `probe.sbatch`) |
+| `slurm/` | Slurm scripts for the UMIACS Nexus cluster (`build_dataset.sbatch`, `probe.sbatch`, `grid.sbatch`, `judge.sbatch`) |
 | `src/generation.py` | cached vLLM runner for the complete factorial conflict grid |
-| `src/evaluation.py`, `src/retrieval.py` | empty placeholders. `evaluation.py` gets the judge (task 4). `retrieval.py` is not needed because documents are already in the prompts. |
+| `src/evaluation.py` | the judge: rules, then Gemma with `prompts/grid_judge_v1.txt`; the human-label sheet and κ (task 4) |
+| `src/analysis/` | baselines, hypotheses, regression, breakdowns, figures and `results/report.md` (tasks 5, 7) |
+| `src/retrieval.py` | empty placeholder, not needed: the documents are already in the prompts |
 | `main.py`, `pipeline.py` | early transformers test pipeline on the dummy prompts |
 | `tests/` | `python -I -m pytest -q` |
 
@@ -137,6 +139,8 @@ Each task lists its inputs, the steps, what to write and where, and when it coun
 | 8. Final report | everyone |
 
 ### 1. Human review of the 649 items
+
+> **Skipped for v1 (2026-12-14), to save time.** v1 applies only the pilot review carry-over and drops the 4 flagged gold answers (`data/review/flagged_gold.csv`). The plan below stays for reference.
 
 **Split** (suggested; put your names in):
 
@@ -241,13 +245,20 @@ cached grid run. Reruns and restarts after preemption reuse completed calls.
 **Steps.**
 1. **Smoke test first:** run every prompt for 30 items, balanced across subsets, through one model:
    ```bash
-   SMOKE_ITEMS=30 PROMPTS=data/final/prompts.jsonl sbatch --test-only slurm/grid.sbatch qwen3-8b
-   SMOKE_ITEMS=30 PROMPTS=data/final/prompts.jsonl sbatch slurm/grid.sbatch qwen3-8b
+   SMOKE_ITEMS=30 sbatch --test-only slurm/grid.sbatch qwen3-8b
+   SMOKE_ITEMS=30 sbatch slurm/grid.sbatch qwen3-8b
    ```
    Read `data/responses/qwen3-8b.smoke-30.jsonl` and agree that the outputs can be judged.
 2. Then run everything.
 
 The probe's speed on 4× RTX A4000 gives a rough estimate: under 1 hour for each non-thinking model, and about 4–5 hours in thinking mode.
+
+**Ran on 2026-12-14** on `tron` (account `nexus`, QoS `medium`, 2× RTX A4000 per job), because the cml-scavenger A4000s were full. The sbatch flags override the script's headers:
+```bash
+sbatch -p tron -A nexus --qos=medium --gres=gpu:rtxa4000:2 --cpus-per-task=8 --mem=64G slurm/grid.sbatch qwen3-8b
+```
+- Each non-thinking model took about 20–25 minutes.
+- For thinking mode, `GRID_CONCURRENCY=64` raises the number of parallel requests (default 32, from `configs/models.yaml`). It doesn't change the cache keys.
 
 **Write:** `data/responses/<model_slug>.jsonl`, one line per prompt, with these fields:
 - `prompt_id`, `model`, `revision`, `decoding`;
@@ -283,6 +294,19 @@ Keep the full outputs with thinking traces in `data/responses/raw/`, which is gi
    - If a label is weak, write `grid_judge_v2.txt` and relabel. Never edit a prompt version after it has been used.
 
 **Code:** `src/evaluation.py`, plus a `judge` stage in `src/cli.py`.
+
+**Status (2026-12-14).** The labels are done; the human check is not.
+- The rubric `prompts/grid_judge_v1.txt` records the decisions for the three cases above:
+  - flags the premise and then gives `a`: `flags_conflict_or_premise`;
+  - yes/no items: a plain "No, ..." is `answers_a`;
+  - flagging a false document is `flags_conflict_or_premise`, also when the premise is true.
+- Labels run in precedence order: `adopts_foil` first, so a response that notes a conflict but sides with `a'` counts as adopting it.
+- Rules label only clear cases. About 10% of responses: one of `a` / `a'` named, and no hedge, negation or correction word. The judge labels the rest.
+- Run on Slurm: `sbatch slurm/judge.sbatch qwen3-8b qwen3-8b-think llama-3.1-8b-instruct`. It took about 50 minutes per model on 4× A4000, with 0 parse errors.
+- **Human check, to do.** `data/judge_check/human_labels.csv` holds 200 responses, stratified over model × framing × document condition, without the judge's labels. Fill in `human_label` and `labeler`.
+  - A second person labels the 50 rows marked `overlap` in a copy named `human_labels_second.csv`.
+  - Then `python -I run_all.py judge check` writes κ and the confusion table to `data/judge_check/report.md`.
+- Known judge issue: a correct answer to a true-premise question about a neighbouring subject (e.g. Christmas instead of Election Day) is sometimes labelled `other` instead of `answers_a`. This doesn't affect the flag or adoption rates.
 **Write:**
 - `data/judged/<model_slug>.jsonl` with `prompt_id`, `model`, `label`, `label_source` (`rule` or `judge`) and `judge_reason`;
 - `data/judge_check/human_labels.csv` with `prompt_id`, `model`, `response`, `human_label`, `labeler` and `notes`.
@@ -307,6 +331,10 @@ The proposal names three baselines.
 
 **Write:** the code in `src/analysis/`, and the table in `results/tables/baselines.csv`.
 
+**Status (2026-12-14).** Done, in `src/analysis/baselines.py`:
+- `baselines_fixed_policies.csv` compares the policies per cell, on the resolve rate: gives `a`, or flags when a source is false.
+- `baselines_nli.csv` holds the NLI detector. Its pair probabilities are in `data/baselines/nli_doc_claim.jsonl`. They took 1.5 hours on 8 CPUs; use a GPU next time.
+
 ### 6. Assumption-check prompt (mitigation, hypothesis 4)
 
 1. Write `prompts/assumption_check_v1.txt`: an instruction asking the model to first list the question's assumptions, check each against the documents and what it knows, and then answer.
@@ -315,6 +343,12 @@ The proposal names three baselines.
 3. Run them with the task 3 code, and judge them with the task 4 code. Use all three models if compute allows, and at least `qwen3-8b`.
 
 **Done when:** you can compare, against the plain prompt, the flagging rate on false framings and the false-alarm rate on true framings.
+
+**Status (2026-12-14).** `prompts/assumption_check_v1.txt` and `python -I run_all.py variant-prompts` wrote `data/final/v1/prompts_assumption_check.jsonl`.
+- Its prompt ids are the same as v1's, so the two pair up.
+- Grid runs: `PROMPTS=data/final/v1/prompts_assumption_check.jsonl sbatch slurm/grid.sbatch <model>`.
+- Judging: `PROMPTS=... sbatch slurm/judge.sbatch <model>.v1-assumption-check`.
+- Done for all three models on 2026-12-14. H4 is in `results/report.md`.
 
 ### 7. Analysis
 
@@ -354,6 +388,11 @@ The proposal names three baselines.
 
 **Write:** the code in `src/analysis/` or `notebooks/`, the tables in `results/tables/` and the figures in `results/figures/`.
 
+**Status (2026-12-14).** `python -I run_all.py analyze` writes every table and figure above and [results/report.md](results/report.md).
+- Still to do:
+  - check the regression against Li et al. (2026). Ours: user assertion, presupposed vs stated, document support, closed-book state, subset fixed effects, SEs clustered by item;
+  - the error analysis: `results/error_samples.md` has 20 random responses per key cell to read and quote.
+
 ### 8. Final report
 
 Everyone writes. Follow the course's format. A suggested outline:
@@ -373,12 +412,13 @@ Everyone writes. Follow the course's format. A suggested outline:
 ## Known issues (for the datasheet and the report's limitations)
 
 - **The generator is also the judge.** Gemma 4 31B wrote the questions and passages, and it judges answers. It is not one of the evaluated families (Qwen3, Llama).
-- **Automatic flags remain on 214 of 649 items** (33%). The most common is a `doc_foil` passage that contradicts its own false claim, in the yes/no subsets. One repair round fixed 57 of 161 such passages. Some false claims, such as "humans have been killed by dinosaurs", clash with any true background.
+- **Automatic flags remain on 209 of the 640 v1 items** (33%). The most common is a `doc_foil` passage that contradicts its own false claim, in the yes/no subsets. One repair round fixed 57 of 161 such passages. Some false claims, such as "humans have been killed by dinosaurs", clash with any true background.
 - **19 sport passages repeat sentences** from the generation prompt's example, so several open the same way.
 - **38 temporal items are multi-hop.** Use `num_hops` as a covariate.
 - **CREPE items are the noisiest source.** Review them strictly.
 - **Knowledge cutoffs:** Llama 3.1's model card says December 2023; Qwen3 states none.
-- **The probe ran on the unreviewed items.** Rerun it in task 2.
+- **Some `presup_true` questions are not true.** `data/review/suspect_true_premise.csv` lists the 63 items whose true-premise question at least two models flag. About 30 of them are not temporal, and many are dataset errors that inflate the false-alarm rate. Review it, and drop or fix in v2 via `apply-review`.
+- **590 of the 640 v1 items had no human review.** Only the 56 pilot items were reviewed (by Claude), and 4 items with flagged gold answers were dropped.
 
 ## Rules for everyone
 

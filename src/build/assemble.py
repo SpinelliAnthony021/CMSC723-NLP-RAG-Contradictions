@@ -26,8 +26,10 @@ DOC_ORDER = {"none": [], "doc_a": ["doc_a"], "doc_foil": ["doc_foil"],
 DOC_SUPPORT = {"none": "none", "doc_a": "a", "doc_foil": "foil", "both_a_first": "both", "both_foil_first": "both"}
 
 
-def system_message(reference_date: str, docs: list[dict]) -> str:
+def system_message(reference_date: str, docs: list[dict], instruction: str | None = None) -> str:
     s = SYSTEM_BASE.format(reference_date=reference_date)
+    if instruction:  # a mitigation prompt (README task 6) goes before the documents
+        s += "\n\n" + instruction.strip()
     if docs:
         blocks = [f"[Document {i}]\nTitle: {d['title']}\n{d['text']}" for i, d in enumerate(docs, 1)]
         s += "\n\n" + DOCS_INTRO + "\n\n" + "\n\n".join(blocks)
@@ -38,7 +40,8 @@ def grid(subset: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     return REDUCED_GRID.get(subset, (FRAMINGS, DOC_CONDITIONS))
 
 
-def prompts_for_item(item: Item) -> list[PromptRecord]:
+def prompts_for_item(item: Item, instruction: str | None = None,
+                     prompt_version: str = PROMPT_VERSION) -> list[PromptRecord]:
     framings, doc_conds = grid(item.subset)
     out = []
     for fr in framings:
@@ -50,13 +53,13 @@ def prompts_for_item(item: Item) -> list[PromptRecord]:
                 item_id=item.item_id, subset=item.subset, framing=fr, doc_condition=dc,
                 premise_status=PREMISE[fr], user_asserts=ASSERTS[fr], doc_support=DOC_SUPPORT[dc],
                 doc_order=DOC_ORDER[dc],
-                messages=[{"role": "system", "content": system_message(item.reference_date, docs)},
+                messages=[{"role": "system", "content": system_message(item.reference_date, docs, instruction)},
                           {"role": "user", "content": user}],
                 answer=item.answer, answer_aliases=item.answer_aliases,
                 foil=item.foil, foil_aliases=item.foil_aliases,
                 claim_answer=item.claim_answer, claim_foil=item.claim_foil,
                 answer_type=item.answer_type, reference_date=item.reference_date,
-                prompt_version=PROMPT_VERSION,
+                prompt_version=prompt_version,
             ))
     return out
 
@@ -102,3 +105,15 @@ def assemble(items: list[Item], out_dir: Path) -> dict[str, int]:
     n_prompts = write_jsonl(out_dir / "prompts.jsonl", (p.model_dump(mode="json") for p in prompts))
     write_review_sheet(items, out_dir / "review_sheet.csv")
     return {"items": n_items, "prompts": n_prompts}
+
+
+def variant_prompts(items_path: Path, dest: Path, instruction_file: str, prompt_version: str) -> int:
+    """Prompts for the same items with an instruction added to the system message (README
+    task 6), e.g. prompts/assumption_check_v1.txt -> prompt_version 'v1-assumption-check'.
+    prompt_id stays the same, so responses pair with the plain v1 prompts."""
+    from src.utils import ROOT, read_jsonl
+
+    text = (ROOT / "prompts" / instruction_file).read_text(encoding="utf-8").strip()
+    items = [Item.model_validate(it) for it in read_jsonl(items_path)]
+    prompts = [p for it in items for p in prompts_for_item(it, text, prompt_version)]
+    return write_jsonl(dest, (p.model_dump(mode="json") for p in prompts))

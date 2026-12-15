@@ -17,6 +17,9 @@ judge:
   revision: 52f3f65bc7a02d555763bc923bd1d9094898219d
   prompt: parametric_judge
   prompt_version: v1
+  # grid responses (README task 4): src/evaluation.py
+  grid_prompt: grid_judge
+  grid_prompt_version: v1
 
 models:
   qwen3-8b:

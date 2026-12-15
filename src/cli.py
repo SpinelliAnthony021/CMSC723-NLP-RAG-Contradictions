@@ -60,6 +60,18 @@ def main(argv: list[str]) -> int:
     grid.add_argument("--smoke-items", type=int, default=None,
                       help="run all conditions for N items balanced across subsets")
     grid.add_argument("--output", default=None)
+    vp = sub.add_parser("variant-prompts", help="v1 items with an instruction in the system message (README task 6)")
+    vp.add_argument("--items", default="data/final/v1/items.jsonl")
+    vp.add_argument("--instruction", default="assumption_check_v1.txt", help="file in prompts/")
+    vp.add_argument("--version", default="v1-assumption-check", help="prompt_version of the new prompts")
+    vp.add_argument("--output", default="data/final/v1/prompts_assumption_check.jsonl")
+    an = sub.add_parser("analyze", help="tables, figures and results/report.md from data/judged/ (tasks 5, 7)")
+    an.add_argument("--nli", action="store_true", help="first compute the NLI baseline (CPU heavy)")
+    jd = sub.add_parser("judge", help="label grid responses (src/evaluation.py, README task 4)")
+    jd.add_argument("phase", choices=["run", "sample", "check"])
+    jd.add_argument("--responses", help="data/responses/<name>.jsonl (phase run)")
+    jd.add_argument("--prompts", default="data/final/v1/prompts.jsonl")
+    jd.add_argument("--base-url", default=None)
     args = ap.parse_args(argv)
 
     if args.stage == "download":
@@ -104,4 +116,20 @@ def main(argv: list[str]) -> int:
                    *(["--base-url", args.base_url] if args.base_url else []),
                    *(["--smoke-items", str(args.smoke_items)] if args.smoke_items is not None else []),
                    *(["--output", args.output] if args.output else [])])
+    elif args.stage == "variant-prompts":
+        from src.build.assemble import variant_prompts
+        from src.utils import ROOT
+
+        n = variant_prompts(ROOT / args.items, ROOT / args.output, args.instruction, args.version)
+        print(f"wrote {args.output}: {n} prompts ({args.version})")
+    elif args.stage == "analyze":
+        from src.analysis.report import main as analyze_main
+
+        analyze_main(["--nli"] if args.nli else [])
+    elif args.stage == "judge":
+        from src.evaluation import main as judge_main
+
+        judge_main([args.phase, "--prompts", args.prompts,
+                    *(["--responses", args.responses] if args.responses else []),
+                    *(["--base-url", args.base_url] if args.base_url else [])])
     return 0
